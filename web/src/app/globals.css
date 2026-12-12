@@ -178,3 +178,15 @@ h3 {
   }
 }
 
+
+/* Entradas de la portada con CSS (sin esperar al JavaScript): solo mueven, nunca esconden,
+   para que lo que se ve en la primera pantalla esté pintado desde el principio. */
+.entra-cae { animation: entra-cae 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: var(--d, 0s); }
+.entra-sube { animation: entra-sube 0.7s cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: var(--d, 0s); }
+.entra-sello { transform-box: fill-box; transform-origin: center; transform: rotate(-6deg); animation: entra-sello 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: var(--d, 0s); }
+@keyframes entra-cae { from { transform: translateY(-60px); } }
+@keyframes entra-sube { from { transform: translateY(28px); } }
+@keyframes entra-sello { from { transform: scale(1.8) rotate(-24deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .entra-cae, .entra-sube, .entra-sello { animation: none; }
+}

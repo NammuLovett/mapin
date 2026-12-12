@@ -96,7 +96,28 @@ const es = {
     directions: "Cómo llegar",
     device: "Sin cuenta: tus sellos se guardan en este dispositivo.",
   },
-  qr: { stamp: "Sello", stamping: "Poniendo tu sello…", goMap: "Ir al mapa", reading: "Leyendo el sello…" },
+  qr: {
+    stamp: "Sello",
+    stamping: "Poniendo tu sello…",
+    goMap: "Ir al mapa",
+    reading: "Leyendo el sello…",
+    demoTitle: "QR de prueba",
+    demoLead: "Escanea uno con el móvil (o pulsa el enlace) para simular que estás en el sitio. En producción cada cartel lleva un código secreto distinto.",
+  },
+  weather: {
+    title: "Ahora mismo en",
+    wind: "Viento",
+    rain: "Lluvia",
+    beach: (w: string) => `Con ${w}, la playa buena hoy:`,
+    source: "Fuente: AEMET",
+    sample: "Datos de ejemplo: falta conectar AEMET. Fuente: AEMET",
+  },
+  reasons: {
+    event: "Hoy hay evento aquí.",
+    rain: "Hoy llueve: plan a cubierto.",
+    heat: "Hace calor: plan a la sombra.",
+    wind: (w: string) => `Con ${w}, esta es la playa buena.`,
+  },
 };
 
 export type AppText = typeof es;
@@ -188,7 +209,28 @@ const en: AppText = {
     directions: "Directions",
     device: "No account: your stamps are saved on this device.",
   },
-  qr: { stamp: "Stamp", stamping: "Adding your stamp…", goMap: "Go to the map", reading: "Reading the stamp…" },
+  qr: {
+    stamp: "Stamp",
+    stamping: "Adding your stamp…",
+    goMap: "Go to the map",
+    reading: "Reading the stamp…",
+    demoTitle: "Test QR codes",
+    demoLead: "Scan one with your phone (or tap the link) to pretend you're at the place. In production every sign has its own secret code.",
+  },
+  weather: {
+    title: "Right now in",
+    wind: "Wind",
+    rain: "Rain",
+    beach: (w) => `With the ${w} wind, today's beach:`,
+    source: "Source: AEMET",
+    sample: "Sample data: AEMET isn't connected yet. Source: AEMET",
+  },
+  reasons: {
+    event: "There's an event here today.",
+    rain: "Rain today: an indoor plan.",
+    heat: "It's hot: a plan in the shade.",
+    wind: (w) => `With the ${w} wind, this is the beach to pick.`,
+  },
 };
 
 const texts: Record<Locale, AppText> = { es, en };

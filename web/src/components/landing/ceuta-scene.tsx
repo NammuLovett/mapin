@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import type { RefObject } from "react";
 
@@ -20,27 +19,27 @@ export function CeutaScene({
   target,
   calm,
   reduce,
-  pins,
-  inline = false,
+  stamp,
 }: {
   target: RefObject<HTMLElement | null>;
   calm: boolean;
   reduce: boolean;
-  pins: string[];
-  /** En el móvil la escena va entre el texto y la tarjeta, no detrás. */
-  inline?: boolean;
+  /** Texto del sello que cae junto a un pin (el momento de juego de la portada). */
+  stamp: string;
 }) {
-  const fid = inline ? "mano-m" : "mano";
+  const fid = "mano";
   const { scrollYProgress } = useScroll({ target, offset: ["start start", "end start"] });
   const far = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 40]);
   const mid = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 90]);
   const near = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 150]);
 
   return (
-    <div aria-hidden="true" className={inline ? "pointer-events-none relative -z-10 h-full overflow-hidden" : "pointer-events-none absolute inset-0 -z-10 overflow-hidden"}>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       {/* Cielo */}
       <div className="absolute inset-0 bg-gradient-to-b from-white via-white to-menta" />
-      <svg className={inline ? "absolute inset-0 h-full w-full" : "absolute inset-x-0 bottom-0 h-[60%] w-full"} viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice">
+      {/* Móvil: la escena ocupa la mitad de abajo y se ve la ciudad y el Hacho. Escritorio: casi todo el alto;
+          el Estrecho y Jebel Musa quedan a la izquierda, detrás del texto, y la ciudad a la derecha. */}
+      <svg className="absolute inset-x-0 bottom-0 h-[54%] w-full sm:h-[56%] lg:h-[80%]" viewBox="0 0 1600 640" preserveAspectRatio="xMaxYMax slice">
         <defs>
           {/* Trazo con temblor de dibujo a mano */}
           <filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
@@ -55,7 +54,7 @@ export function CeutaScene({
 
         {/* Jebel Musa, al otro lado del Estrecho */}
         <Layer y={far}>
-          <path d="M-20 330 C 120 250 210 170 300 190 C 360 205 400 150 470 140 C 560 128 620 230 700 260 C 760 282 820 300 900 318 L 900 420 L -20 420 Z" fill={GREEN} opacity="0.16" />
+          <path d="M-20 330 C 120 250 210 170 300 190 C 360 205 400 150 470 140 C 560 128 620 230 700 260 C 760 282 820 300 900 318 L 900 470 L -20 470 Z" fill={GREEN} opacity="0.16" />
         </Layer>
 
         {/* Monte Hacho con el faro de Punta Almina */}
@@ -80,7 +79,7 @@ export function CeutaScene({
 
         {/* La ciudad: casas blancas dibujadas a línea, catedral, santuario y las Murallas con su foso */}
         <Layer y={mid}>
-          <g filter={`url(#${fid})`} stroke={INK} strokeWidth="3" strokeLinejoin="round">
+          <g filter={`url(#${fid})`} stroke={INK} strokeWidth="3" strokeLinejoin="round" transform={`translate(${CITY_X} 0)`}>
             {HOUSES.map(([x, w, h], i) => (
               <g key={i}>
                 <rect x={x} y={470 - h} width={w} height={h} fill="#fff" />
@@ -123,8 +122,8 @@ export function CeutaScene({
           {/* Ferry cruzando el Estrecho */}
           <motion.g
             filter={`url(#${fid})`}
-            initial={{ x: 120 }}
-            animate={calm ? undefined : { x: [120, 320, 120] }}
+            initial={{ x: 200 }}
+            animate={calm ? undefined : { x: [200, 420, 200] }}
             transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
           >
             <path d="M700 520 h150 l-18 26 h-114 Z" fill="#fff" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
@@ -133,28 +132,27 @@ export function CeutaScene({
           </motion.g>
         </Layer>
 
-        {/* Pines que caen sobre los sitios, con flecha y nota dibujadas a mano */}
+        {/* Pines que caen sobre los sitios y el sello que cae junto a la fortaleza del Hacho */}
         <Layer y={mid}>
-          {PIN_SPOTS.slice(0, pins.length).map((p, i) => (
-            <motion.g
-              key={p.x}
-              initial={reduce ? false : { y: -60, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.9 + i * 0.18, type: "spring", stiffness: 380, damping: 16 }}
-            >
+          {PIN_SPOTS.map((p, i) => (
+            <g key={p.x} className="entra-cae" style={{ "--d": `${0.5 + i * 0.18}s` } as React.CSSProperties}>
               <g transform={`translate(${p.x} ${p.y})`}>
                 <path d="M0 0 C -6 -14 -20 -22 -20 -36 a20 20 0 0 1 40 0 C 20 -22 6 -14 0 0 Z" fill={i === 0 ? GREEN : "#fff"} stroke={INK} strokeWidth="3" />
                 <circle cy="-36" r="7" fill={i === 0 ? "#fff" : GREEN} />
               </g>
-            </motion.g>
+            </g>
           ))}
+          <g transform={`translate(${PIN_SPOTS[3].x + 40} ${PIN_SPOTS[3].y - 130})`}>
+            <g className="entra-sello" style={{ "--d": "1.4s" } as React.CSSProperties}>
+              <rect x="-8" y="-8" width={stamp.length * 13 + 76} height="64" rx="16" fill="#fff" stroke={INK} strokeWidth="3" />
+              <circle cx="24" cy="24" r="20" fill={GREEN} />
+              <path d="M14 25l7 7 13-14" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+              <text x="54" y="33" fontSize="24" fontWeight="900" fill={INK}>{stamp}</text>
+            </g>
+          </g>
         </Layer>
       </svg>
 
-      {/* El explorador de la guía mira la ciudad desde su colina */}
-      <motion.div className={inline ? "absolute bottom-0 -left-4 w-[130px]" : "absolute bottom-0 -left-6 w-[300px] xl:w-[340px]"} style={{ y: near }}>
-        <Image src="/img/hero-ilustracion.webp" alt="" width={640} height={640} sizes="340px" className="h-auto w-full" />
-      </motion.div>
     </div>
   );
 }
@@ -170,15 +168,17 @@ function wave(y: number, row: number) {
 }
 
 // [x, ancho, alto] de las casas de la ciudad
+// La ciudad va desplazada a la derecha para dejar el Estrecho libre detrás del texto.
+const CITY_X = 300;
 const HOUSES: [number, number, number][] = [
-  [140, 70, 70], [214, 56, 96], [400, 60, 58], [466, 50, 84], [660, 64, 102], [728, 80, 72],
+  [400, 60, 58], [466, 50, 84], [660, 64, 102], [728, 80, 72],
   [812, 58, 118], [874, 74, 84], [952, 60, 64],
 ];
 
 // Murallas Reales, catedral, el puerto y el Monte Hacho
 const PIN_SPOTS = [
-  { x: 392, y: 380 },
-  { x: 586, y: 250 },
-  { x: 846, y: 340 },
+  { x: 392 + CITY_X, y: 380 },
+  { x: 586 + CITY_X, y: 250 },
+  { x: 846 + CITY_X, y: 340 },
   { x: 1226, y: 196 },
 ];

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckInButton } from "@/components/check-in-button";
 import { AppT } from "@/i18n/app-t";
+import { CatalogT, CategoryT } from "@/components/catalog-t";
 import { getCatalog, placeBySlug } from "@/lib/catalog";
 
 export async function generateStaticParams() {
@@ -22,7 +23,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
   if (!place) notFound();
   const hood = catalog.neighborhoods.find((n) => n.slug === place.neighborhood);
   const inCollection = catalog.collections.find((c) => c.kind === "neighborhood" && c.places.includes(place.slug));
-  const categories = place.categories.map((c) => catalog.categories.find((x) => x.slug === c)?.name ?? c);
+  const categories = place.categories.map((c) => ({ slug: c, name: catalog.categories.find((x) => x.slug === c)?.name ?? c }));
 
   return (
     <main className="flex flex-col lg:mx-auto lg:w-full lg:max-w-5xl lg:px-10 lg:py-10">
@@ -36,12 +37,12 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
           </svg>
           <AppT s="place" k="back" />
         </Link>
-        <p className="mt-6 text-[17px] font-bold text-marca-texto">{hood?.name ?? catalog.city.name}</p>
+        <p className="mt-6 text-[17px] font-bold text-marca-texto"><CatalogT slug={place.slug} field="hood" fallback={hood?.name ?? catalog.city.name} /></p>
         <h1 className="slab mt-1 text-[clamp(2.6rem,12vw,3.5rem)]">{place.name}</h1>
         <ul className="mt-4 flex flex-wrap gap-2">
           {categories.map((c) => (
-            <li key={c} className="rounded-md bg-white px-3 py-1 text-[14px] font-semibold">
-              {c}
+            <li key={c.slug} className="rounded-md bg-white px-3 py-1 text-[14px] font-semibold">
+              <CategoryT slug={c.slug} fallback={c.name} />
             </li>
           ))}
         </ul>
@@ -49,11 +50,11 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
 
       <div className="flex flex-col gap-5 px-5 pt-6 lg:grid lg:grid-cols-[1fr_340px] lg:items-start lg:gap-10 lg:px-0 lg:pt-8">
         <div className="flex flex-col gap-5">
-        <p className="text-[19px] leading-relaxed">{place.summary}</p>
-        {place.description && <p className="text-[17px] leading-relaxed text-niebla">{place.description}</p>}
+        <p className="text-[19px] leading-relaxed"><CatalogT slug={place.slug} field="summary" fallback={place.summary} /></p>
+        {place.description && <p className="text-[17px] leading-relaxed text-gris"><CatalogT slug={place.slug} field="description" fallback={place.description} /></p>}
         {inCollection && (
           <p className="text-[16px]">
-            <AppT s="place" k="counts" /> <strong>{inCollection.name}</strong>.
+            <AppT s="place" k="counts" /> <strong><CatalogT slug={place.slug} field="collection" fallback={inCollection.name} /></strong>.
           </p>
         )}
         {place.tip && (
@@ -61,7 +62,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
             <h2 className="mb-1 text-[14px] font-bold text-marca-texto">
               <AppT s="place" k="tip" />
             </h2>
-            <p className="text-[19px] leading-snug italic">«{place.tip.text}»</p>
+            <p className="text-[19px] leading-snug italic">«<CatalogT slug={place.slug} field="tip" fallback={place.tip.text} />»</p>
             <p className="mt-2 text-[14px] font-semibold">{place.tip.author}</p>
           </aside>
         )}
@@ -78,7 +79,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
               <AppT s="place" k="directions" />
             </a>
           )}
-          <p className="text-center text-[14px] text-niebla"><AppT s="place" k="device" /></p>
+          <p className="text-center text-[14px] text-gris"><AppT s="place" k="device" /></p>
         </div>
       </div>
     </main>

@@ -15,7 +15,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  /* config options here */
+  // Páginas retiradas en la v2: se mandan al mapa en vez de dar un 404.
+  async redirects() {
+    return [
+      { source: "/planes", destination: "/mapa", permanent: true },
+      { source: "/consejos", destination: "/mapa", permanent: true },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // Hay dos layouts raíz (app y web pública por idioma): 404 común.

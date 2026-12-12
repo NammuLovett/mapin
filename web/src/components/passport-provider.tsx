@@ -9,6 +9,9 @@ import { createSupabaseStore } from "@/lib/store/supabase-store";
 import { getSupabaseBrowser } from "@/lib/supabase-browser";
 import type { CheckInOutcome, PassportStore } from "@/lib/store/types";
 import type { Catalog, CheckIn, Collection, Level } from "@/lib/types";
+import { localizeCatalog, type CatalogTranslation } from "@/lib/catalog-i18n";
+import { ceutaEn } from "@/data/ceuta.en";
+import { useAppLang } from "@/i18n/app";
 
 export type Celebration = {
   placeSlug: string;
@@ -36,11 +39,16 @@ interface PassportContext {
 
 const Ctx = createContext<PassportContext | null>(null);
 
-export function PassportProvider({ catalog, children }: { catalog: Catalog; children: React.ReactNode }) {
+const TRANSLATIONS: Record<string, Record<string, CatalogTranslation>> = { ceuta: { en: ceutaEn } };
+
+export function PassportProvider({ catalog: source, children }: { catalog: Catalog; children: React.ReactNode }) {
   const store = useMemo<PassportStore>(
-    () => (isDemo ? createDemoStore(catalog) : createSupabaseStore()),
-    [catalog],
+    () => (isDemo ? createDemoStore(source) : createSupabaseStore()),
+    [source],
   );
+  // Textos del catálogo en el idioma de la app (nombres de niveles, barrios, resúmenes de los sitios).
+  const [lang] = useAppLang();
+  const catalog = useMemo(() => localizeCatalog(source, TRANSLATIONS[source.city.slug]?.[lang] ?? null), [source, lang]);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState(false);

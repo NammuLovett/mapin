@@ -8,6 +8,20 @@ export interface Pick {
   distance: number | null;
 }
 
+export interface PickTexts {
+  event: string;
+  rain: string;
+  heat: string;
+  wind: (wind: string) => string;
+}
+
+export const PICK_TEXTS_ES: PickTexts = {
+  event: "Hoy hay evento aquí.",
+  rain: "Hoy llueve: plan a cubierto.",
+  heat: "Hace calor: plan a la sombra.",
+  wind: (w) => `Con ${w}, esta es la playa buena.`,
+};
+
 /**
  * Elige 2 o 3 sitios para "ahora mismo" entre los que aún no has visitado.
  * El tiempo no se enseña: solo cambia el orden.
@@ -20,8 +34,10 @@ export function pickForNow(opts: {
   /** Sin `now` no se proponen eventos (no se sabe si están en curso). */
   now?: Date;
   limit?: number;
+  /** Frases del motivo, en el idioma de la app. */
+  texts?: PickTexts;
 }): Pick[] {
-  const { places, visited, weather, position, now, limit = 3 } = opts;
+  const { places, visited, weather, position, now, limit = 3, texts = PICK_TEXTS_ES } = opts;
   const badWeather = !!weather && (weather.rainProbability >= 50 || (weather.maxTemp ?? 0) >= 32);
 
   const scored = places
@@ -35,12 +51,12 @@ export function pickForNow(opts: {
       if (distance !== null) score -= distance / 500; // −1 punto cada 500 m
       if (place.kind === "event") {
         score += 3;
-        reason = "Hoy hay evento aquí.";
+        reason = texts.event;
       }
       if (weather) {
         if (badWeather && place.indoor) {
           score += 2;
-          reason = weather.rainProbability >= 50 ? "Hoy llueve: plan a cubierto." : "Hace calor: plan a la sombra.";
+          reason = weather.rainProbability >= 50 ? texts.rain : texts.heat;
         } else if (badWeather && !place.indoor) {
           score -= 2;
         } else if (!badWeather && !place.indoor) {
@@ -49,7 +65,7 @@ export function pickForNow(opts: {
         if (place.bestWithWind && weather.wind) {
           if (place.bestWithWind === weather.wind) {
             score += 2;
-            reason = `Con ${weather.wind}, esta es la playa buena.`;
+            reason = texts.wind(weather.wind);
           } else {
             score -= 3;
           }

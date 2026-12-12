@@ -149,7 +149,7 @@ export function MapView({
     <div className="relative h-full w-full">
       <div ref={container} className="h-full w-full" role="region" aria-label={`${t.map.mapOf} ${city.name}`} />
       {failed && (
-        <p role="status" className="absolute inset-x-4 top-4 rounded-md bg-white px-4 py-3 text-[14px] leading-snug text-noche shadow-md lg:right-auto lg:left-[450px] lg:max-w-sm">
+        <p role="status" className="absolute inset-x-4 top-4 rounded-md bg-white px-4 py-3 text-[14px] leading-snug text-noche shadow-md lg:right-auto lg:max-w-sm">
           {t.map.noTiles}
         </p>
       )}
@@ -200,9 +200,9 @@ function groupMarkers(
 }
 
 /** En escritorio el panel flotante tapa la izquierda del mapa: se desplaza el centro. */
+// El panel ya no tapa el mapa (va en su propia columna), así que no hace falta margen.
 function panelPadding() {
-  const wide = typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
-  return { top: 0, bottom: 0, right: 0, left: wide ? 430 : 0 };
+  return { top: 0, bottom: 0, right: 0, left: 0 };
 }
 
 /**

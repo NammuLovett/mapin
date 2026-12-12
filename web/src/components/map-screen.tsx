@@ -2,13 +2,13 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { formatDistance, distanceMeters } from "@/lib/geo";
 import { pickForNow } from "@/lib/recommend";
 import { useLocalFlag } from "@/lib/use-local-flag";
 import { useAppLang, useAppText } from "@/i18n/app";
 import type { WeatherNow } from "@/lib/weather";
+import { WeatherCard } from "./weather-card";
 import { CheckInButton } from "./check-in-button";
 import { usePassport } from "./passport-provider";
 
@@ -26,14 +26,28 @@ const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
  * Pantalla principal. Móvil: cabecera, mapa y hoja inferior. Escritorio (≥1024 px): mapa a pantalla
  * completa y un panel flotante a la izquierda con lo mismo (el panel usa `display: contents` en móvil).
  */
-export function MapScreen({ weather }: { weather: WeatherNow | null }) {
+export function MapScreen({
+  weather,
+  initialPlace = null,
+  initialHood = null,
+}: {
+  weather: WeatherNow | null;
+  /** `?lugar=` y `?barrio=` leídos en el servidor, para que el panel llegue ya pintado en el HTML. */
+  initialPlace?: string | null;
+  initialHood?: string | null;
+}) {
   const { catalog, visited, progress, demo, loadError, reload } = usePassport();
   const t = useAppText();
   const [lang, setLang] = useAppLang();
-  const params = useSearchParams();
-  const router = useRouter();
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(null);
-  const [hood, setHood] = useState<string | null>(null);
+  const [hood, setHood] = useState<string | null>(initialHood);
+  const [selected, setSelected] = useState<string | null>(initialPlace);
+  // Si se llega con otro ?lugar= (un enlace dentro de la app), se adopta sin recargar el mapa.
+  const [lastInitial, setLastInitial] = useState(initialPlace);
+  if (lastInitial !== initialPlace) {
+    setLastInitial(initialPlace);
+    setSelected(initialPlace);
+  }
   const [howtoSeen, setHowtoSeen] = useLocalFlag("mapin:como-se-sella");
   const [howtoOpen, setHowtoOpen] = useState(false);
   const [now, setNow] = useState<Date | undefined>(undefined);
@@ -49,7 +63,6 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
 
   const hoods = useMemo(() => catalog.collections.filter((c) => c.kind === "neighborhood"), [catalog]);
   const hoodCol = hoods.find((h) => h.slug === hood) ?? null;
-  const selected = params.get("lugar");
   const mapPlaces = useMemo(
     () => catalog.places.filter((p) => p.location && p.status === "published" && (!hoodCol || hoodCol.places.includes(p.slug))),
     [catalog, hoodCol],
@@ -58,12 +71,15 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
   const placeHood = place ? hoods.find((h) => h.places.includes(place.slug)) : null;
 
   const picks = useMemo(
-    () => pickForNow({ places: catalog.places, visited, weather, position, now }),
-    [catalog, visited, weather, position, now],
+    () => pickForNow({ places: catalog.places, visited, weather, position, now, texts: t.reasons }),
+    [catalog, visited, weather, position, now, t.reasons],
   );
 
-  const select = (slug: string | null) =>
-    router.replace(slug ? `/mapa?lugar=${encodeURIComponent(slug)}` : "/mapa", { scroll: false });
+  // Cambiar de sitio no pide nada al servidor: estado local y la URL se actualiza para poder compartirla.
+  const select = (slug: string | null) => {
+    setSelected(slug);
+    window.history.replaceState(null, "", slug ? `/mapa?lugar=${encodeURIComponent(slug)}` : "/mapa");
+  };
 
   const missing = progress.totalStamps - progress.stamps;
   const showHowto = howtoOpen || (!howtoSeen && progress.stamps === 0 && !place);
@@ -71,8 +87,9 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
 
   return (
     <main className="relative flex flex-1 flex-col lg:h-dvh">
-      {/* Panel: en móvil sus hijos se reparten alrededor del mapa; en escritorio flota a la izquierda. */}
-      <div className="contents lg:absolute lg:top-5 lg:bottom-5 lg:left-5 lg:z-10 lg:flex lg:w-[410px] lg:flex-col lg:overflow-hidden lg:rounded-2xl lg:bg-white lg:shadow-[0_24px_60px_-20px_rgb(41_50_65/0.45)]">
+      {/* Panel: en móvil sus hijos se reparten alrededor del mapa; en escritorio es una columna a la
+          derecha, con el menú a la izquierda y el mapa en el centro sin nada encima. */}
+      <div className="contents lg:absolute lg:inset-y-0 lg:right-0 lg:z-10 lg:flex lg:w-[400px] lg:flex-col lg:overflow-hidden lg:border-l lg:border-gris-claro lg:bg-white xl:w-[420px]">
         <header className="order-1 bg-menta px-5 pt-5 pb-4 text-noche lg:bg-white lg:pb-3">
           <div className="flex items-center justify-between gap-3">
             <h1 className="text-[26px] leading-none font-black tracking-tight">
@@ -129,6 +146,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
               </button>
             </div>
           )}
+          {!place && <WeatherCard weather={weather} places={catalog.places} city={catalog.city.name} />}
           {showHowto && !place && (
             <section aria-labelledby="como" className="rounded-xl bg-noche p-5 text-white">
               <h2 id="como" className="text-[19px] font-black">{t.map.howtoTitle}</h2>
@@ -203,13 +221,6 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
                   </button>
                 )}
               </div>
-              {weather && !hoodCol && (
-                <p className="mt-1 text-[14px] text-gris">
-                  {weather.maxTemp !== null ? `${weather.maxTemp} °C` : ""}
-                  {weather.wind ? ` · ${weather.wind}` : ""}
-                  {weather.rainProbability >= 50 ? ` · ${t.map.rain}` : ""} · {t.map.weatherSource}
-                </p>
-              )}
               <ul className="mt-2 flex flex-col">
                 {(hoodCol
                   ? hoodCol.places.map((s) => ({ place: catalog.places.find((p) => p.slug === s)!, reason: null as string | null, distance: null as number | null })).filter((x) => x.place)
@@ -261,7 +272,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
         </div>
       </div>
 
-      <div className="relative order-2 h-[44dvh] min-h-72 overflow-hidden bg-menta lg:absolute lg:inset-0 lg:h-auto">
+      <div className="relative order-2 h-[44dvh] min-h-72 overflow-hidden bg-menta lg:absolute lg:inset-y-0 lg:right-[400px] lg:left-0 lg:h-auto xl:right-[420px]">
         <MapView
           city={catalog.city}
           places={mapPlaces}
