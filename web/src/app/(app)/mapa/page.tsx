@@ -3,6 +3,8 @@ import { MapScreen } from "@/components/map-screen";
 import { getCatalog } from "@/lib/catalog";
 import { getWeather } from "@/lib/get-weather";
 
+export const metadata = { title: "Mapa" };
+
 export default async function MapaPage() {
   const catalog = await getCatalog("ceuta");
   const weather = await getWeather(catalog.city.aemetMunicipio);

@@ -5,6 +5,9 @@ import TiltedCard from "@/components/bits/TiltedCard";
 import BlurText from "@/components/bits/BlurText";
 import ScrollVelocity from "@/components/bits/ScrollVelocity";
 import type { Dictionary } from "@/i18n";
+import { useRef } from "react";
+import { useInView } from "motion/react";
+import { useCalm } from "./calm";
 
 /**
  * "Sitios populares" de la landing de Figma: banda azul noche con fotos verticales y la etiqueta
@@ -12,19 +15,28 @@ import type { Dictionary } from "@/i18n";
  * nombres que acelera con el scroll (ScrollVelocity). Sin estrellas: Mapin no puntúa sitios.
  */
 export function Popular({ t }: { t: Dictionary["landing"] }) {
+  const { reduce, calm } = useCalm();
+  const band = useRef<HTMLDivElement>(null);
+  const bandInView = useInView(band, { margin: "200px" });
   return (
     <section aria-labelledby="populares" className="relative overflow-hidden bg-noche pt-6 pb-28 text-white">
-      <div aria-hidden="true" className="border-y border-white/10 py-4 text-white/90">
-        <ScrollVelocity
-          texts={[t.marquee.join("  •  ") + "  •  "]}
-          velocity={40}
-          className="px-2 text-[28px] font-black tracking-tight sm:text-[40px]"
-          fadeEdges
-        />
+      <div ref={band} aria-hidden="true" className="border-y border-white/10 py-4 text-white/90">
+        {calm || !bandInView ? (
+          <p className="overflow-hidden px-5 text-[28px] font-black tracking-tight whitespace-nowrap sm:text-[40px]">
+            {t.marquee.join("  •  ")}
+          </p>
+        ) : (
+          <ScrollVelocity
+            texts={[t.marquee.join("  •  ") + "  •  "]}
+            velocity={40}
+            className="px-2 text-[28px] font-black tracking-tight sm:text-[40px]"
+            fadeEdges
+          />
+        )}
       </div>
       <div className="mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8">
         <h2 id="populares" className="text-center text-[34px] font-black tracking-tight sm:text-[44px]">
-          <BlurText text={t.popularTitle} animateBy="letters" delay={30} className="justify-center" />
+          {reduce ? t.popularTitle : <BlurText text={t.popularTitle} animateBy="letters" delay={30} className="justify-center" />}
         </h2>
         <p className="mx-auto mt-3 max-w-[44ch] text-center text-[17px] text-white/75">{t.popularLead}</p>
 
@@ -67,7 +79,7 @@ export function Popular({ t }: { t: Dictionary["landing"] }) {
           ))}
         </ul>
         <div className="mt-12 text-center">
-          <Link href="/mapa" className="btn min-h-12 bg-marca px-7 text-noche hover:bg-white">
+          <Link href="/mapa" className="btn min-h-12 bg-white px-7 text-noche hover:bg-menta">
             {t.popularCta}
           </Link>
         </div>

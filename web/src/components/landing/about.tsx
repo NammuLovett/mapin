@@ -21,7 +21,7 @@ export function About({ t }: { t: Dictionary["landing"] }) {
     <section ref={ref} aria-labelledby="sobre" className="bg-white py-20 sm:py-28">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <h2 id="sobre" className="text-center text-[34px] font-black tracking-tight text-noche sm:text-[44px]">
-          <BlurText text={t.aboutTitle} animateBy="letters" delay={30} className="justify-center" />
+          {reduce ? t.aboutTitle : <BlurText text={t.aboutTitle} animateBy="letters" delay={30} className="justify-center" />}
         </h2>
         <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
           <ol className="space-y-10">

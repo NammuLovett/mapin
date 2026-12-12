@@ -15,7 +15,7 @@ export type MagicLinkResult =
  */
 export async function requestMagicLink(email: string, next = "/mapa"): Promise<MagicLinkResult> {
   if (isDemo) return { ok: true, keptStamps: true };
-  const sb = getSupabaseBrowser();
+  const sb = await getSupabaseBrowser();
   const redirect = `${location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
   const { data } = await sb.auth.getSession();
 

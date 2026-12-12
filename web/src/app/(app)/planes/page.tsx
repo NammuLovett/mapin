@@ -1,3 +1,5 @@
+export const metadata = { title: "Planes" };
+
 export default function PlanesPage() {
   return (
     <main className="flex flex-col gap-4 px-5 pt-6">

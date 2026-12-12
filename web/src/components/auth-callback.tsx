@@ -20,7 +20,7 @@ export function AuthCallback() {
       return;
     }
     (async () => {
-      const sb = getSupabaseBrowser();
+      const sb = await getSupabaseBrowser();
       const code = params.get("code");
       if (code) {
         const { error } = await sb.auth.exchangeCodeForSession(code);

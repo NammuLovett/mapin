@@ -1,3 +1,5 @@
+export const metadata = { title: "Consejos" };
+
 export default function ConsejosPage() {
   return (
     <main className="flex flex-col gap-4 px-5 pt-6">

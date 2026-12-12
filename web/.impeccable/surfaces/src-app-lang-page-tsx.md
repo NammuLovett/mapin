@@ -13,9 +13,9 @@ Constraints: logo slot stays; es/en dictionaries; WCAG 2.2 AA; reduced motion = 
 
 ## Direction contract
 
-THESIS: Mapin is the poster of a neighbourhood fiesta (verbena) for the whole city: fluorescent poster stock, wood-type headlines, bunting. It refuses the clean travel-app default (photo hero, white cards, star ratings) and our rejected stamp-passport draft.
-OWN-WORLD: day-glo poster grounds (cartel yellow #FFE600, verbena pink #FF4F9A, Mapin green #12B76A) printed in one deep ink blue #0E2A47 on white paper for the app; Alfa Slab One wood type for headlines, Bricolage Grotesque for text, Gochi Hand for USE-IT margin notes; bunting strings, round rubber stamps in ink, thick 2.5px ink rules.
-STORY: the visitor sees the city as a fiesta to complete, watches a stamp land in the live app window, understands the four levels, trusts the house rules, opens the map.
-FIRST VIEWPORT: yellow poster ground with swaying bunting across the top, centred pill "Ya en Ceuta", wood-type h1 on 2 lines, one-line lead, two pill buttons (Abrir el mapa in ink, Ya tengo sellos outlined), then the live app window rising from the hero foot, its loop playing a stamp landing.
-FORM: centred headline over one window (Taste deal: hero-centred); impeccable roll position 5 of 7 grounded; seed:76a639811d02dc71 (degraded roll, no challengers).
-FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+THESIS: Mapin follows Nammu's own Figma style guide (file ZiYvcG46mOt17m8QPPaK1r, page "Guía de estilo") as the floor, raised with motion from React Bits. The verbena and "Tinta de Estrecho" directions were rejected and must not return.
+OWN-WORLD: white and mint (#E1F9F4) grounds, Mapin green #00AC8D (text #007A64, button #00866E), night navy #293241, Lato 400-900, 6px-radius buttons, the MAP!N logo with the green pin, free Storyset illustrations, round ink stamps in green for the game moments.
+STORY: the visitor reads "Explora tu ciudad" with the rotating last word, sees a stamp land on the explorer illustration, scrolls through popular places (3D tilt cards), how it works, the four levels stacking, and opens the map.
+FIRST VIEWPORT: left-aligned hero over living contour lines (Waves), green/navy headline with RotatingText word, lead, "¡Exploremos!" magnetic button plus outline button, three counters; explorer illustration on the right with stamp and progress chips.
+APP: desktop = left side menu (as in the Figma "Menú" frames) + full-bleed map + floating 410px panel; mobile = header, map, sheet, bottom tabs.
+FINISH: every pass (critique, audit, harden, polish) leaves its output in .impeccable/review/; Lighthouse mobile >= 90 and axe 0 errors before calling it done.

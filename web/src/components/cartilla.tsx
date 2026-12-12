@@ -103,7 +103,7 @@ export function Cartilla() {
                     <li key={slug}>
                       <Link
                         href={p?.location ? `/mapa?lugar=${slug}` : `/lugar/${slug}`}
-                        aria-label={`${name}: ${on ? "sellado" : "por sellar"}`}
+                        aria-label={`${shortName(name, slug)}${shortName(name, slug) === name ? "" : ` (${name})`}: ${on ? "sellado" : "por sellar"}`}
                         className="block rounded-full transition-transform duration-150 hover:-rotate-3 hover:scale-[1.04]"
                       >
                         {on ? (

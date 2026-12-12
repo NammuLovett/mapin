@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { QrCheckIn } from "@/components/qr-check-in";
 import { getCatalog } from "@/lib/catalog";
 
+export const metadata = { title: "Sellar con QR", robots: { index: false } };
+
 export async function generateStaticParams() {
   const catalog = await getCatalog("ceuta");
   return catalog.places.map((p) => ({ slug: p.slug }));

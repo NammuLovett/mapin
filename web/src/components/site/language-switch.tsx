@@ -25,9 +25,10 @@ export function LanguageSwitch({
       hrefLang={other}
       lang={other}
       className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-[15px] font-bold underline decoration-2 underline-offset-4"
-      aria-label={`${label}: ${otherName}`}
+      title={`${label}: ${otherName}`}
     >
       {otherShort}
+      <span className="sr-only"> ({otherName})</span>
     </Link>
   );
 }

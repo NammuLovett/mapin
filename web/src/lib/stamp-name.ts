@@ -10,7 +10,7 @@ const OVERRIDES: Record<string, string> = {
   "murallas-reales": "Murallas",
   catedral: "Catedral",
   "estacion-maritima": "Estación",
-  "castillo-del-desnarigado": "Desnari­gado",
+  "castillo-del-desnarigado": "Desnarigado",
   "faro-de-punta-almina": "Faro",
   "playa-la-ribera": "La Ribera",
   "playa-el-chorrillo": "Chorrillo",

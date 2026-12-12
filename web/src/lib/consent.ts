@@ -16,7 +16,7 @@ export async function getConsent(purpose: Purpose): Promise<boolean | null> {
     const v = JSON.parse(localStorage.getItem(DEMO_KEY) ?? "{}") as Record<string, boolean>;
     return v[purpose] ?? false;
   }
-  const sb = getSupabaseBrowser();
+  const sb = await getSupabaseBrowser();
   const { data: s } = await sb.auth.getSession();
   if (!s.session) return null; // sin sesión no hay nada que consultar
   const { data, error } = await sb.from("my_consents").select("granted").eq("purpose", purpose).maybeSingle();
@@ -30,7 +30,7 @@ export async function setConsent(purpose: Purpose, granted: boolean): Promise<"s
     localStorage.setItem(DEMO_KEY, JSON.stringify({ ...v, [purpose]: granted }));
     return "saved";
   }
-  const sb = getSupabaseBrowser();
+  const sb = await getSupabaseBrowser();
   const { data: s } = await sb.auth.getSession();
   if (!s.session) return "no_session";
   const { error } = await sb.rpc("set_consent", {
@@ -58,7 +58,7 @@ export async function deleteMyAccount() {
     for (const k of Object.keys(localStorage)) if (k.startsWith("mapin:")) localStorage.removeItem(k);
     return;
   }
-  const sb = getSupabaseBrowser();
+  const sb = await getSupabaseBrowser();
   const { error } = await sb.rpc("delete_my_account");
   if (error) throw error;
   await sb.auth.signOut();

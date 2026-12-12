@@ -45,12 +45,20 @@ export function PassportProvider({ catalog, children }: { catalog: Catalog; chil
 
   useEffect(() => {
     if (isDemo) return;
-    const sb = getSupabaseBrowser();
+    let unsubscribe = () => {};
+    let alive = true;
     const update = (user: { is_anonymous?: boolean } | null | undefined) =>
-      setAccount(!user ? "none" : user.is_anonymous ? "anonymous" : "email");
-    sb.auth.getSession().then(({ data }) => update(data.session?.user));
-    const { data } = sb.auth.onAuthStateChange((_e, session) => update(session?.user));
-    return () => data.subscription.unsubscribe();
+      alive && setAccount(!user ? "none" : user.is_anonymous ? "anonymous" : "email");
+    getSupabaseBrowser().then((sb) => {
+      if (!alive) return;
+      sb.auth.getSession().then(({ data }) => update(data.session?.user));
+      const { data } = sb.auth.onAuthStateChange((_e, session) => update(session?.user));
+      unsubscribe = () => data.subscription.unsubscribe();
+    });
+    return () => {
+      alive = false;
+      unsubscribe();
+    };
   }, []);
 
   useEffect(() => {

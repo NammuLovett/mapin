@@ -55,7 +55,7 @@ export function BottomNav() {
                 <Icon d={it.icon} />
                 {it.label}
                 {it.href === "/cartilla" && (
-                  <span className={`rounded-full px-2 text-[13px] tabular-nums ${on ? "bg-white/20" : "bg-menta text-marca-texto"}`}>
+                  <span className={`rounded-full px-2 text-[13px] tabular-nums ${on ? "bg-white text-marca-texto" : "bg-menta text-marca-texto"}`}>
                     {progress.stamps}/{progress.totalStamps}
                   </span>
                 )}

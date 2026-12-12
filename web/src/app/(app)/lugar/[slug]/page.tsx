@@ -8,6 +8,12 @@ export async function generateStaticParams() {
   return catalog.places.map((p) => ({ slug: p.slug }));
 }
 
+export async function generateMetadata({ params }: PageProps<"/lugar/[slug]">) {
+  const { slug } = await params;
+  const place = placeBySlug(await getCatalog("ceuta"), slug);
+  return place ? { title: place.name, description: place.summary } : {};
+}
+
 export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) {
   const { slug } = await params;
   const catalog = await getCatalog("ceuta");

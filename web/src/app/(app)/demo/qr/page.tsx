@@ -5,6 +5,8 @@ import { getCatalog } from "@/lib/catalog";
 import { isDemo } from "@/lib/env";
 import { DEMO_TOKEN } from "@/lib/store/demo-store";
 
+export const metadata = { title: "QR de prueba" };
+
 /** Solo en modo demo: los carteles QR de cada lugar, para probar el flujo con el móvil. */
 export default async function DemoQrPage() {
   if (!isDemo) notFound();

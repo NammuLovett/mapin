@@ -9,9 +9,8 @@ import type { CheckInOutcome, PassportStore } from "./types";
  * puede vincular email o Google sin perder sus sellos.
  */
 export function createSupabaseStore(): PassportStore {
-  const sb = getSupabaseBrowser();
-
   async function ensureSession() {
+    const sb = await getSupabaseBrowser();
     const { data } = await sb.auth.getSession();
     if (data.session) return data.session;
     const { data: anon, error } = await sb.auth.signInAnonymously();
@@ -21,6 +20,7 @@ export function createSupabaseStore(): PassportStore {
 
   return {
     async load() {
+      const sb = await getSupabaseBrowser();
       const { data: s } = await sb.auth.getSession();
       if (!s.session) return [];
       const { data, error } = await sb.from("my_check_ins").select("place, method, at");
@@ -30,6 +30,7 @@ export function createSupabaseStore(): PassportStore {
     async checkIn(req: CheckInRequest): Promise<CheckInOutcome> {
       try {
         await ensureSession();
+        const sb = await getSupabaseBrowser();
         const { data, error } = await sb.rpc("check_in", {
           p_place: req.place,
           p_method: req.method,

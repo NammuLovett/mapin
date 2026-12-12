@@ -8,7 +8,7 @@ import "../globals.css";
 
 
 export const metadata: Metadata = {
-  title: "Mapin Ceuta · Tu ciudad, completada",
+  title: { default: "Mapin Ceuta · Tu ciudad, completada", template: "%s · Mapin Ceuta" },
   description: "El mapa ilustrado hecho por gente de aquí que se va completando al visitarlo.",
   applicationName: "Mapin",
   appleWebApp: { capable: true, title: "Mapin", statusBarStyle: "default" },
@@ -27,8 +27,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <html lang="es" className={`${fontVariables} h-full antialiased`}>
       <body className="min-h-full font-sans">
         <PassportProvider catalog={catalog}>
+          <a href="#contenido" className="sr-only z-50 rounded-md bg-noche px-4 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+            Saltar al contenido
+          </a>
           <SideNav />
-          <div className="mx-auto flex min-h-dvh max-w-md flex-col pb-20 lg:ml-64 lg:max-w-none lg:bg-[#f4fbf9] lg:pb-0">{children}</div>
+          <div id="contenido" tabIndex={-1} className="flex min-h-dvh flex-col pb-20 outline-none lg:ml-64 lg:bg-menta/50 lg:pb-0">
+            {children}
+          </div>
           <BottomNav />
           <CelebrationOverlay />
         </PassportProvider>

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { About } from "@/components/landing/about";
+import dynamic from "next/dynamic";
 import { Hero } from "@/components/landing/hero";
-import { Levels } from "@/components/landing/levels";
-import { Popular } from "@/components/landing/popular";
+import { PauseMotionButton } from "@/components/landing/calm";
+
+// Lo que queda por debajo del primer pantallazo va en trozos aparte para no frenar la portada.
+const Popular = dynamic(() => import("@/components/landing/popular").then((m) => m.Popular));
+const About = dynamic(() => import("@/components/landing/about").then((m) => m.About));
+const Levels = dynamic(() => import("@/components/landing/levels").then((m) => m.Levels));
 import { getDictionary } from "@/i18n";
 import { hasLocale, owner, siteUrl } from "@/i18n/config";
 import { pageMetadata } from "@/i18n/metadata";
@@ -41,6 +45,7 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <PauseMotionButton t={l} />
       <Hero t={l} lang={lang} />
       <Popular t={l} />
       <About t={l} />
@@ -58,7 +63,7 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
             {owner.email.startsWith("[") ? (
               <p className="inline-flex rounded-md bg-white/10 px-4 py-2 text-[15px]">{owner.email}</p>
             ) : (
-              <a href={`mailto:${owner.email}`} className="btn min-h-12 bg-marca px-7 text-noche hover:bg-white">
+              <a href={`mailto:${owner.email}`} className="btn min-h-12 bg-white px-7 text-noche hover:bg-menta">
                 {l.closeCta}
               </a>
             )}

@@ -108,13 +108,13 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
             <section aria-labelledby="como" className="rounded-xl bg-noche p-5 text-white">
               <h2 id="como" className="text-[19px] font-black">Cómo se consigue un sello</h2>
               <ol className="mt-3 space-y-2.5 text-[15px] leading-snug text-white/85">
-                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-marca text-[13px] font-black text-noche">1</span>Elige un sitio en el mapa o en la lista.</li>
-                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-marca text-[13px] font-black text-noche">2</span>Ve hasta allí y escanea su cartel QR, o pulsa «¡Estoy aquí!».</li>
-                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-marca text-[13px] font-black text-noche">3</span>Completa los sitios de un barrio para subir de nivel.</li>
+                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[13px] font-black text-noche">1</span>Elige un sitio en el mapa o en la lista.</li>
+                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[13px] font-black text-noche">2</span>Ve hasta allí y escanea su cartel QR, o pulsa «¡Estoy aquí!».</li>
+                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[13px] font-black text-noche">3</span>Completa los sitios de un barrio para subir de nivel.</li>
               </ol>
               <button
                 type="button"
-                className="btn mt-4 min-h-11 w-full bg-marca text-noche hover:bg-white"
+                className="btn mt-4 min-h-11 w-full bg-white text-noche hover:bg-menta"
                 onClick={() => {
                   setHowtoSeen(true);
                   setHowtoOpen(false);

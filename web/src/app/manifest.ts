@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Tu ciudad, completada.",
     start_url: "/mapa",
     display: "standalone",
-    background_color: "#FFF8EC",
-    theme_color: "#FFF8EC",
+    background_color: "#FFFFFF",
+    theme_color: "#00AC8D",
     lang: "es",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
