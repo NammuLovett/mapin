@@ -2,64 +2,89 @@
 
 import Link from "next/link";
 import { usePassport } from "./passport-provider";
+import { Stamp, StampSlot } from "./stamp";
+import { shortName } from "@/lib/stamp-name";
 
 export function Cartilla() {
   const { catalog, progress, visited } = usePassport();
   const levels = [...catalog.levels].sort((a, b) => a.rank - b.rank);
 
   return (
-    <main className="flex flex-col gap-4 px-4 pt-5">
-      <header>
-        <h1 className="text-3xl font-extrabold">Mi cartilla de {catalog.city.name}</h1>
-        <p className="mt-1 font-hand text-xl text-muted">
-          {progress.stamps} de {progress.totalStamps} sellos · {progress.completedCollections}{" "}
-          {progress.completedCollections === 1 ? "colección completa" : "colecciones completas"}
+    <main className="flex flex-col">
+      <header className="riso-field on-blue px-5 pt-6 pb-8 text-papel">
+        <h1 className="display text-[40px]">Mi cartilla de {catalog.city.name}</h1>
+        <p className="mt-2 text-[17px]">
+          {progress.stamps} de {progress.totalStamps} sellos. {progress.completedCollections}{" "}
+          {progress.completedCollections === 1 ? "colección completa" : "colecciones completas"}.
         </p>
       </header>
 
-      <section aria-labelledby="niveles" className="card p-4">
-        <h2 id="niveles" className="font-extrabold">
-          Tu nivel: {progress.level.name}
+      <section aria-labelledby="niveles" className="bg-marea px-5 pt-6 pb-7">
+        <h2 id="niveles" className="display text-[30px]">
+          Eres {progress.level.name}
         </h2>
-        <ol className="mt-3 grid grid-cols-4 gap-2">
+        <ol className="mt-4 grid grid-cols-4 items-start gap-2">
           {levels.map((l) => {
             const state = l.rank < progress.level.rank ? "done" : l.rank === progress.level.rank ? "now" : "locked";
-            const bg = state === "now" ? "bg-sun" : state === "done" ? "bg-aqua" : "bg-[#F1EDE4]";
             return (
-              <li key={l.rank} className={`rounded-xl border-2 border-ink p-2 text-center ${bg}`}>
-                <p className="text-[11px] font-extrabold leading-tight [overflow-wrap:anywhere]">{l.name}</p>
-                <p className="mt-1 text-[11px] leading-tight text-muted">{l.rule}</p>
+              <li key={l.rank} className="flex flex-col items-center gap-1.5 text-center">
+                {state === "locked" ? (
+                  <StampSlot label="" className="w-full max-w-[72px] border-tinta/30" />
+                ) : (
+                  <Stamp ring="Mapin" center={l.name} seed={l.name + l.rank} className="w-full max-w-[72px]" />
+                )}
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[13px] leading-tight font-bold [overflow-wrap:anywhere] ${state === "now" ? "bg-subrayado" : ""}`}
+                >
+                  {l.name}
+                </span>
+                <span className="sr-only">
+                  {state === "done" ? "conseguido" : state === "now" ? "tu nivel" : "por conseguir"}. {l.rule}
+                </span>
               </li>
             );
           })}
         </ol>
         {progress.nextLevel && (
-          <p className="mt-3 text-sm">
+          <p className="mt-4 text-[16px] leading-snug">
             Siguiente: <strong>{progress.nextLevel.name}</strong>. {progress.nextLevel.unlocks}.
           </p>
         )}
       </section>
 
       {progress.collections.map(({ collection, done, total, complete }) => (
-        <section key={collection.slug} className="card p-4" aria-label={collection.name}>
-          <div className="flex items-center justify-between">
-            <h2 className="font-extrabold">{collection.name}</h2>
-            <span className={`chip ${complete ? "bg-aqua" : ""}`}>{complete ? "¡Completo!" : `${done} de ${total}`}</span>
+        <section
+          key={collection.slug}
+          aria-labelledby={`col-${collection.slug}`}
+          className="border-b-2 border-dashed border-tinta/15 px-5 py-6 last:border-0"
+        >
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 id={`col-${collection.slug}`} className="text-[22px] leading-tight font-extrabold">
+              {collection.name}
+            </h2>
+            <span
+              className={`shrink-0 rounded-full px-3 py-1 text-[14px] font-bold tabular-nums ${complete ? "bg-sello text-papel" : "bg-marea"}`}
+            >
+              {complete ? "¡Completo!" : `${done} de ${total}`}
+            </span>
           </div>
-          <ul className="mt-3 flex flex-wrap gap-2">
+          <ul className="mt-4 grid grid-cols-3 gap-3">
             {collection.places.map((slug) => {
               const p = catalog.places.find((x) => x.slug === slug);
+              const name = p?.name ?? slug;
               const on = visited.has(slug);
               return (
                 <li key={slug}>
                   <Link
                     href={p?.location ? `/mapa?lugar=${slug}` : `/lugar/${slug}`}
-                    title={p?.name}
-                    aria-label={`${p?.name ?? slug}: ${on ? "sellado" : "pendiente"}`}
-                    className="grid size-11 place-items-center rounded-full border-[2.5px] border-ink text-lg font-extrabold"
-                    style={{ background: on ? collection.color : "#fff", borderStyle: on ? "solid" : "dashed" }}
+                    aria-label={`${name}: ${on ? "sellado" : "por sellar"}`}
+                    className="block rounded-full"
                   >
-                    {on ? "✓" : ""}
+                    {on ? (
+                      <Stamp ring={ringFor(name, catalog.city.name)} center={shortName(name)} seed={slug} className="w-full" />
+                    ) : (
+                      <StampSlot label={shortName(name)} className="w-full text-[15px]" />
+                    )}
                   </Link>
                 </li>
               );
@@ -69,4 +94,12 @@ export function Cartilla() {
       ))}
     </main>
   );
+}
+
+/** El borde del sello lleva el tipo de sitio cuando el centro solo tiene el nombre. */
+function ringFor(name: string, city: string) {
+  const short = shortName(name);
+  if (short === name || name.startsWith(short)) return city;
+  const kind = name.split(/\s+/)[0];
+  return /^(Tómate|Cómete|Prueba)$/i.test(kind) ? city : `${kind} ★ ${city}`;
 }

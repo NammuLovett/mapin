@@ -24,7 +24,14 @@ export function CheckInButton({ place, label = "¡Estoy aquí!" }: { place: Plac
   const [msg, setMsg] = useState<string | null>(null);
 
   if (visited.has(place.slug)) {
-    return <p className="chip bg-aqua">Sello conseguido</p>;
+    return (
+      <p className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sello/10 px-4 font-bold text-sello-texto">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m5 12.5 4.5 4.5L19 7.5" />
+        </svg>
+        Sellado
+      </p>
+    );
   }
 
   async function onClick() {
@@ -57,7 +64,7 @@ export function CheckInButton({ place, label = "¡Estoy aquí!" }: { place: Plac
         {busy ? "Comprobando…" : place.kind === "custom" ? "¡Hecho!" : label}
       </button>
       {msg && (
-        <p role="status" className="text-sm font-semibold text-coral">
+        <p role="status" className="text-[15px] leading-snug font-semibold text-sello-texto">
           {msg}
         </p>
       )}

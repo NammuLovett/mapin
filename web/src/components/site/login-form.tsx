@@ -49,8 +49,8 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
 
   if (sent) {
     return (
-      <div role="status" className="card flex flex-col gap-2 bg-aqua p-5">
-        <h2 className="text-2xl font-extrabold">{t.sentTitle}</h2>
+      <div role="status" className="flex flex-col gap-2 rounded-[18px] bg-marea p-5">
+        <h2 className="display text-3xl">{t.sentTitle}</h2>
         <p>{t.sentText.replace("{email}", sent.email)}</p>
         {sent.keptStamps && <p className="font-bold">{t.sentKeepsStamps}</p>}
         {isDemo && <p className="text-sm">{t.demoNotice}</p>}
@@ -61,7 +61,7 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       <p className="text-lg">{fromNeighborhood ? t.leadFromNeighborhood : t.lead}</p>
-      {isDemo && <p className="rounded-xl border-2 border-dashed border-ink bg-white px-3 py-2 text-sm">{t.demoNotice}</p>}
+      {isDemo && <p className="rounded-[10px] border-2 border-dashed border-tinta/40 px-3 py-2 text-[15px]">{t.demoNotice}</p>}
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={ids.email} className="font-bold">
@@ -79,19 +79,19 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={error === t.errorInvalidEmail}
           aria-describedby={`${ids.hint}${error ? ` ${ids.error}` : ""}`}
-          className="min-h-12 rounded-2xl border-[2.5px] border-ink bg-white px-4 text-lg"
+          className="min-h-13 rounded-[10px] border-2 border-tinta bg-papel px-4 text-lg aria-invalid:border-sello-texto"
         />
-        <p id={ids.hint} className="text-sm text-muted">
+        <p id={ids.hint} className="text-sm text-niebla">
           {t.emailHint}
         </p>
         {error && (
-          <p id={ids.error} role="alert" className="text-sm font-bold text-[#B42318]">
+          <p id={ids.error} role="alert" className="text-sm font-bold text-sello-texto">
             {error}
           </p>
         )}
       </div>
 
-      <fieldset className="rounded-2xl border-2 border-ink p-4">
+      <fieldset className="rounded-[18px] bg-marea p-4">
         <legend className="px-1 text-sm font-bold">{t.consentLegend}</legend>
         <div className="flex gap-3">
           <input
@@ -100,11 +100,11 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             aria-describedby={ids.consentHelp}
-            className="mt-1 size-6 shrink-0 accent-[#007a62]"
+            className="mt-1 size-6 shrink-0 accent-estrecho"
           />
           <label htmlFor={ids.consent}>{t.consentLabel}</label>
         </div>
-        <p id={ids.consentHelp} className="mt-2 text-sm text-muted">
+        <p id={ids.consentHelp} className="mt-2 text-sm text-niebla">
           {t.consentHelp}
         </p>
       </fieldset>
@@ -113,14 +113,14 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
         {busy ? t.submitting : t.submit}
       </button>
 
-      <p className="text-sm text-muted">
+      <p className="text-sm text-niebla">
         {t.privacyBasic}{" "}
-        <Link href={`/${lang}/privacy`} className="font-bold text-ink underline underline-offset-4">
+        <Link href={`/${lang}/privacy`} className="font-bold underline">
           {t.privacyLink}
         </Link>
         .
       </p>
-      <Link href="/mapa" className="text-center font-bold underline underline-offset-4">
+      <Link href="/mapa" className="text-center font-bold text-estrecho underline">
         {t.continueWithout}
       </Link>
     </form>

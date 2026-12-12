@@ -12,7 +12,9 @@ describe("diccionarios", () => {
   it("ningún texto vacío", () => {
     const empty: string[] = [];
     const walk = (v: unknown, path: string) => {
-      if (typeof v === "string") v.trim() || empty.push(path);
+      if (typeof v === "string") {
+        if (!v.trim()) empty.push(path);
+      }
       else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`);
     };
     walk(es, "es");

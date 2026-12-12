@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFF8EC",
+  themeColor: "#1D3FBF",
   width: "device-width",
   initialScale: 1,
 };
@@ -33,45 +33,47 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
       <body className="min-h-dvh font-sans">
         <a
           href="#contenido"
-          className="sr-only z-50 rounded-full bg-ink px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+          className="sr-only z-50 rounded-full bg-subrayado px-4 py-2 font-bold text-tinta focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
         >
           {t.common.skipToContent}
         </a>
-        <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4">
-          <Link href={`/${lang}`} className="rounded-xl">
-            <BrandLogo label={t.common.logoSlot} />
-          </Link>
-          <nav aria-label={t.common.brand} className="flex items-center gap-2">
-            <LanguageSwitch
-              lang={lang}
-              label={t.common.languageLabel}
-              otherName={t.common.otherLanguageName}
-              otherShort={t.common.otherLanguageShort}
-            />
-            <Link href={`/${lang}/login`} className="btn-ghost min-h-11 px-4 text-sm">
-              {t.common.login}
+        <header className="riso-field on-blue text-papel">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
+            <Link href={`/${lang}`} className="rounded-xl">
+              <BrandLogo label={t.common.logoSlot} />
             </Link>
-          </nav>
+            <nav aria-label={t.common.brand} className="flex items-center gap-1">
+              <LanguageSwitch
+                lang={lang}
+                label={t.common.languageLabel}
+                otherName={t.common.otherLanguageName}
+                otherShort={t.common.otherLanguageShort}
+              />
+              <Link href={`/${lang}/login`} className="btn-outline min-h-11 px-4 text-[15px] text-papel">
+                {t.common.login}
+              </Link>
+            </nav>
+          </div>
         </header>
-        <main id="contenido" tabIndex={-1} className="mx-auto max-w-5xl px-4 pb-16 outline-none">
+        <main id="contenido" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <footer className="border-t-[2.5px] border-ink bg-white">
-          <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        <footer className="on-blue bg-tinta text-papel">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 py-8 text-[15px] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
               <li>
-                <Link href={`/${lang}/legal`} className="underline underline-offset-4">
+                <Link href={`/${lang}/legal`} className="underline">
                   {t.footer.legal}
                 </Link>
               </li>
               <li>
-                <Link href={`/${lang}/privacy`} className="underline underline-offset-4">
+                <Link href={`/${lang}/privacy`} className="underline">
                   {t.footer.privacy}
                 </Link>
               </li>
             </ul>
-            <p className="text-muted">
-              {t.footer.mapCredit} · {t.footer.weatherCredit}
+            <p className="text-papel/80">
+              {t.footer.mapCredit}. {t.footer.weatherCredit}
             </p>
           </div>
         </footer>

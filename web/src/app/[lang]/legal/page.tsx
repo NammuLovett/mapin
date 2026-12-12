@@ -22,13 +22,13 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
     [t.legal.emailLabel, owner.email],
   ];
   return (
-    <article className="mx-auto flex max-w-2xl flex-col gap-6 py-8">
+    <article className="mx-auto flex max-w-2xl flex-col gap-6 px-5 py-10 sm:px-8">
       <header>
-        <h1 className="text-4xl font-extrabold">{t.legal.title}</h1>
-        <p className="mt-2 chip bg-sun">{t.common.draftNotice}</p>
+        <h1 className="display text-[clamp(2.4rem,9vw,3.5rem)]">{t.legal.title}</h1>
+        <p className="mt-3 tag bg-subrayado">{t.common.draftNotice}</p>
       </header>
       <p>{t.legal.intro}</p>
-      <dl className="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 p-5">
+      <dl className="grid rounded-[18px] bg-marea grid-cols-[auto_1fr] gap-x-4 gap-y-2 p-5">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="font-bold">{k}</dt>
@@ -37,7 +37,7 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
         ))}
       </dl>
       <section className="flex flex-col gap-2">
-        <h2 className="text-2xl font-extrabold">{t.legal.usageTitle}</h2>
+        <h2 className="text-2xl leading-tight font-extrabold">{t.legal.usageTitle}</h2>
         <p>{t.legal.usage}</p>
       </section>
     </article>

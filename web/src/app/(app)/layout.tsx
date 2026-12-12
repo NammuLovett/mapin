@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFF8EC",
+  themeColor: "#1D3FBF",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -27,7 +27,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <html lang="es" className={`${fontVariables} h-full antialiased`}>
       <body className="min-h-full font-sans">
         <PassportProvider catalog={catalog}>
-          <div className="mx-auto flex min-h-dvh max-w-md flex-col pb-24">{children}</div>
+          <div className="mx-auto flex min-h-dvh max-w-md flex-col pb-20">{children}</div>
           <BottomNav />
           <CelebrationOverlay />
         </PassportProvider>

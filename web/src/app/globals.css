@@ -1,43 +1,111 @@
 @import "tailwindcss";
 
-/* Paleta de los bocetos móviles (Mapin Ceuta). */
+/* "Tinta de Estrecho": papel blanco, una tinta azul, sellos rojos y subrayador amarillo. Ver DESIGN.md. */
 @theme {
-  --color-ink: #141414;
-  --color-cream: #fff8ec;
-  --color-sand: #fff1c9;
-  --color-pine: #007a62;
-  --color-mint: #00a887;
-  --color-sun: #ffd23f;
-  --color-aqua: #7fd9c2;
-  --color-coral: #ff6b4a;
-  --color-muted: #3d3d3d;
+  --color-papel: #ffffff;
+  --color-tinta: #142c86;
+  --color-estrecho: #1d3fbf;
+  --color-marea: #e3e9ff;
+  --color-sello: #e4223c;
+  --color-sello-texto: #c0142c;
+  --color-subrayado: #ffe14a;
+  --color-niebla: #4a5a9c;
   --font-sans: var(--font-bricolage), system-ui, sans-serif;
   --font-hand: var(--font-gochi), cursive;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@utility card {
-  @apply rounded-[20px] border-[2.5px] border-ink bg-white shadow-[3px_3px_0_#141414];
+/* Titulares: Bricolage condensada y de óptica grande. */
+@utility display {
+  font-weight: 800;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-wrap: balance;
 }
+
+/* Un solo par de botones (DESIGN.md §4). */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-[2.5px] border-ink px-5 font-bold shadow-[3px_3px_0_#141414] transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[17px] font-bold select-none disabled:opacity-60;
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 150ms ease;
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 }
+/* Principal sobre papel: azul con texto blanco. */
 @utility btn-primary {
-  @apply btn bg-pine text-white; /* blanco sobre pine: 5,4:1 (sobre mint no llega a 4,5:1) */
+  @apply btn bg-estrecho text-papel;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-tinta);
+    }
+  }
 }
-@utility btn-sun {
-  @apply btn bg-sun text-ink;
+/* Principal sobre campo azul: subrayador. */
+@utility btn-yellow {
+  @apply btn bg-subrayado text-tinta;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: #fff;
+    }
+  }
 }
-@utility btn-ghost {
-  @apply btn bg-white text-ink;
+@utility btn-outline {
+  @apply btn border-2 border-current bg-transparent;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: color-mix(in srgb, currentColor 10%, transparent);
+    }
+  }
 }
-@utility chip {
-  @apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-semibold;
+@utility tag {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-marea px-3 py-1 text-sm font-semibold text-tinta;
 }
 
 html,
 body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: var(--color-papel);
+  color: var(--color-tinta);
+}
+
+::selection {
+  background: var(--color-subrayado);
+  color: var(--color-tinta);
+}
+
+/* Foco siempre visible (WCAG 2.4.7): anillo amarillo con borde azul, se ve sobre papel y sobre azul. */
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--color-subrayado);
+  border-radius: 6px;
+}
+.on-blue :focus-visible {
+  outline-color: var(--color-subrayado);
+  box-shadow: none;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+/* Trama de puntos de risografía para los campos azules. */
+.riso-field {
+  background-color: var(--color-estrecho);
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.4px);
+  background-size: 7px 7px;
+}
+
+/* Sello: tinta roja que se multiplica con lo que hay debajo. */
+.stamp {
+  color: var(--color-sello);
+  mix-blend-mode: multiply;
+}
+.on-blue .stamp {
+  mix-blend-mode: normal;
 }
 
 /* Marcadores del mapa (MapLibre usa elementos HTML). */
@@ -45,27 +113,24 @@ body {
   width: 26px;
   height: 26px;
   border-radius: 9999px;
-  border: 2.5px solid #141414;
+  border: 3px solid var(--color-estrecho);
   background: #fff;
   display: grid;
   place-items: center;
   cursor: pointer;
   padding: 0;
+  transition: transform 150ms var(--ease-out);
 }
 .mapin-marker[data-visited="true"] {
-  background: #00a887;
+  border-color: var(--color-sello);
+  background: var(--color-sello);
+  transform: rotate(-8deg);
 }
 .mapin-marker[data-selected="true"] {
-  outline: 3px solid #ffd23f;
+  box-shadow: 0 0 0 5px var(--color-subrayado);
 }
 
-/* Foco siempre visible (WCAG 2.4.7) con contraste sobre crema y blanco. */
-:focus-visible {
-  outline: 3px solid #007a62;
-  outline-offset: 2px;
-}
-
-/* Quien pide menos movimiento no ve transiciones ni animaciones CSS. Motion usa useReducedMotion. */
+/* Quien pide menos movimiento no ve desplazamientos ni escalas: solo fundidos. Motion usa useReducedMotion. */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

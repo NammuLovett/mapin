@@ -5,7 +5,7 @@ import * as maplibregl from "maplibre-gl";
 import { useEffect, useRef } from "react";
 import type { City, Place } from "@/lib/types";
 
-/** Estilo libre y sin clave. Más adelante: estilo ilustrado propio. */
+/** Estilo libre y sin clave, recoloreado con inkStyle. Más adelante: estilo ilustrado propio. */
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
 // Copiado por scripts/copy-maplibre-worker.mjs en el postinstall.
@@ -51,6 +51,7 @@ export function MapView({
       onPositionRef.current?.({ lat: e.coords.latitude, lng: e.coords.longitude }),
     );
     m.addControl(geo, "top-right");
+    m.on("style.load", () => inkStyle(m));
     map.current = m;
     const all = markers.current;
     return () => {
@@ -92,6 +93,38 @@ export function MapView({
   }, [selected, places]);
 
   return <div ref={container} className="h-full w-full" role="region" aria-label={`Mapa de ${city.name}`} />;
+}
+
+/**
+ * Pasa el estilo de OpenFreeMap a las tintas de Mapin (DESIGN.md §2): papel blanco, agua en
+ * marea, calles en azul claro y rótulos en tinta. Así el mapa parece impreso a dos tintas.
+ */
+function inkStyle(m: maplibregl.Map) {
+  const set = (id: string, prop: string, value: string | number) => {
+    try {
+      m.setPaintProperty(id, prop as Parameters<typeof m.setPaintProperty>[1], value);
+    } catch {
+      /* capa sin esa propiedad */
+    }
+  };
+  for (const layer of m.getStyle().layers ?? []) {
+    const id = layer.id;
+    const water = /water|ocean|sea|river/.test(id);
+    const green = /park|landcover|landuse|grass|wood|forest/.test(id);
+    if (layer.type === "background") set(id, "background-color", "#f2f4fc");
+    else if (layer.type === "fill") {
+      set(id, "fill-color", water ? "#c9d5ff" : green ? "#e6ecfb" : /building/.test(id) ? "#e1e7f9" : "#f2f4fc");
+      set(id, "fill-outline-color", water ? "#c9d5ff" : "#dfe6fb");
+    } else if (layer.type === "fill-extrusion") {
+      set(id, "fill-extrusion-color", "#e9eefc");
+    } else if (layer.type === "line") {
+      set(id, "line-color", water ? "#c9d5ff" : /rail/.test(id) ? "#9fb0e6" : /boundary/.test(id) ? "#7f93d9" : /casing/.test(id) ? "#c7d1f3" : "#ffffff");
+    } else if (layer.type === "symbol") {
+      set(id, "text-color", water ? "#1d3fbf" : "#142c86");
+      set(id, "text-halo-color", "#ffffff");
+      set(id, "icon-opacity", 0.55);
+    }
+  }
 }
 
 const CHECK =

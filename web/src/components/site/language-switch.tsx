@@ -24,7 +24,7 @@ export function LanguageSwitch({
       href={href}
       hrefLang={other}
       lang={other}
-      className="chip min-h-11 text-sm"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-[15px] font-bold underline decoration-2 underline-offset-4"
       aria-label={`${label}: ${otherName}`}
     >
       {otherShort}
