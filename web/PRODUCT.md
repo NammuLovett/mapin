@@ -4,7 +4,7 @@
 
 ## Platform
 
-web (PWA, mobile-first at 375 px)
+web
 
 ## Users
 

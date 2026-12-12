@@ -48,7 +48,7 @@ export function ConsentPreferences({ t }: { t: Dictionary["consent"] }) {
     status.kind === "saved" ? t.saved : status.kind === "error" ? t.error : status.kind === "no_session" ? t.needsSession : status.kind === "deleted" ? t.deleted : "";
 
   return (
-    <section aria-labelledby="preferencias" className="flex flex-col gap-4 rounded-[18px] bg-marea p-5">
+    <section aria-labelledby="preferencias" className="flex flex-col gap-4 rounded-[18px] bg-cartel-claro p-5">
       <h2 id="preferencias" className="text-2xl leading-tight font-extrabold">
         {t.title}
       </h2>
@@ -71,7 +71,7 @@ export function ConsentPreferences({ t }: { t: Dictionary["consent"] }) {
           aria-describedby={ids.help}
           disabled={granted === null || status.kind === "no_session"}
           onClick={() => save(!granted)}
-          className={`btn min-h-11 min-w-28 border-2 border-estrecho text-[15px] ${granted ? "bg-estrecho text-papel" : "bg-papel text-estrecho"}`}
+          className={`btn min-h-11 min-w-28 border-2 border-tinta text-[15px] ${granted ? "bg-tinta text-papel" : "bg-papel text-tinta"}`}
         >
           {granted ? t.on : t.off}
         </button>
@@ -96,7 +96,7 @@ export function ConsentPreferences({ t }: { t: Dictionary["consent"] }) {
         />
         <button
           type="submit"
-          className="btn min-h-11 border-2 border-sello-texto bg-papel text-sello-texto"
+          className="btn min-h-11 border-2 border-rosa-texto bg-papel text-rosa-texto"
           disabled={confirm.trim().toUpperCase() !== t.deleteConfirmWord}
         >
           {t.deleteButton}

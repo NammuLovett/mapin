@@ -20,7 +20,7 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
   const t = getDictionary(lang);
   return (
     <div className="mx-auto flex max-w-md flex-col gap-4 px-5 py-10">
-      <h1 className="display text-[clamp(2.4rem,9vw,3.5rem)]">{t.login.title}</h1>
+      <h1 className="slab text-[clamp(2.4rem,9vw,3.5rem)]">{t.login.title}</h1>
       <Suspense fallback={<p className="text-lg">{t.login.lead}</p>}>
         <LoginForm lang={lang} t={t.login} />
       </Suspense>

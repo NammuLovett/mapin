@@ -12,7 +12,7 @@ import { usePassport } from "./passport-provider";
 
 const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
   ssr: false,
-  loading: () => <div className="grid h-full place-items-center font-hand text-2xl text-estrecho">Desplegando el mapa…</div>,
+  loading: () => <div className="grid h-full place-items-center font-hand text-2xl text-tinta">Desplegando el mapa…</div>,
 });
 
 export function MapScreen({ weather }: { weather: WeatherNow | null }) {
@@ -46,15 +46,17 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
 
   return (
     <main className="flex flex-1 flex-col">
-      <header className="riso-field on-blue px-5 pt-4 pb-9 text-papel">
+      <header className="bg-cartel px-5 pt-4 pb-9 text-tinta">
+        <div className="-mx-5 -mt-4 mb-2">
+        </div>
         <div className="flex items-center justify-between gap-3">
           <h1 className="flex items-baseline gap-2">
-            <span className="display text-[34px]">Mapin</span>
-            <span className="font-hand text-2xl text-subrayado">{catalog.city.name}</span>
+            <span className="slab text-[34px]">Mapin</span>
+            <span className="font-hand text-2xl text-rosa-texto">{catalog.city.name}</span>
           </h1>
           <Link
             href="/cartilla"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-subrayado px-4 font-bold text-tinta tabular-nums"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[2.5px] border-tinta bg-papel px-4 font-bold text-tinta tabular-nums"
             aria-label={`Ver mi cartilla: ${progress.stamps} de ${progress.totalStamps} sellos`}
           >
             <StampIcon />
@@ -66,7 +68,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
         </p>
       </header>
 
-      <div className="relative -mt-5 h-[48dvh] min-h-72 overflow-hidden rounded-t-[22px] bg-marea">
+      <div className="relative -mt-5 h-[48dvh] min-h-72 overflow-hidden rounded-t-[22px] bg-cartel-claro">
         <MapView
           city={catalog.city}
           places={mapPlaces}
@@ -77,10 +79,10 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
         />
         <div className="pointer-events-none absolute bottom-8 left-3 flex gap-2 text-[13px] font-semibold">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-papel px-2.5 py-1 shadow-sm">
-            <span className="size-3 rotate-[-8deg] rounded-full bg-sello" /> Sellado
+            <span className="size-3 rotate-[-8deg] rounded-full bg-rosa" /> Sellado
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-papel px-2.5 py-1 shadow-sm">
-            <span className="size-3 rounded-full border-[2.5px] border-estrecho bg-papel" /> Por sellar
+            <span className="size-3 rounded-full border-[2.5px] border-tinta bg-papel" /> Por sellar
           </span>
         </div>
       </div>
@@ -96,7 +98,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
                     A {formatDistance(distanceMeters(position, place.location))} de ti
                   </p>
                 )}
-                <h2 id="lugar-titulo" className="display text-[30px]">
+                <h2 id="lugar-titulo" className="slab text-[30px]">
                   {place.name}
                 </h2>
                 <p className="mt-1.5 text-[17px] leading-snug">{place.summary}</p>
@@ -104,7 +106,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
               <button
                 type="button"
                 aria-label="Cerrar"
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-marea text-tinta"
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-cartel-claro text-tinta"
                 onClick={() => select(null)}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
@@ -113,7 +115,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
               </button>
             </div>
             <div className="grid grid-cols-2 gap-2.5">
-              <Link href={`/lugar/${place.slug}`} className="btn-outline text-estrecho">
+              <Link href={`/lugar/${place.slug}`} className="btn-outline text-tinta">
                 Ver ficha
               </Link>
               <CheckInButton place={place} />
@@ -121,7 +123,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
           </section>
         ) : (
           <section aria-labelledby="ahora">
-            <h2 id="ahora" className="display text-[30px]">
+            <h2 id="ahora" className="slab text-[30px]">
               Ahora mismo
             </h2>
             <ul className="mt-2 flex flex-col">
@@ -139,7 +141,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
                     {p.distance !== null && (
                       <span className="text-[14px] font-semibold text-niebla tabular-nums">{formatDistance(p.distance)}</span>
                     )}
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-estrecho">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-tinta">
                       <path d="m9 5 7 7-7 7" />
                     </svg>
                   </button>
@@ -152,7 +154,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
         {demo && (
           <p className="rounded-[10px] border-2 border-dashed border-tinta/30 px-3 py-2 text-[14px] leading-snug">
             Modo demo: datos de ejemplo y cartilla guardada en este navegador.{" "}
-            <Link href="/demo/qr" className="font-bold text-estrecho underline">
+            <Link href="/demo/qr" className="font-bold text-tinta underline">
               Ver los QR de prueba
             </Link>
           </p>

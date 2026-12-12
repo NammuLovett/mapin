@@ -96,8 +96,8 @@ export function MapView({
 }
 
 /**
- * Pasa el estilo de OpenFreeMap a las tintas de Mapin (DESIGN.md §2): papel blanco, agua en
- * marea, calles en azul claro y rótulos en tinta. Así el mapa parece impreso a dos tintas.
+ * Pasa el estilo de OpenFreeMap a las tintas de Mapin (DESIGN.md): papel blanco, agua verde claro,
+ * parques amarillo cartel, calles blancas con borde gris y rótulos en tinta azul marino.
  */
 function inkStyle(m: maplibregl.Map) {
   const set = (id: string, prop: string, value: string | number) => {
@@ -111,16 +111,16 @@ function inkStyle(m: maplibregl.Map) {
     const id = layer.id;
     const water = /water|ocean|sea|river/.test(id);
     const green = /park|landcover|landuse|grass|wood|forest/.test(id);
-    if (layer.type === "background") set(id, "background-color", "#f2f4fc");
+    if (layer.type === "background") set(id, "background-color", "#ffffff");
     else if (layer.type === "fill") {
-      set(id, "fill-color", water ? "#c9d5ff" : green ? "#e6ecfb" : /building/.test(id) ? "#e1e7f9" : "#f2f4fc");
-      set(id, "fill-outline-color", water ? "#c9d5ff" : "#dfe6fb");
+      set(id, "fill-color", water ? "#bfeed6" : green ? "#fff7b3" : /building/.test(id) ? "#eef1f5" : "#ffffff");
+      set(id, "fill-outline-color", water ? "#bfeed6" : "#e3e8ee");
     } else if (layer.type === "fill-extrusion") {
-      set(id, "fill-extrusion-color", "#e9eefc");
+      set(id, "fill-extrusion-color", "#eef1f5");
     } else if (layer.type === "line") {
-      set(id, "line-color", water ? "#c9d5ff" : /rail/.test(id) ? "#9fb0e6" : /boundary/.test(id) ? "#7f93d9" : /casing/.test(id) ? "#c7d1f3" : "#ffffff");
+      set(id, "line-color", water ? "#bfeed6" : /rail/.test(id) ? "#8a9bb0" : /boundary/.test(id) ? "#ff4f9a" : /casing/.test(id) ? "#c9d2dc" : "#ffffff");
     } else if (layer.type === "symbol") {
-      set(id, "text-color", water ? "#1d3fbf" : "#142c86");
+      set(id, "text-color", water ? "#0b7a47" : "#0e2a47");
       set(id, "text-halo-color", "#ffffff");
       set(id, "icon-opacity", 0.55);
     }

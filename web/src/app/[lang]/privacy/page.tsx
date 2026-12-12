@@ -19,9 +19,9 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
   return (
     <article className="mx-auto flex max-w-2xl flex-col gap-6 px-5 py-10 sm:px-8">
       <header>
-        <h1 className="display text-[clamp(2.4rem,9vw,3.5rem)]">{t.privacy.title}</h1>
+        <h1 className="slab text-[clamp(2.4rem,9vw,3.5rem)]">{t.privacy.title}</h1>
         <p className="mt-2 text-sm text-niebla">{t.privacy.updated}</p>
-        <p className="mt-3 tag bg-subrayado">{t.common.draftNotice}</p>
+        <p className="mt-3 pill bg-cartel">{t.common.draftNotice}</p>
       </header>
       {t.privacy.sections.map((s) => (
         <section key={s.title} className="flex flex-col gap-2">

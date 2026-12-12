@@ -41,3 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 public/maplibre/
+
+# Assets pesados de Taste Skill (se reinstalan con skills-lock.json)
+.claude/skills/design-taste-frontend/assets/

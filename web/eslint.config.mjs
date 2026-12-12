@@ -13,7 +13,20 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/maplibre/**",
+    // Vendored: design skills and Taste motion layer.
+    ".claude/**",
+    ".taste-skill/**",
+    ".impeccable/**",
   ]),
+  // React Bits se copia tal cual de su repositorio: no reescribimos sus patrones de refs.
+  {
+    files: ["src/components/bits/**"],
+    rules: {
+      "react-hooks/refs": "off",
+      "react-hooks/set-state-in-effect": "off",
+      "@next/next/no-img-element": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

@@ -49,8 +49,8 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
 
   if (sent) {
     return (
-      <div role="status" className="flex flex-col gap-2 rounded-[18px] bg-marea p-5">
-        <h2 className="display text-3xl">{t.sentTitle}</h2>
+      <div role="status" className="flex flex-col gap-2 rounded-[18px] bg-cartel-claro p-5">
+        <h2 className="slab text-3xl">{t.sentTitle}</h2>
         <p>{t.sentText.replace("{email}", sent.email)}</p>
         {sent.keptStamps && <p className="font-bold">{t.sentKeepsStamps}</p>}
         {isDemo && <p className="text-sm">{t.demoNotice}</p>}
@@ -79,19 +79,19 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={error === t.errorInvalidEmail}
           aria-describedby={`${ids.hint}${error ? ` ${ids.error}` : ""}`}
-          className="min-h-13 rounded-[10px] border-2 border-tinta bg-papel px-4 text-lg aria-invalid:border-sello-texto"
+          className="min-h-13 rounded-[10px] border-2 border-tinta bg-papel px-4 text-lg aria-invalid:border-rosa-texto"
         />
         <p id={ids.hint} className="text-sm text-niebla">
           {t.emailHint}
         </p>
         {error && (
-          <p id={ids.error} role="alert" className="text-sm font-bold text-sello-texto">
+          <p id={ids.error} role="alert" className="text-sm font-bold text-rosa-texto">
             {error}
           </p>
         )}
       </div>
 
-      <fieldset className="rounded-[18px] bg-marea p-4">
+      <fieldset className="rounded-[18px] bg-cartel-claro p-4">
         <legend className="px-1 text-sm font-bold">{t.consentLegend}</legend>
         <div className="flex gap-3">
           <input
@@ -100,7 +100,7 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             aria-describedby={ids.consentHelp}
-            className="mt-1 size-6 shrink-0 accent-estrecho"
+            className="mt-1 size-6 shrink-0 accent-tinta"
           />
           <label htmlFor={ids.consent}>{t.consentLabel}</label>
         </div>
@@ -120,7 +120,7 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
         </Link>
         .
       </p>
-      <Link href="/mapa" className="text-center font-bold text-estrecho underline">
+      <Link href="/mapa" className="text-center font-bold text-tinta underline">
         {t.continueWithout}
       </Link>
     </form>

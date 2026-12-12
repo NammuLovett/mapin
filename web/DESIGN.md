@@ -1,70 +1,111 @@
 ---
-name: Mapin · Tinta de Estrecho
-description: Visual system for Mapin v2 (landing + app). Read before touching UI or copy.
+name: Mapin · Guía de estilo de Figma
+description: Sistema visual de Mapin a partir de la guía de estilo de Nammu en Figma, con movimiento de React Bits.
+colors:
+  marca: "#00ac8d"
+  marca-boton: "#00866e"
+  marca-hover: "#006f5a"
+  marca-texto: "#007a64"
+  noche: "#293241"
+  menta: "#e1f9f4"
+  gris: "#555555"
+  gris-claro: "#ececec"
+  exito: "#33b469"
+  aviso: "#ebbc2e"
+  info: "#2f80ed"
+  error: "#ed3a3a"
+typography:
+  display:
+    fontFamily: "Lato, system-ui, sans-serif"
+    fontSize: "4rem"
+    fontWeight: 900
+    lineHeight: 1.02
+  heading:
+    fontFamily: "Lato, system-ui, sans-serif"
+    fontSize: "2.75rem"
+    fontWeight: 900
+    lineHeight: 1.05
+  body:
+    fontFamily: "Lato, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  button:
+    fontFamily: "Lato, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 700
+rounded:
+  button: "6px"
+  card: "18px"
+  panel: "28px"
+spacing:
+  gutter: "20px"
+  section: "80px"
+  section-wide: "112px"
+components:
+  button-primary:
+    backgroundColor: "{colors.marca-boton}"
+    textColor: "#ffffff"
+    rounded: "{rounded.button}"
+    height: "48px"
+  button-primary-hover:
+    backgroundColor: "{colors.marca-hover}"
+  button-outline:
+    backgroundColor: "#ffffff"
+    textColor: "{colors.marca-texto}"
+    rounded: "{rounded.button}"
+  button-disabled:
+    backgroundColor: "{colors.gris-claro}"
+    textColor: "{colors.gris}"
 ---
 
-# Mapin design system: "Tinta de Estrecho"
+# Mapin: guía de estilo
 
-Structure follows the awesome-design-md template (theme, colour, type, components, layout, depth, motion, do/don't). The content is Mapin's own.
+Fuente de verdad: la página "Guía de estilo" del Figma de Nammu (archivo Landing Page) y su landing. Esa guía es el mínimo; las skills (Impeccable, Taste, Emil) y React Bits añaden movimiento encima, nunca la sustituyen.
 
-## 1. Visual theme
+## Overview
 
-Mapin looks like a **two-ink risograph city map that you stamp**. The page is white paper printed in one blue ink (the Strait), with red rubber stamps on top and a yellow highlighter for what you should do next. Hand-written notes in the margins are the local friend talking.
+Mapin es una app alegre y limpia para explorar la ciudad: fondo blanco y menta, verde Mapin, azul noche para las bandas oscuras, ilustraciones de Storyset en verde y fotos reales de los sitios. La portada sigue la estructura de la landing de Figma: portada con ilustración, "Sitios populares" en banda oscura, "Sobre nosotros", bloque oscuro final y pie oscuro.
 
-- **Thesis:** the product is a map you collect, so the interface is printed paper plus stamps. It refuses the travel-app default (photo hero, star ratings, glassy cards) and our own first draft (cream ground, black outlines, hard offset shadows).
-- **Scene:** used outdoors on a phone, in strong Mediterranean light. So: light ground, saturated ink, big type, no thin grey.
-- **Signature:** the stamp. It is the only expressive element and appears where the game happens (landing demo, check-in, celebration, cartilla).
+## Colors
 
-## 2. Colour (3 inks + paper)
+- **Verde Mapin `#00AC8D`** (Primary de la guía): logo, iconos, rellenos grandes, sellos, botones sobre fondo oscuro.
+- **Texto verde `#007A64`**: el verde de la guía no llega a 4,5:1 sobre blanco, así que los titulares verdes usan este tono más hondo.
+- **Botón `#00866E` → hover `#006F5A`**: el mismo patrón de la guía (hover más oscuro) con texto blanco legible.
+- **Azul noche `#293241`** (Secondary): textos principales, bandas oscuras, pie.
+- Fondos de la guía: blanco, menta `#E1F9F4`, gris `#ECECEC`. Grises de texto `#555555`. Estados: éxito, aviso, info y error de la guía.
 
-| Token | Hex | Role |
-|---|---|---|
-| `papel` | `#FFFFFF` | Ground of every page. Not cream. |
-| `tinta` | `#142C86` | All text and line work on paper (12.1:1 on white). Stands in for black: there is no black. |
-| `estrecho` | `#1D3FBF` | The blue ink as a field: hero, bands, primary buttons, map lines (8.3:1 with white). |
-| `marea` | `#E3E9FF` | Blue at ~12 %: sea in illustrations, secondary surfaces, inputs. |
-| `sello` | `#E4223C` | Stamps and game moments only. Large text or graphics; for small red text use `sello-texto`. |
-| `sello-texto` | `#C0142C` | Small red text (6.2:1). |
-| `subrayado` | `#FFE14A` | Highlighter: the one primary action per screen, "you are here", the next step. Yellow on `estrecho` is 6.4:1. |
-| `niebla` | `#4A5A9C` | Secondary text on paper (6.5:1). Never a neutral grey. |
+## Typography
 
-Strategy: **committed**. Blue fields own whole regions (hero, closing band, app header on scroll), not scattered accents. Red is never used for UI chrome or errors-as-decoration; errors use `sello-texto` with an icon and words.
+Lato en toda la interfaz (guía: Black, Bold, Regular). Titulares en Black con tracking ligeramente negativo; cuerpo en Regular 17 px; botones en Bold 16 px.
 
-## 3. Typography
+## Layout
 
-- **Display and UI:** Bricolage Grotesque (variable). Headlines 800 weight, `wdth` 75 (condensed), `opsz` 96, tracking −0.02em, line-height 0.95. Body 400–500 at 17 px / 1.5, measure ≤ 68ch.
-- **Margin notes:** Gochi Hand, only for short annotations (≤ 12 words), never for instructions the user needs to act on, never in buttons.
-- Scale (mobile → desktop): 52/88 hero, 34/48 h2, 22/26 h3, 17 body, 14 small. Numbers in stamps use tabular figures.
-- Sentence case everywhere. No all-caps labels, no eyebrows above headings.
+Móvil primero a 375 px, contenedor de 72 rem. Portada a dos columnas en escritorio (texto a la izquierda, ilustración a la derecha) y apilada en móvil.
 
-## 4. Components
+## Elevation & Depth
 
-- **Buttons (one pair):** primary = `subrayado` fill + `tinta` text on blue fields, `estrecho` fill + white text on paper. Secondary = 2 px `estrecho` outline, transparent. Pill shape, min-height 48 px. Press: `scale(.97)` 120 ms. Hover only under `(hover:hover)`.
-- **Paper sheet:** white, 2 px `tinta` border at 12 % opacity is NOT used; sheets on paper are separated by space or by a `marea` fill. Sheets on blue are plain white with radius 18 px. One radius scale: 999 (pills), 18 (sheets), 10 (inputs, small tiles).
-- **Stamp:** circle with double ring (outer 3 px, inner 1.5 px), text on a circular path, red at 90 % with `mix-blend-mode: multiply`, slight rotation from the place slug (−12°…12°), 1 px ink misregistration. Empty slot: dashed `tinta` ring at 35 % with the place name hand-written.
-- **Route line:** dashed 3 px `estrecho` path with round caps, used to connect steps and in the map legend.
-- **Map markers:** white disc with 3 px `estrecho` ring; visited = small red stamp; selected = yellow halo.
-- **Icons:** authored SVG, 2 px stroke, round caps, `currentColor`. No emoji, no unicode glyphs as icons.
+Sombras suaves en tono azul noche bajo tarjetas flotantes (chapas de la portada, tarjetas de sitios, tarjetas de nivel). Las tarjetas de sitios se inclinan en 3D.
 
-## 5. Layout
+## Shapes
 
-- Mobile first at 375 px, single column, 20 px side margins; landing widens to a 12-column grid at ≥ 900 px with the stamp sheet beside the headline.
-- Left-aligned text. Generous space above headings, tight below.
-- Sections alternate paper and blue fields; never two cards side by side as page structure.
-- App: max-width 28rem, sticky bottom nav, map edge-to-edge with a sheet that rises over it.
+Botones de 6 px (guía). Tarjetas de 18 px, paneles de 28 px. Sellos redondos.
 
-## 6. Depth
+## Components
 
-Paper is flat. Only things that float over the map (bottom sheet, nav) get a real shadow: `0 -8px 24px rgb(20 44 134 / .12)`. No hard offset shadows, no glass, no gradients.
+- **Botones**: lleno, contorno, hover, deshabilitado, con icono (guía de Figma).
+- **Logo**: "logo HOR" de la guía (pin + MAP!N + EXPLORA LA CIUDAD), en versión clara para el pie.
+- **Sello** (`Stamp`): aro doble y texto circular; en verde o en el color de la tarjeta.
 
-## 7. Motion
+## Motion (React Bits, MIT + Commons Clause, copiados en `src/components/bits`)
 
-- Easing: `--ease-out: cubic-bezier(.23,1,.32,1)`; UI 150–250 ms; exits faster than entries.
-- Expressive motion only for game events: stamp lands (scale 1.35 → 1, rotate settles, 320 ms, a small ink "splash" ring), neighbourhood completed, level up. One stamp moment on the landing, triggered by the visitor.
-- `prefers-reduced-motion`: every animation becomes an opacity fade; nothing is hidden behind an animation.
+- Portada: `Waves` (curvas de nivel que responden al cursor), `BlurText`, `RotatingText`, `CountUp`, `Magnet`, ilustración flotando y chapas que entran con muelle.
+- Sitios populares: `ScrollVelocity` (cinta de nombres) y `TiltedCard` (3D con reflejo).
+- Sobre nosotros: entradas al hacer scroll y parallax de la ilustración.
+- Niveles: `ScrollStack` (tarjetas que se apilan).
+- Todo respeta `prefers-reduced-motion`: sin desplazamientos, solo contenido quieto.
 
-## 8. Do / Don't
+## Do's and Don'ts
 
-- Do let blue carry whole regions; do keep one yellow action per screen; do write like a local.
-- Don't use black, cream, grey neutrals, offset shadows, gradient text, glass, star ratings, numbered 01/02/03 badges (the "how it works" stops are a real sequence and may carry numbers), emoji icons, or an all-caps eyebrow.
-- Don't design or imply a logo; the `BrandLogo` slot stays until the user's file arrives.
+- Do: partir siempre de la guía de Figma; verde para acción, azul noche para estructura.
+- Don't: estrellas ni valoraciones (Mapin no puntúa sitios), testimonios inventados, colores fuera de la guía.

@@ -29,11 +29,11 @@ export function QrCheckIn({ slug }: { slug: string }) {
 
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-      <p className="display text-3xl text-estrecho">Mapin</p>
-      <h1 className="display text-[40px]">{place?.name ?? "Sello"}</h1>
+      <p className="slab text-3xl text-tinta">Mapin</p>
+      <h1 className="slab text-[40px]">{place?.name ?? "Sello"}</h1>
       {error ? (
         <>
-          <p role="alert" className="text-[17px] font-semibold text-sello-texto">
+          <p role="alert" className="text-[17px] font-semibold text-rosa-texto">
             {error}
           </p>
           <Link href="/mapa" className="btn-primary">
@@ -41,7 +41,7 @@ export function QrCheckIn({ slug }: { slug: string }) {
           </Link>
         </>
       ) : (
-        <p className="font-hand text-3xl text-estrecho" role="status">
+        <p className="font-hand text-3xl text-tinta" role="status">
           Poniendo tu sello…
         </p>
       )}

@@ -11,16 +11,18 @@ export function Cartilla() {
 
   return (
     <main className="flex flex-col">
-      <header className="riso-field on-blue px-5 pt-6 pb-8 text-papel">
-        <h1 className="display text-[40px]">Mi cartilla de {catalog.city.name}</h1>
+      <header className="bg-cartel px-5 pt-6 pb-8 text-tinta">
+        <div className="-mx-5 -mt-6 mb-2">
+        </div>
+        <h1 className="slab text-[40px]">Mi cartilla de {catalog.city.name}</h1>
         <p className="mt-2 text-[17px]">
           {progress.stamps} de {progress.totalStamps} sellos. {progress.completedCollections}{" "}
           {progress.completedCollections === 1 ? "colección completa" : "colecciones completas"}.
         </p>
       </header>
 
-      <section aria-labelledby="niveles" className="bg-marea px-5 pt-6 pb-7">
-        <h2 id="niveles" className="display text-[30px]">
+      <section aria-labelledby="niveles" className="bg-cartel-claro px-5 pt-6 pb-7">
+        <h2 id="niveles" className="slab text-[30px]">
           Eres {progress.level.name}
         </h2>
         <ol className="mt-4 grid grid-cols-4 items-start gap-2">
@@ -34,7 +36,7 @@ export function Cartilla() {
                   <Stamp ring="Mapin" center={l.name} seed={l.name + l.rank} className="w-full max-w-[72px]" />
                 )}
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[13px] leading-tight font-bold [overflow-wrap:anywhere] ${state === "now" ? "bg-subrayado" : ""}`}
+                  className={`rounded-full px-2 py-0.5 text-[12px] leading-tight font-bold hyphens-auto ${state === "now" ? "bg-rosa" : ""}`}
                 >
                   {l.name}
                 </span>
@@ -63,7 +65,7 @@ export function Cartilla() {
               {collection.name}
             </h2>
             <span
-              className={`shrink-0 rounded-full px-3 py-1 text-[14px] font-bold tabular-nums ${complete ? "bg-sello text-papel" : "bg-marea"}`}
+              className={`shrink-0 rounded-full px-3 py-1 text-[14px] font-bold tabular-nums ${complete ? "bg-rosa text-papel" : "bg-cartel-claro"}`}
             >
               {complete ? "¡Completo!" : `${done} de ${total}`}
             </span>

@@ -26,7 +26,7 @@ export function BottomNav() {
               <Link
                 href={it.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-[13px] font-bold transition-colors duration-150 ${active ? "bg-estrecho text-papel" : "text-tinta"}`}
+                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-[13px] font-bold transition-colors duration-150 ${active ? "bg-tinta text-papel" : "text-tinta"}`}
               >
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={it.icon} />

@@ -24,11 +24,11 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
   return (
     <article className="mx-auto flex max-w-2xl flex-col gap-6 px-5 py-10 sm:px-8">
       <header>
-        <h1 className="display text-[clamp(2.4rem,9vw,3.5rem)]">{t.legal.title}</h1>
-        <p className="mt-3 tag bg-subrayado">{t.common.draftNotice}</p>
+        <h1 className="slab text-[clamp(2.4rem,9vw,3.5rem)]">{t.legal.title}</h1>
+        <p className="mt-3 pill bg-cartel">{t.common.draftNotice}</p>
       </header>
       <p>{t.legal.intro}</p>
-      <dl className="grid rounded-[18px] bg-marea grid-cols-[auto_1fr] gap-x-4 gap-y-2 p-5">
+      <dl className="grid rounded-[18px] bg-cartel-claro grid-cols-[auto_1fr] gap-x-4 gap-y-2 p-5">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="font-bold">{k}</dt>

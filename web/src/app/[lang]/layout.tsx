@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1D3FBF",
+  themeColor: "#00AC8D",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,27 +29,30 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
   const t = getDictionary(lang);
 
   return (
-    <html lang={lang} className={`${fontVariables} antialiased`}>
+    <html lang={lang} className={`${fontVariables} antialiased`} suppressHydrationWarning>
       <body className="min-h-dvh font-sans">
         <a
           href="#contenido"
-          className="sr-only z-50 rounded-full bg-subrayado px-4 py-2 font-bold text-tinta focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+          className="sr-only z-50 rounded-md bg-marca-boton px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
         >
           {t.common.skipToContent}
         </a>
-        <header className="riso-field on-blue text-papel">
-          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
-            <Link href={`/${lang}`} className="rounded-xl">
-              <BrandLogo label={t.common.logoSlot} />
+        <header className="sticky top-0 z-40 border-b border-gris-claro/70 bg-white/85 backdrop-blur-md">
+          <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
+            <Link href={`/${lang}`} className="rounded-md">
+              <BrandLogo label={t.common.logoSlot} className="h-10 w-auto" />
             </Link>
-            <nav aria-label={t.common.brand} className="flex items-center gap-1">
+            <nav aria-label={t.common.brand} className="flex items-center gap-1 sm:gap-3">
+              <Link href="/mapa" className="hidden rounded-md px-3 py-2 text-[15px] font-bold text-noche hover:text-marca-texto sm:block">
+                {t.footer.map}
+              </Link>
               <LanguageSwitch
                 lang={lang}
                 label={t.common.languageLabel}
                 otherName={t.common.otherLanguageName}
                 otherShort={t.common.otherLanguageShort}
               />
-              <Link href={`/${lang}/login`} className="btn-outline min-h-11 px-4 text-[15px] text-papel">
+              <Link href={`/${lang}/login`} className="btn-primary min-h-10 px-5 text-[15px]">
                 {t.common.login}
               </Link>
             </nav>
@@ -58,26 +61,40 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
         <main id="contenido" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <footer className="on-blue bg-tinta text-papel">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 py-8 text-[15px] sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              <li>
-                <Link href={`/${lang}/legal`} className="underline">
-                  {t.footer.legal}
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${lang}/privacy`} className="underline">
-                  {t.footer.privacy}
-                </Link>
-              </li>
-            </ul>
-            <p className="text-papel/80">
-              {t.footer.mapCredit}. {t.footer.weatherCredit}
-            </p>
+        <footer className="bg-noche text-white">
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
+            <div>
+              <BrandLogo label={t.common.logoSlot} tone="light" className="h-14 w-auto" />
+            </div>
+            <nav aria-labelledby="pie-menu">
+              <h2 id="pie-menu" className="text-[15px] font-black">{t.footer.menu}</h2>
+              <ul className="mt-4 space-y-2 text-[15px] text-white/75">
+                <li><Link href={`/${lang}`} className="hover:text-white">{t.footer.home}</Link></li>
+                <li><Link href="/mapa" className="hover:text-white">{t.footer.map}</Link></li>
+                <li><Link href="/cartilla" className="hover:text-white">{t.footer.stamps}</Link></li>
+              </ul>
+            </nav>
+            <nav aria-labelledby="pie-legal">
+              <h2 id="pie-legal" className="text-[15px] font-black">{t.footer.company}</h2>
+              <ul className="mt-4 space-y-2 text-[15px] text-white/75">
+                <li><Link href={`/${lang}/legal`} className="hover:text-white">{t.footer.legal}</Link></li>
+                <li><Link href={`/${lang}/privacy`} className="hover:text-white">{t.footer.privacy}</Link></li>
+              </ul>
+            </nav>
+            <div>
+              <h2 className="text-[15px] font-black">{t.footer.credits}</h2>
+              <ul className="mt-4 space-y-2 text-[14px] text-white/75">
+                <li>{t.footer.mapCredit}</li>
+                <li>{t.footer.weatherCredit}</li>
+                <li>
+                  <a href="https://storyset.com" className="underline hover:text-white">{t.footer.illustrationCredit}</a>
+                </li>
+              </ul>
+            </div>
           </div>
+          <p className="mx-auto w-full max-w-6xl border-t border-white/10 px-5 py-6 text-[14px] text-white/60 sm:px-8">{t.footer.copyright}</p>
         </footer>
-      </body>
+              </body>
     </html>
   );
 }

@@ -10,7 +10,7 @@ export default function GlobalNotFound() {
     <html lang="es" className={fontVariables}>
       <body className="grid min-h-dvh place-items-center bg-papel text-tinta p-6 font-sans">
         <main className="flex max-w-md flex-col items-center gap-4 text-center">
-          <h1 className="display text-5xl">Este sitio no está en el mapa</h1>
+          <h1 className="slab text-5xl">Este sitio no está en el mapa</h1>
           <p lang="en" className="text-niebla">
             This place isn&apos;t on the map.
           </p>

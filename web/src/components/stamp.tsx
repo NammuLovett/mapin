@@ -1,3 +1,4 @@
+import type React from "react";
 import { useId } from "react";
 
 /** Giro estable a partir del nombre: cada sello cae torcido, pero siempre igual. */
@@ -15,13 +16,14 @@ type StampProps = {
   /** Semilla del giro; por defecto, el texto del borde. */
   seed?: string;
   className?: string;
+  style?: React.CSSProperties;
 };
 
 /**
  * Sello de caucho en SVG (DESIGN.md §4): doble aro, texto en círculo y un desfase de 1 px
  * como en la risografía. Es decorativo: quien lo usa pone el texto accesible al lado.
  */
-export function Stamp({ ring, center, seed, className = "" }: StampProps) {
+export function Stamp({ ring, center, seed, className = "", style }: StampProps) {
   const id = useId();
   const tilt = stampTilt(seed ?? ring);
   const words = center.split(" ");
@@ -34,7 +36,7 @@ export function Stamp({ ring, center, seed, className = "" }: StampProps) {
       aria-hidden="true"
       focusable="false"
       className={`stamp ${className}`}
-      style={{ rotate: `${tilt}deg` }}
+      style={{ rotate: `${tilt}deg`, ...style }}
     >
       <defs>
         <path id={`${id}-arc`} d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
@@ -61,7 +63,6 @@ export function Stamp({ ring, center, seed, className = "" }: StampProps) {
           fill="currentColor"
           fontWeight="800"
           fontSize={long ? 13 : 18}
-          style={{ fontVariationSettings: '"wdth" 75, "opsz" 96' }}
         >
           {words.length > 1 ? (
             <>

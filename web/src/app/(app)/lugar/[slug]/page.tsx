@@ -19,7 +19,9 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
 
   return (
     <main className="flex flex-col">
-      <header className="riso-field on-blue relative px-5 pt-4 pb-8 text-papel">
+      <header className="bg-cartel relative px-5 pt-4 pb-8 text-tinta">
+        <div className="-mx-5 -mt-4 mb-2">
+        </div>
         <Link
           href={`/mapa?lugar=${place.slug}`}
           className="inline-flex min-h-11 items-center gap-1.5 rounded-full pr-3 font-bold underline"
@@ -29,8 +31,8 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
           </svg>
           Mapa
         </Link>
-        <p className="mt-6 font-hand text-2xl text-subrayado">{hood?.name ?? catalog.city.name}</p>
-        <h1 className="display mt-1 text-[clamp(2.6rem,12vw,3.5rem)]">{place.name}</h1>
+        <p className="mt-6 font-hand text-2xl text-rosa-texto">{hood?.name ?? catalog.city.name}</p>
+        <h1 className="slab mt-1 text-[clamp(2.6rem,12vw,3.5rem)]">{place.name}</h1>
         <ul className="mt-4 flex flex-wrap gap-2" aria-label="Categorías">
           {categories.map((c) => (
             <li key={c} className="rounded-full bg-papel/15 px-3 py-1 text-[14px] font-semibold">
@@ -49,7 +51,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
           </p>
         )}
         {place.tip && (
-          <aside aria-label="Consejo local" className="rounded-[18px] bg-subrayado px-5 py-4">
+          <aside aria-label="Consejo local" className="rounded-[18px] bg-cartel px-5 py-4">
             <p className="font-hand text-[22px] leading-snug">«{place.tip.text}»</p>
             <p className="mt-2 text-[14px] font-semibold">{place.tip.author}</p>
           </aside>
@@ -58,7 +60,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
           <CheckInButton place={place} label="¡Estoy aquí!" />
           {place.location && (
             <a
-              className="btn-outline text-estrecho"
+              className="btn-outline text-tinta"
               href={`https://www.google.com/maps/dir/?api=1&destination=${place.location.lat},${place.location.lng}`}
               target="_blank"
               rel="noreferrer"
