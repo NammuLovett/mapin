@@ -28,7 +28,7 @@ Es para un concurso de startups. Dueño: Nammu, a título personal. Acción prin
 - La guía de Figma es el mínimo: las skills (Impeccable, Emil Kowalski, Taste) sirven para mejorarla, no para sustituirla.
 
 ## Reglas
-1. Usar solo colores y fuentes de `DESIGN.md` (Lato; verde #00AC8D, texto verde #007A64, botón #00866E, noche #293241, menta #E1F9F4). Nada de estilos inventados: Nammu ya rechazó tres.
+1. Usar solo colores y fuentes de `DESIGN.md` (Lato; Caveat solo para notas a mano decorativas, con sus reglas en DESIGN.md; verde #00AC8D, texto verde #007A64, botón #00866E, noche #293241, menta #E1F9F4). Nada de estilos inventados: Nammu ya rechazó tres.
 2. Para enseñar una propuesta visual, mandar capturas o una vista previa. Nammu no elige estilos a partir de texto.
 3. Todo texto visible va en los diccionarios es/en, nunca escrito en el componente.
 4. Nunca inventar horarios, precios, teléfonos ni datos históricos: `[PENDIENTE: dato]`.

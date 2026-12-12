@@ -81,6 +81,12 @@ Mapin es una app alegre y limpia para explorar la ciudad: fondo blanco y menta, 
 
 Lato en toda la interfaz (guía: Black, Bold, Regular). Titulares en Black con tracking ligeramente negativo; cuerpo en Regular 17 px; botones en Bold 16 px.
 
+**Notas a mano (Caveat Bold, token `font-nota`).** Única excepción a «solo Lato», para el aire de los mapas USE-IT. Reglas:
+- Solo en anotaciones decorativas (`aria-hidden`): notas pegadas en fotos, la nota con flecha de la portada. Nunca en botones, titulares, formularios ni en la app.
+- Frases cortas (máx. ~6 palabras), siempre ladeadas (±3–6°), en amarillo aviso #EBBC2E o verde texto #007A64.
+- Lo que digan no puede ser información imprescindible: si importa, también está en texto normal.
+- Sin precarga (no cuenta para la primera pintura).
+
 ## Layout
 
 Móvil primero a 375 px, contenedor de 72 rem. Portada a dos columnas en escritorio (texto a la izquierda, ilustración a la derecha) y apilada en móvil.

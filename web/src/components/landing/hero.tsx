@@ -93,7 +93,7 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
         </motion.div>
 
         {/* El momento de juego: un sello de Mapin cae sobre el cielo de Ceuta. */}
-        <div aria-hidden="true" className="pointer-events-none absolute top-5 right-4 w-[108px] text-white drop-shadow-[0_4px_14px_rgb(14_20_30/0.35)] sm:w-[150px] lg:top-[9%] lg:right-[9%] lg:w-[210px]">
+        <div aria-hidden="true" className="pointer-events-none absolute top-9 right-4 w-[100px] text-white drop-shadow-[0_4px_14px_rgb(14_20_30/0.35)] sm:w-[150px] lg:top-[9%] lg:right-[9%] lg:w-[210px]">
           <div className="entra-sello" style={{ "--d": "0.9s" } as React.CSSProperties}>
             <Stamp ring="MAPIN ★ CEUTA" center={t.heroStamp} seed="portada" style={{ "--stamp-color": "#00ac8d", "--stamp-blend": "normal" } as React.CSSProperties} />
           </div>
