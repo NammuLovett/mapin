@@ -1,4 +1,4 @@
-import { Lato } from "next/font/google";
+import { Caveat, Lato } from "next/font/google";
 
 // Guía de estilo de Mapin (Figma): una sola familia, Lato, en 400, 700 y 900.
 const lato = Lato({
@@ -10,4 +10,13 @@ const lato = Lato({
   display: "swap",
 });
 
-export const fontVariables = lato.variable;
+// Notas escritas a mano (el aire de los mapas USE-IT): solo en anotaciones, nunca en texto que haya que leer.
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
+  preload: false,
+});
+
+export const fontVariables = `${lato.variable} ${caveat.variable}`;

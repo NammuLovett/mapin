@@ -4,11 +4,12 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { preload } from "react-dom";
 import { memo, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform, type Target } from "motion/react";
 import RotatingText from "@/components/bits/RotatingText";
 import Magnet from "@/components/bits/Magnet";
 import type { Dictionary } from "@/i18n";
 import { useCalm } from "./calm";
+import { HandArrow, HandNote } from "./hand";
 
 
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -27,8 +28,8 @@ const { props: mobilePhoto } = getImageProps({
   alt: "",
   width: 1400,
   height: 1185,
-  quality: 60,
-  sizes: "(min-width: 640px) 130vw, 110vw",
+  quality: 50,
+  sizes: "(min-width: 640px) 130vw, 100vw",
 });
 const {
   props: { srcSet: desktopSrcSet },
@@ -80,7 +81,7 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
           <div className={`absolute inset-x-0 top-0 h-[64%] lg:inset-0 lg:h-full ${calm ? "" : "camara-lenta"}`}>
             <picture>
               <source media="(min-width: 1024px)" srcSet={desktopPhoto.srcSet} sizes={desktopPhoto.sizes} />
-              <img {...mobilePhoto} alt="" loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_60%] lg:object-[50%_50%]" />
+              <img {...mobilePhoto} alt="" loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_60%] contrast-[1.12] saturate-[1.2] lg:object-[50%_50%]" />
             </picture>
           </div>
           {/* Velo para leer el texto: oscuro abajo y a la izquierda, la foto limpia arriba a la derecha. */}
@@ -147,9 +148,15 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
                 </Link>
               </div>
             </div>
-            {/* Barra para elegir barrio (como el buscador flotante de Way Farer). */}
-            <div className="entra-sube hidden shrink-0 rounded-2xl bg-white/95 p-3 pl-5 shadow-[0_30px_70px_-24px_rgb(0_0_0/0.6)] backdrop-blur lg:block" style={{ "--d": "0.3s" } as React.CSSProperties}>
-              {hoods}
+            {/* Barra para elegir barrio (como el buscador flotante de Way Farer), con una nota a mano. */}
+            <div className="relative hidden shrink-0 lg:block">
+              <div className="pointer-events-none absolute -top-[74px] left-4 flex items-end gap-1 text-aviso [text-shadow:0_2px_10px_rgb(14_20_30/0.6)]">
+                <HandNote className="-rotate-6 text-[32px]">{t.heroNote}</HandNote>
+                <HandArrow className="h-14 w-16 translate-y-5 drop-shadow-[0_2px_6px_rgb(14_20_30/0.5)]" delay="1s" />
+              </div>
+              <div className="entra-sube rounded-2xl bg-white/95 p-3 pl-5 shadow-[0_30px_70px_-24px_rgb(0_0_0/0.6)] backdrop-blur" style={{ "--d": "0.3s" } as React.CSSProperties}>
+                {hoods}
+              </div>
             </div>
           </div>
 
@@ -164,7 +171,10 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
       </div>
 
       {/* Móvil: los barrios debajo de la foto. */}
-      <div className="bg-white px-5 pt-6 pb-10 sm:px-8 lg:hidden">{hoods}</div>
+      <div className="bg-white px-5 pt-5 pb-10 sm:px-8 lg:hidden">
+        <HandNote className="mb-2 -rotate-3 text-marca-texto">{t.heroNote}</HandNote>
+        {hoods}
+      </div>
     </section>
   );
 }
@@ -180,7 +190,8 @@ const RotatingWord = memo(function RotatingWord({ words }: { words: string[] }) 
       staggerDuration={0.015}
       splitBy="characters"
       transition={{ type: "spring", damping: 30, stiffness: 520 }}
-      exit={{ y: "-120%", opacity: 0 }}
+      // Salida rápida: la caja verde casi no se queda vacía entre palabra y palabra.
+      exit={{ y: "-120%", opacity: 0, transition: { duration: 0.16, ease: "easeIn" } } as Target}
       mainClassName="overflow-hidden rounded-xl bg-marca-boton px-[0.22em] pb-[0.08em] text-white"
       elementLevelClassName="inline-block"
     />

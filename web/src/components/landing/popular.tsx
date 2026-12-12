@@ -8,6 +8,7 @@ import type { Dictionary } from "@/i18n";
 import { useRef } from "react";
 import { useInView } from "motion/react";
 import { useCalm } from "./calm";
+import { HandNote, HandUnderline } from "./hand";
 
 /**
  * "Sitios populares" de la landing de Figma: banda azul noche con fotos verticales y la etiqueta
@@ -38,11 +39,16 @@ export function Popular({ t }: { t: Dictionary["landing"] }) {
         <h2 id="populares" className="text-center text-[34px] font-black tracking-tight sm:text-[44px]">
           {reduce ? t.popularTitle : <BlurText text={t.popularTitle} animateBy="letters" delay={30} className="justify-center" />}
         </h2>
+        <HandUnderline className="mx-auto -mt-1 h-4 w-56 text-marca sm:w-72" />
         <p className="mx-auto mt-3 max-w-[44ch] text-center text-[17px] text-white/75">{t.popularLead}</p>
 
         <ul className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {t.popular.map((p, i) => (
-            <li key={p.name}>
+            <li key={p.name} className="relative">
+              {/* Nota a mano pegada a la foto, como en los mapas USE-IT. */}
+              <HandNote className={`pointer-events-none absolute -top-5 z-10 rounded-sm bg-aviso px-3 py-1.5 text-[22px] text-noche shadow-[0_8px_18px_-8px_rgb(0_0_0/0.6)] ${i % 2 ? "right-3 rotate-3" : "left-3 -rotate-3"}`}>
+                {p.note}
+              </HandNote>
               <Link href={p.href} className="block rounded-[18px]">
                 <TiltedCard
                   imageSrc={p.image}

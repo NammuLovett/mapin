@@ -42,6 +42,7 @@ export const es = {
     heroImages: ["/img/parque-maritimo.webp", "/img/murallas-reales.webp", "/img/playa-ribera.webp", "/img/casa-dragones.webp"],
     heroImagesAlt: ["Parque Marítimo", "Murallas Reales", "Playa de La Ribera", "Casa de los Dragones"],
     heroCredit: "Foto: Panorámica de Ceuta desde el mirador de Isabel II, de",
+    heroNote: "¡Empieza por un barrio!",
     plannerTitle: "¿Por dónde empiezas?",
     plannerLead: "Elige un barrio y sella sus sitios para completarlo.",
     plannerHoods: [
@@ -61,10 +62,10 @@ export const es = {
     popularTitle: "Sitios populares",
     popularLead: "Pasa el dedo o el ratón por encima. Cada uno tiene su sello.",
     popular: [
-      { name: "Casa de los Dragones", hood: "Centro", href: "/mapa", image: "/img/casa-dragones.webp" },
-      { name: "Murallas Reales", hood: "Centro", href: "/lugar/murallas-reales", image: "/img/murallas-reales.webp" },
-      { name: "Parque Marítimo", hood: "Puerto y La Ribera", href: "/lugar/parque-maritimo", image: "/img/parque-maritimo.webp" },
-      { name: "Playa de La Ribera", hood: "Puerto y La Ribera", href: "/lugar/playa-la-ribera", image: "/img/playa-ribera.webp" },
+      { name: "Casa de los Dragones", hood: "Centro", href: "/mapa", image: "/img/casa-dragones.webp", note: "mira arriba: 4 dragones" },
+      { name: "Murallas Reales", hood: "Centro", href: "/lugar/murallas-reales", image: "/img/murallas-reales.webp", note: "cruza el foso por el puente" },
+      { name: "Parque Marítimo", hood: "Puerto y La Ribera", href: "/lugar/parque-maritimo", image: "/img/parque-maritimo.webp", note: "agua salada junto a la muralla" },
+      { name: "Playa de La Ribera", hood: "Puerto y La Ribera", href: "/lugar/playa-la-ribera", image: "/img/playa-ribera.webp", note: "a dos pasos del centro" },
     ],
     popularStamp: "Sello con QR",
     popularCta: "Ver todo el mapa",

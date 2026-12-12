@@ -40,6 +40,7 @@ export const en: Dictionary = {
     heroImages: ["/img/parque-maritimo.webp", "/img/murallas-reales.webp", "/img/playa-ribera.webp", "/img/casa-dragones.webp"],
     heroImagesAlt: ["Parque Marítimo", "Murallas Reales", "Playa de La Ribera", "Casa de los Dragones"],
     heroCredit: "Photo: Ceuta from the Isabel II viewpoint, by",
+    heroNote: "Start with a neighbourhood!",
     plannerTitle: "Where do you start?",
     plannerLead: "Pick a neighbourhood and stamp its places to complete it.",
     plannerHoods: [
@@ -59,10 +60,10 @@ export const en: Dictionary = {
     popularTitle: "Popular places",
     popularLead: "Hover or drag your finger over them. Each one has its stamp.",
     popular: [
-      { name: "Casa de los Dragones", hood: "Centro", href: "/mapa", image: "/img/casa-dragones.webp" },
-      { name: "Murallas Reales", hood: "Centro", href: "/lugar/murallas-reales", image: "/img/murallas-reales.webp" },
-      { name: "Parque Marítimo", hood: "Port and La Ribera", href: "/lugar/parque-maritimo", image: "/img/parque-maritimo.webp" },
-      { name: "La Ribera beach", hood: "Port and La Ribera", href: "/lugar/playa-la-ribera", image: "/img/playa-ribera.webp" },
+      { name: "Casa de los Dragones", hood: "Centro", href: "/mapa", image: "/img/casa-dragones.webp", note: "look up: 4 dragons" },
+      { name: "Murallas Reales", hood: "Centro", href: "/lugar/murallas-reales", image: "/img/murallas-reales.webp", note: "cross the moat on the bridge" },
+      { name: "Parque Marítimo", hood: "Port and La Ribera", href: "/lugar/parque-maritimo", image: "/img/parque-maritimo.webp", note: "saltwater pools by the walls" },
+      { name: "La Ribera beach", hood: "Port and La Ribera", href: "/lugar/playa-la-ribera", image: "/img/playa-ribera.webp", note: "a short walk from the centre" },
     ],
     popularStamp: "QR stamp",
     popularCta: "See the whole map",

@@ -37,7 +37,7 @@ const es = {
     demoQr: "QR de prueba",
     loadError: "No hemos podido cargar tus sellos.",
     retry: "Reintentar",
-    noTiles: "No se han podido cargar las calles del mapa. Los sitios siguen marcados y puedes elegirlos en la lista.",
+    noTiles: "Sin calles en el mapa ahora. Los sitios siguen en la lista.",
     mapOf: "Mapa de",
     groupLabel: (n: number) => `${n} sitios juntos: acercar el mapa`,
   },
@@ -150,7 +150,7 @@ const en: AppText = {
     demoQr: "Test QR codes",
     loadError: "We couldn't load your stamps.",
     retry: "Try again",
-    noTiles: "The map streets couldn't load. Places are still marked and you can pick them from the list.",
+    noTiles: "No map streets right now. Places are still in the list.",
     mapOf: "Map of",
     groupLabel: (n) => `${n} places together: zoom in`,
   },
@@ -244,7 +244,9 @@ function readLang(): Locale {
   } catch {
     /* modo privado */
   }
-  return navigator.language?.toLowerCase().startsWith("en") ? "en" : "es";
+  // Sin elección guardada, español (como sale del servidor): así la pantalla no cambia de idioma al
+  // cargar. Quien entra por /en o pulsa el botón queda guardado en inglés.
+  return "es";
 }
 
 /** Guarda el idioma elegido (lo llama la web pública al entrar en /es o /en). */

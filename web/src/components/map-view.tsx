@@ -149,7 +149,7 @@ export function MapView({
     <div className="relative h-full w-full">
       <div ref={container} className="h-full w-full" role="region" aria-label={`${t.map.mapOf} ${city.name}`} />
       {failed && (
-        <p role="status" className="absolute inset-x-4 top-4 rounded-md bg-white px-4 py-3 text-[14px] leading-snug text-noche shadow-md lg:right-auto lg:max-w-sm">
+        <p role="status" className="absolute top-3 left-3 max-w-[calc(100%-4.5rem)] rounded-md bg-white px-3 py-2 text-[13px] leading-snug text-noche shadow-md">
           {t.map.noTiles}
         </p>
       )}

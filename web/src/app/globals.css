@@ -36,6 +36,7 @@
   --font-sans: var(--font-lato), system-ui, sans-serif;
   --font-slab: var(--font-lato), system-ui, sans-serif;
   --font-hand: var(--font-lato), system-ui, sans-serif;
+  --font-nota: var(--font-caveat), "Comic Sans MS", cursive;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -195,3 +196,8 @@ h3 {
 .camara-lenta { animation: camara-lenta 26s ease-in-out infinite alternate; transform-origin: 35% 55%; will-change: transform; }
 @keyframes camara-lenta { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(-2.5%, -1.5%, 0); } }
 @media (prefers-reduced-motion: reduce) { .camara-lenta { animation: none; } }
+
+/* Trazos a mano: la línea se dibuja una vez al aparecer. */
+.trazo { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trazo 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards; animation-delay: var(--d, 0.6s); }
+@keyframes trazo { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .trazo { animation: none; stroke-dashoffset: 0; } }

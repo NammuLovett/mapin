@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
     ];
   },
   cacheComponents: true,
-  images: { qualities: [60, 65, 70, 75] },
+  images: { qualities: [50, 60, 65, 70, 75] },
   partialPrefetching: true,
   // Hay dos layouts raíz (app y web pública por idioma): 404 común.
   experimental: { globalNotFound: true },
