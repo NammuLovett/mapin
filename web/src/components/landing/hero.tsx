@@ -10,6 +10,7 @@ import Magnet from "@/components/bits/Magnet";
 import type { Dictionary } from "@/i18n";
 import { useCalm } from "./calm";
 import { HandArrow, HandNote } from "./hand";
+import { Stamp } from "@/components/stamp";
 
 
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -47,6 +48,8 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
   const capsuleScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 1.35]);
   const textY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -80]);
   const photoY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 160]);
+  // Al bajar, la cámara se acerca a la ciudad.
+  const photoScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 1.22]);
 
   const word = useWordIndex();
   const shownWord = calm ? 0 : word;
@@ -76,7 +79,7 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
     <section ref={ref} aria-labelledby="portada" className="relative isolate overflow-hidden bg-noche">
       {/* Primera pantalla: Ceuta de verdad, a pantalla completa, con un movimiento de cámara lento. */}
       <div className="relative flex min-h-[calc(100svh-64px)] flex-col justify-end lg:min-h-[calc(100svh-72px)]">
-        <motion.div aria-hidden="true" className="absolute inset-0 -z-10" style={{ y: photoY }}>
+        <motion.div aria-hidden="true" className="absolute inset-0 -z-10" style={{ y: photoY, scale: photoScale }}>
           {/* Móvil: recorte centrado en el Monte Hacho, arriba; escritorio: la panorámica entera. */}
           <div className={`absolute inset-x-0 top-0 h-[64%] lg:inset-0 lg:h-full ${calm ? "" : "camara-lenta"}`}>
             <picture>
@@ -88,6 +91,13 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(41_50_65/0.92)_0%,rgb(41_50_65/0.55)_38%,rgb(41_50_65/0)_68%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(41_50_65/0.45)_0%,rgb(41_50_65/0)_55%)]" />
         </motion.div>
+
+        {/* El momento de juego: un sello de Mapin cae sobre el cielo de Ceuta. */}
+        <div aria-hidden="true" className="pointer-events-none absolute top-5 right-4 w-[108px] text-white drop-shadow-[0_4px_14px_rgb(14_20_30/0.35)] sm:w-[150px] lg:top-[9%] lg:right-[9%] lg:w-[210px]">
+          <div className="entra-sello" style={{ "--d": "0.9s" } as React.CSSProperties}>
+            <Stamp ring="MAPIN ★ CEUTA" center={t.heroStamp} seed="portada" style={{ "--stamp-color": "#00ac8d", "--stamp-blend": "normal" } as React.CSSProperties} />
+          </div>
+        </div>
 
         <motion.div className="mx-auto w-full max-w-7xl px-5 pt-24 pb-8 sm:px-8 lg:pb-10" style={{ y: textY }}>
           <span className="inline-flex min-h-8 items-center gap-2 rounded-full bg-white/15 px-3 text-[14px] font-bold text-white ring-1 ring-white/30 backdrop-blur-sm">
