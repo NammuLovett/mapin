@@ -39,7 +39,9 @@ En el panel de Supabase activa **Authentication → Sign In / Providers → Anon
 
 ```
 src/
-  app/            rutas: /mapa, /lugar/[slug], /q/[slug] (QR), /cartilla, /planes, /consejos, /demo/qr
+  app/[lang]/     web pública en es/en: portada, /login, /privacy, /legal ("/" redirige según el idioma)
+  app/(app)/      la app: /mapa, /lugar/[slug], /q/[slug] (QR), /cartilla, /planes, /consejos, /auth/callback, /demo/qr
+  i18n/           diccionarios es.ts y en.ts (ningún texto visible fuera de ellos en la web pública)
   components/     PassportProvider (estado de la cartilla), mapa, check-in, celebración
   data/ceuta.ts   datos de ejemplo (coordenadas aproximadas: revisar)
   lib/
@@ -59,6 +61,16 @@ supabase/
 `check_in()` en Supabase (crea una sesión anónima si hace falta), da el sello y abre `/mapa?lugar=<lugar>`
 con la animación. Sin QR, el botón «¡Estoy aquí!» valida por GPS dentro del radio del lugar.
 Las costumbres («Tómate un té moruno») se marcan por honor.
+
+**Cuenta real sin perder sellos:** la app empieza con sesión anónima. Al pedir el enlace mágico desde
+`/login`, si el móvil ya tiene sesión anónima se le añade el correo (`updateUser`): es el mismo usuario y
+conserva sellos y nivel. Sin sesión, o si el correo ya tiene cuenta, se usa `signInWithOtp`. Al completar un
+barrio, la celebración ofrece crear la cuenta. En Supabase hay que añadir `<dominio>/auth/callback` a las
+Redirect URLs.
+
+**Datos de uso:** el análisis de uso necesita un consentimiento aparte (`set_consent`), nunca premarcado y
+revocable desde `/privacy`, donde también se puede borrar la cuenta (`delete_my_account`). Solo la vista
+`analytics_check_ins` (sin identidad y filtrada por consentimiento) sirve para estadísticas.
 
 **Tipos de lugar:** `fixed` (curado), `community` (propuesto por Vecinos, pasa a revisión con 3
 recomendaciones de nivel Vecino), `event` (solo se sella mientras está en curso) y `custom` (costumbre).

@@ -6,6 +6,7 @@ import { isDemo } from "@/lib/env";
 import { computeProgress, newlyCompleted, type Progress } from "@/lib/progress";
 import { createDemoStore } from "@/lib/store/demo-store";
 import { createSupabaseStore } from "@/lib/store/supabase-store";
+import { getSupabaseBrowser } from "@/lib/supabase-browser";
 import type { CheckInOutcome, PassportStore } from "@/lib/store/types";
 import type { Catalog, CheckIn, Collection, Level } from "@/lib/types";
 
@@ -22,6 +23,8 @@ interface PassportContext {
   progress: Progress;
   ready: boolean;
   demo: boolean;
+  /** "anonymous": sellos solo en este móvil; "email": cuenta real. */
+  account: "none" | "anonymous" | "email";
   checkIn(req: CheckInRequest): Promise<CheckInOutcome>;
   celebration: Celebration | null;
   dismissCelebration(): void;
@@ -37,6 +40,17 @@ export function PassportProvider({ catalog, children }: { catalog: Catalog; chil
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [ready, setReady] = useState(false);
   const [celebration, setCelebration] = useState<Celebration | null>(null);
+  const [account, setAccount] = useState<PassportContext["account"]>(isDemo ? "anonymous" : "none");
+
+  useEffect(() => {
+    if (isDemo) return;
+    const sb = getSupabaseBrowser();
+    const update = (user: { is_anonymous?: boolean } | null | undefined) =>
+      setAccount(!user ? "none" : user.is_anonymous ? "anonymous" : "email");
+    sb.auth.getSession().then(({ data }) => update(data.session?.user));
+    const { data } = sb.auth.onAuthStateChange((_e, session) => update(session?.user));
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -80,6 +94,7 @@ export function PassportProvider({ catalog, children }: { catalog: Catalog; chil
     progress,
     ready,
     demo: isDemo,
+    account,
     checkIn,
     celebration,
     dismissCelebration: () => setCelebration(null),

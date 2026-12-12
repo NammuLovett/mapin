@@ -22,7 +22,7 @@
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-[2.5px] border-ink px-5 font-bold shadow-[3px_3px_0_#141414] transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-mint text-white;
+  @apply btn bg-pine text-white; /* blanco sobre pine: 5,4:1 (sobre mint no llega a 4,5:1) */
 }
 @utility btn-sun {
   @apply btn bg-sun text-ink;
@@ -57,4 +57,22 @@ body {
 }
 .mapin-marker[data-selected="true"] {
   outline: 3px solid #ffd23f;
+}
+
+/* Foco siempre visible (WCAG 2.4.7) con contraste sobre crema y blanco. */
+:focus-visible {
+  outline: 3px solid #007a62;
+  outline-offset: 2px;
+}
+
+/* Quien pide menos movimiento no ve transiciones ni animaciones CSS. Motion usa useReducedMotion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

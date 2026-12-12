@@ -1,0 +1,128 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useId, useRef, useState } from "react";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n";
+import { requestMagicLink } from "@/lib/auth";
+import { applyPendingConsent, rememberPendingConsent } from "@/lib/consent";
+import { isDemo } from "@/lib/env";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] }) {
+  const fromNeighborhood = useSearchParams().get("motivo") === "barrio";
+  const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState<{ email: string; keptStamps: boolean } | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const ids = { email: useId(), hint: useId(), error: useId(), consent: useId(), consentHelp: useId() };
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    const value = email.trim();
+    if (!EMAIL_RE.test(value)) {
+      setError(t.errorInvalidEmail);
+      input.current?.focus();
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      rememberPendingConsent(consent);
+      const r = await requestMagicLink(value);
+      if (!r.ok) {
+        setError(r.reason === "rate_limit" ? t.errorRateLimit : t.errorGeneric);
+        return;
+      }
+      // Con sesión anónima el consentimiento se guarda ya; si no, al volver del enlace.
+      await applyPendingConsent().catch(() => undefined);
+      setSent({ email: value, keptStamps: r.keptStamps });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (sent) {
+    return (
+      <div role="status" className="card flex flex-col gap-2 bg-aqua p-5">
+        <h2 className="text-2xl font-extrabold">{t.sentTitle}</h2>
+        <p>{t.sentText.replace("{email}", sent.email)}</p>
+        {sent.keptStamps && <p className="font-bold">{t.sentKeepsStamps}</p>}
+        {isDemo && <p className="text-sm">{t.demoNotice}</p>}
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+      <p className="text-lg">{fromNeighborhood ? t.leadFromNeighborhood : t.lead}</p>
+      {isDemo && <p className="rounded-xl border-2 border-dashed border-ink bg-white px-3 py-2 text-sm">{t.demoNotice}</p>}
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor={ids.email} className="font-bold">
+          {t.emailLabel}
+        </label>
+        <input
+          ref={input}
+          id={ids.email}
+          name="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          aria-invalid={error === t.errorInvalidEmail}
+          aria-describedby={`${ids.hint}${error ? ` ${ids.error}` : ""}`}
+          className="min-h-12 rounded-2xl border-[2.5px] border-ink bg-white px-4 text-lg"
+        />
+        <p id={ids.hint} className="text-sm text-muted">
+          {t.emailHint}
+        </p>
+        {error && (
+          <p id={ids.error} role="alert" className="text-sm font-bold text-[#B42318]">
+            {error}
+          </p>
+        )}
+      </div>
+
+      <fieldset className="rounded-2xl border-2 border-ink p-4">
+        <legend className="px-1 text-sm font-bold">{t.consentLegend}</legend>
+        <div className="flex gap-3">
+          <input
+            id={ids.consent}
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            aria-describedby={ids.consentHelp}
+            className="mt-1 size-6 shrink-0 accent-[#007a62]"
+          />
+          <label htmlFor={ids.consent}>{t.consentLabel}</label>
+        </div>
+        <p id={ids.consentHelp} className="mt-2 text-sm text-muted">
+          {t.consentHelp}
+        </p>
+      </fieldset>
+
+      <button type="submit" className="btn-primary text-lg" disabled={busy} aria-busy={busy}>
+        {busy ? t.submitting : t.submit}
+      </button>
+
+      <p className="text-sm text-muted">
+        {t.privacyBasic}{" "}
+        <Link href={`/${lang}/privacy`} className="font-bold text-ink underline underline-offset-4">
+          {t.privacyLink}
+        </Link>
+        .
+      </p>
+      <Link href="/mapa" className="text-center font-bold underline underline-offset-4">
+        {t.continueWithout}
+      </Link>
+    </form>
+  );
+}

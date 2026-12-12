@@ -1,6 +1,5 @@
-import { createBrowserClient } from "@supabase/ssr";
 import { rejectionText, type CheckInRejection, type CheckInRequest } from "../checkin-rules";
-import { supabaseKey, supabaseUrl } from "../env";
+import { getSupabaseBrowser } from "../supabase-browser";
 import type { CheckIn } from "../types";
 import type { CheckInOutcome, PassportStore } from "./types";
 
@@ -10,7 +9,7 @@ import type { CheckInOutcome, PassportStore } from "./types";
  * puede vincular email o Google sin perder sus sellos.
  */
 export function createSupabaseStore(): PassportStore {
-  const sb = createBrowserClient(supabaseUrl, supabaseKey);
+  const sb = getSupabaseBrowser();
 
   async function ensureSession() {
     const { data } = await sb.auth.getSession();
