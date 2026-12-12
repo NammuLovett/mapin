@@ -96,7 +96,7 @@ export const es = {
     submitting: "Enviando…",
     sentTitle: "Revisa tu correo",
     sentText: "Te hemos enviado un enlace a {email}. Ábrelo en este mismo móvil para entrar.",
-    sentKeepsStamps: "Tus sellos de este móvil se quedan en tu cuenta.",
+    sentKeepsStamps: "Tus sellos de este dispositivo se quedan en tu cuenta.",
     errorInvalidEmail: "Escribe un correo válido, por ejemplo nombre@correo.com.",
     errorGeneric: "No hemos podido enviar el enlace. Prueba otra vez en un momento.",
     errorRateLimit: "Has pedido varios enlaces seguidos. Espera un minuto y prueba otra vez.",

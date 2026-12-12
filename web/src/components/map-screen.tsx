@@ -6,20 +6,28 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { formatDistance, distanceMeters } from "@/lib/geo";
 import { pickForNow } from "@/lib/recommend";
+import { useLocalFlag } from "@/lib/use-local-flag";
 import type { WeatherNow } from "@/lib/weather";
 import { CheckInButton } from "./check-in-button";
 import { usePassport } from "./passport-provider";
 
 const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
   ssr: false,
-  loading: () => <div className="grid h-full place-items-center font-hand text-2xl text-tinta">Desplegando el mapa…</div>,
+  loading: () => <div className="grid h-full place-items-center text-[17px] font-bold text-marca-texto">Desplegando el mapa…</div>,
 });
 
+/**
+ * Pantalla principal. Móvil: cabecera, mapa y hoja inferior. Escritorio (≥1024 px): mapa a pantalla
+ * completa y un panel flotante a la izquierda con lo mismo (el panel usa `display: contents` en móvil).
+ */
 export function MapScreen({ weather }: { weather: WeatherNow | null }) {
   const { catalog, visited, progress, demo } = usePassport();
   const params = useSearchParams();
   const router = useRouter();
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(null);
+  const [hood, setHood] = useState<string | null>(null);
+  const [howtoSeen, setHowtoSeen] = useLocalFlag("mapin:como-se-sella");
+  const [howtoOpen, setHowtoOpen] = useState(false);
   const [now, setNow] = useState<Date | undefined>(undefined);
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -30,9 +38,16 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
       clearInterval(id);
     };
   }, []);
+
+  const hoods = useMemo(() => catalog.collections.filter((c) => c.kind === "neighborhood"), [catalog]);
+  const hoodCol = hoods.find((h) => h.slug === hood) ?? null;
   const selected = params.get("lugar");
-  const mapPlaces = useMemo(() => catalog.places.filter((p) => p.location && p.status === "published"), [catalog]);
+  const mapPlaces = useMemo(
+    () => catalog.places.filter((p) => p.location && p.status === "published" && (!hoodCol || hoodCol.places.includes(p.slug))),
+    [catalog, hoodCol],
+  );
   const place = catalog.places.find((p) => p.slug === selected) ?? null;
+  const placeHood = place ? hoods.find((h) => h.places.includes(place.slug)) : null;
 
   const picks = useMemo(
     () => pickForNow({ places: catalog.places, visited, weather, position, now }),
@@ -43,32 +58,182 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
     router.replace(slug ? `/mapa?lugar=${encodeURIComponent(slug)}` : "/mapa", { scroll: false });
 
   const missing = progress.totalStamps - progress.stamps;
+  const showHowto = howtoOpen || (!howtoSeen && progress.stamps === 0 && !place);
+  const hoodsDone = progress.collections.filter((c) => c.collection.kind === "neighborhood" && c.complete).length;
 
   return (
-    <main className="flex flex-1 flex-col">
-      <header className="bg-cartel px-5 pt-4 pb-9 text-tinta">
-        <div className="-mx-5 -mt-4 mb-2">
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <h1 className="flex items-baseline gap-2">
-            <span className="slab text-[34px]">Mapin</span>
-            <span className="font-hand text-2xl text-rosa-texto">{catalog.city.name}</span>
-          </h1>
-          <Link
-            href="/cartilla"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[2.5px] border-tinta bg-papel px-4 font-bold text-tinta tabular-nums"
-            aria-label={`Ver mi cartilla: ${progress.stamps} de ${progress.totalStamps} sellos`}
-          >
-            <StampIcon />
-            {progress.stamps}/{progress.totalStamps}
-          </Link>
-        </div>
-        <p className="mt-1 text-[17px]">
-          {missing > 0 ? `Te faltan ${missing} sellos para completar la ciudad.` : "¡Tienes Ceuta entera!"}
-        </p>
-      </header>
+    <main className="relative flex flex-1 flex-col lg:h-dvh">
+      {/* Panel: en móvil sus hijos se reparten alrededor del mapa; en escritorio flota a la izquierda. */}
+      <div className="contents lg:absolute lg:top-5 lg:bottom-5 lg:left-5 lg:z-10 lg:flex lg:w-[410px] lg:flex-col lg:overflow-hidden lg:rounded-2xl lg:bg-white lg:shadow-[0_24px_60px_-20px_rgb(41_50_65/0.45)]">
+        <header className="order-1 bg-menta px-5 pt-5 pb-4 text-noche lg:bg-white lg:pb-3">
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="text-[26px] leading-none font-black tracking-tight">
+              Mapa de <span className="text-marca-texto">{catalog.city.name}</span>
+            </h1>
+            <Link
+              href="/cartilla"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-white px-3 font-bold text-noche tabular-nums shadow-sm lg:hidden"
+            >
+              {progress.stamps}/{progress.totalStamps}
+              <span className="sr-only"> sellos, ver mis sellos</span>
+            </Link>
+          </div>
+          <p className="mt-1.5 text-[15px] text-gris">
+            {missing > 0
+              ? `${progress.stamps} de ${progress.totalStamps} sellos · ${hoodsDone} de ${hoods.length} barrios completos`
+              : "¡Tienes Ceuta entera!"}
+          </p>
+          <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" role="group" aria-label="Filtrar por barrio">
+            {[{ slug: null as string | null, name: "Todos" }, ...hoods].map((h) => {
+              const on = hood === h.slug;
+              const stat = h.slug ? progress.collections.find((c) => c.collection.slug === h.slug) : null;
+              return (
+                <button
+                  key={h.slug ?? "todos"}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setHood(h.slug)}
+                  className={`min-h-10 shrink-0 rounded-full px-3.5 text-[14px] font-bold whitespace-nowrap transition-colors duration-150 ${on ? "bg-noche text-white" : "bg-white text-noche ring-1 ring-gris-claro hover:ring-marca"}`}
+                >
+                  {h.name}
+                  {stat && <span className={`ml-1.5 tabular-nums ${on ? "text-white/75" : "text-gris"}`}>{stat.done}/{stat.total}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </header>
 
-      <div className="relative -mt-5 h-[48dvh] min-h-72 overflow-hidden rounded-t-[22px] bg-cartel-claro">
+        <div className="order-3 flex flex-1 flex-col gap-4 bg-white px-5 pt-5 pb-28 lg:overflow-y-auto lg:pb-6">
+          {showHowto && !place && (
+            <section aria-labelledby="como" className="rounded-xl bg-noche p-5 text-white">
+              <h2 id="como" className="text-[19px] font-black">Cómo se consigue un sello</h2>
+              <ol className="mt-3 space-y-2.5 text-[15px] leading-snug text-white/85">
+                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-marca text-[13px] font-black text-noche">1</span>Elige un sitio en el mapa o en la lista.</li>
+                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-marca text-[13px] font-black text-noche">2</span>Ve hasta allí y escanea su cartel QR, o pulsa «¡Estoy aquí!».</li>
+                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-marca text-[13px] font-black text-noche">3</span>Completa los sitios de un barrio para subir de nivel.</li>
+              </ol>
+              <button
+                type="button"
+                className="btn mt-4 min-h-11 w-full bg-marca text-noche hover:bg-white"
+                onClick={() => {
+                  setHowtoSeen(true);
+                  setHowtoOpen(false);
+                }}
+              >
+                Entendido
+              </button>
+            </section>
+          )}
+
+          {place ? (
+            <section className="flex flex-col gap-4" aria-labelledby="lugar-titulo">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[14px] font-bold text-marca-texto">
+                    {placeHood?.name ?? catalog.city.name}
+                    {position && place.location && (
+                      <span className="font-normal text-gris"> · a {formatDistance(distanceMeters(position, place.location))}</span>
+                    )}
+                  </p>
+                  <h2 id="lugar-titulo" className="mt-1 text-[26px] leading-tight font-black text-noche">
+                    {place.name}
+                  </h2>
+                  <p className="mt-1.5 text-[16px] leading-snug text-gris">{place.summary}</p>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Cerrar y volver a la lista"
+                  className="grid size-11 shrink-0 place-items-center rounded-md bg-menta text-noche"
+                  onClick={() => select(null)}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18" />
+                  </svg>
+                </button>
+              </div>
+              {!visited.has(place.slug) && place.kind !== "custom" && (
+                <p className="rounded-md bg-menta px-3 py-2 text-[14px] leading-snug text-noche">
+                  Para sellarlo: escanea su cartel QR o pulsa «¡Estoy aquí!» cuando estés allí.
+                </p>
+              )}
+              <div className="flex flex-col gap-2.5">
+                <CheckInButton place={place} />
+                <Link href={`/lugar/${place.slug}`} className="btn-outline">
+                  Ver ficha completa
+                </Link>
+              </div>
+            </section>
+          ) : (
+            <section aria-labelledby="lista">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 id="lista" className="text-[21px] font-black text-noche">
+                  {hoodCol ? hoodCol.name : weather || position ? "Ahora mismo" : "Empieza por aquí"}
+                </h2>
+                {!showHowto && (
+                  <button type="button" className="text-[14px] font-bold text-marca-texto underline" onClick={() => setHowtoOpen(true)}>
+                    ¿Cómo se sella?
+                  </button>
+                )}
+              </div>
+              {weather && !hoodCol && (
+                <p className="mt-1 text-[14px] text-gris">
+                  {weather.maxTemp !== null ? `${weather.maxTemp} °C` : ""}
+                  {weather.wind ? ` · ${weather.wind}` : ""}
+                  {weather.rainProbability >= 50 ? " · lluvia" : ""} · Tiempo: AEMET
+                </p>
+              )}
+              <ul className="mt-2 flex flex-col">
+                {(hoodCol
+                  ? hoodCol.places.map((s) => ({ place: catalog.places.find((p) => p.slug === s)!, reason: null as string | null, distance: null as number | null })).filter((x) => x.place)
+                  : picks
+                ).map((p) => {
+                  const on = visited.has(p.place.slug);
+                  return (
+                    <li key={p.place.slug} className="border-b border-gris-claro last:border-0">
+                      <button
+                        type="button"
+                        onClick={() => select(p.place.slug)}
+                        className="flex min-h-16 w-full items-center gap-3 rounded-md py-3 text-left hover:bg-menta/60"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`grid size-9 shrink-0 place-items-center rounded-full ${on ? "bg-marca text-white" : "border-2 border-dashed border-marca/60"}`}
+                        >
+                          {on && (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                          )}
+                        </span>
+                        <span className="flex-1">
+                          <span className="block text-[17px] leading-tight font-bold text-noche">{p.place.name}</span>
+                          <span className="mt-0.5 block text-[14px] leading-snug text-gris">
+                            {on ? "Sellado" : (p.reason ?? p.place.summary)}
+                          </span>
+                        </span>
+                        {p.distance !== null && (
+                          <span className="text-[14px] font-semibold text-gris tabular-nums">{formatDistance(p.distance)}</span>
+                        )}
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-gris">
+                          <path d="m9 5 7 7-7 7" />
+                        </svg>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+          {demo && (
+            <p className="mt-auto text-[13px] text-gris lg:hidden">
+              Modo demo: datos de ejemplo guardados en este dispositivo.{" "}
+              <Link href="/demo/qr" className="inline-block py-2 font-bold text-marca-texto underline">
+                QR de prueba
+              </Link>
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="relative order-2 h-[44dvh] min-h-72 overflow-hidden bg-menta lg:absolute lg:inset-0 lg:h-auto">
         <MapView
           city={catalog.city}
           places={mapPlaces}
@@ -77,98 +242,15 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
           onSelect={select}
           onPosition={setPosition}
         />
-        <div className="pointer-events-none absolute bottom-8 left-3 flex gap-2 text-[13px] font-semibold">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-papel px-2.5 py-1 shadow-sm">
-            <span className="size-3 rotate-[-8deg] rounded-full bg-rosa" /> Sellado
+        <div className="pointer-events-none absolute bottom-3 left-3 flex gap-2 text-[13px] font-bold text-noche lg:right-5 lg:bottom-5 lg:left-auto">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 shadow-sm">
+            <span className="size-3 rounded-full bg-marca" /> Sellado
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-papel px-2.5 py-1 shadow-sm">
-            <span className="size-3 rounded-full border-[2.5px] border-tinta bg-papel" /> Por sellar
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 shadow-sm">
+            <span className="size-3 rounded-full border-[2.5px] border-marca bg-white" /> Por sellar
           </span>
         </div>
       </div>
-
-      <div className="relative z-10 -mt-5 flex flex-1 flex-col gap-4 rounded-t-[22px] bg-papel px-5 pt-5 pb-4 shadow-[0_-8px_24px_rgb(20_44_134/0.12)]">
-        <span aria-hidden="true" className="mx-auto -mt-2 h-1.5 w-10 rounded-full bg-tinta/15" />
-        {place ? (
-          <section className="flex flex-col gap-4" aria-labelledby="lugar-titulo">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                {position && place.location && (
-                  <p className="text-[15px] font-semibold text-niebla">
-                    A {formatDistance(distanceMeters(position, place.location))} de ti
-                  </p>
-                )}
-                <h2 id="lugar-titulo" className="slab text-[30px]">
-                  {place.name}
-                </h2>
-                <p className="mt-1.5 text-[17px] leading-snug">{place.summary}</p>
-              </div>
-              <button
-                type="button"
-                aria-label="Cerrar"
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-cartel-claro text-tinta"
-                onClick={() => select(null)}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6 6 18" />
-                </svg>
-              </button>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <Link href={`/lugar/${place.slug}`} className="btn-outline text-tinta">
-                Ver ficha
-              </Link>
-              <CheckInButton place={place} />
-            </div>
-          </section>
-        ) : (
-          <section aria-labelledby="ahora">
-            <h2 id="ahora" className="slab text-[30px]">
-              Ahora mismo
-            </h2>
-            <ul className="mt-2 flex flex-col">
-              {picks.map((p) => (
-                <li key={p.place.slug} className="border-b-2 border-dashed border-tinta/15 last:border-0">
-                  <button
-                    type="button"
-                    onClick={() => select(p.place.slug)}
-                    className="flex min-h-16 w-full items-center gap-3 py-3 text-left"
-                  >
-                    <span className="flex-1">
-                      <span className="block text-[18px] leading-tight font-bold">{p.place.name}</span>
-                      <span className="mt-0.5 block text-[15px] leading-snug text-niebla">{p.reason}</span>
-                    </span>
-                    {p.distance !== null && (
-                      <span className="text-[14px] font-semibold text-niebla tabular-nums">{formatDistance(p.distance)}</span>
-                    )}
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-tinta">
-                      <path d="m9 5 7 7-7 7" />
-                    </svg>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            {weather && <p className="mt-2 text-[13px] text-niebla">Tiempo: Fuente: AEMET</p>}
-          </section>
-        )}
-        {demo && (
-          <p className="rounded-[10px] border-2 border-dashed border-tinta/30 px-3 py-2 text-[14px] leading-snug">
-            Modo demo: datos de ejemplo y cartilla guardada en este navegador.{" "}
-            <Link href="/demo/qr" className="font-bold text-tinta underline">
-              Ver los QR de prueba
-            </Link>
-          </p>
-        )}
-      </div>
     </main>
-  );
-}
-
-function StampIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-      <circle cx="12" cy="12" r="9.5" />
-      <circle cx="12" cy="12" r="5" />
-    </svg>
   );
 }

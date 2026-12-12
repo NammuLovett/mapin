@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { es } from "@/i18n/es";
 import { shortName } from "@/lib/stamp-name";
@@ -14,20 +15,50 @@ const CONFETTI = Array.from({ length: 14 }, (_, i) => {
     x: Math.round(Math.cos(a) * d),
     y: Math.round(Math.sin(a) * d * 0.8),
     r: (i % 2 ? 1 : -1) * (120 + i * 20),
-    color: ["#ff4f9a", "#12b76a", "#ffe600", "#0e2a47"][i % 4],
+    color: ["#00ac8d", "#ebbc2e", "#2f80ed", "#293241"][i % 4],
   };
 });
 
 /** Sello que cae sobre la cartilla y, si toca, "¡Has completado el Centro!" y subida de nivel. */
 export function CelebrationOverlay() {
-  const { celebration, dismissCelebration, progress, account, catalog } = usePassport();
+  const { celebration, dismissCelebration, progress, account, catalog, visited } = usePassport();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const dismissRef = useRef(dismissCelebration);
+  useEffect(() => {
+    dismissRef.current = dismissCelebration;
+  });
   // Con prefers-reduced-motion: sin muelles, giros ni escalados; solo fundido.
   const reduce = useReducedMotion();
   const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.15 } };
   const big = celebration && (celebration.completed.length > 0 || celebration.levelUp);
   const collection = celebration?.completed[0];
 
-  const stampCenter = collection ? collection.name : celebration ? shortName(celebration.placeName) : "";
+  const stampCenter = collection ? collection.name : celebration ? shortName(celebration.placeName, celebration.placeSlug) : "";
+
+  // Barrio del sitio recién sellado y el siguiente sitio sin sellar (primero en ese barrio).
+  const hoodStat = celebration
+    ? progress.collections.find((c) => c.collection.kind === "neighborhood" && c.collection.places.includes(celebration.placeSlug))
+    : undefined;
+  const nextSlug = celebration
+    ? (hoodStat?.collection.places.find((s) => !visited.has(s)) ??
+      catalog.places.find((p) => p.location && p.status === "published" && !visited.has(p.slug))?.slug)
+    : undefined;
+  const next = nextSlug ? catalog.places.find((p) => p.slug === nextSlug) : undefined;
+
+  useEffect(() => {
+    if (!celebration) return;
+    const prev = document.activeElement as HTMLElement | null;
+    const t = setTimeout(() => titleRef.current?.focus(), 50);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") dismissRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("keydown", onKey);
+      prev?.focus?.();
+    };
+  }, [celebration]);
 
   return (
     <AnimatePresence>
@@ -37,14 +68,14 @@ export function CelebrationOverlay() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="celebracion-titulo"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-tinta/60 p-3 sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-noche/60 p-3 backdrop-blur-[2px] sm:items-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.15 } }}
           onClick={dismissCelebration}
         >
           <motion.div
-            className="w-full max-w-sm overflow-visible rounded-[22px] border-[3px] border-tinta bg-papel px-6 pt-6 pb-5 text-center text-tinta"
+            className="w-full max-w-sm overflow-visible rounded-2xl bg-white px-6 pt-6 pb-5 text-center text-noche shadow-[0_30px_80px_-20px_rgb(41_50_65/0.6)]"
             {...(reduce
               ? fade
               : {
@@ -69,7 +100,7 @@ export function CelebrationOverlay() {
                       animate={{ x: c.x, y: c.y, opacity: [0, 1, 1, 0], rotate: c.r, scale: 1 }}
                       transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <path d="M0 0h10L5 9z" fill={c.color} stroke="#0e2a47" strokeWidth="0.8" />
+                      <path d="M0 0h10L5 9z" fill={c.color} stroke="#293241" strokeWidth="0.6" />
                     </motion.svg>
                   ))}
                 </span>
@@ -104,7 +135,7 @@ export function CelebrationOverlay() {
 
             {collection ? (
               <>
-                <h2 id="celebracion-titulo" className="slab text-[34px]">
+                <h2 id="celebracion-titulo" ref={titleRef} tabIndex={-1} className="slab text-[32px] leading-tight !outline-none">
                   ¡Has completado {collection.name}!
                 </h2>
                 <p className="mt-2 text-[17px] text-niebla">
@@ -113,18 +144,41 @@ export function CelebrationOverlay() {
               </>
             ) : (
               <>
-                <h2 id="celebracion-titulo" className="slab text-[34px]">
+                <h2 id="celebracion-titulo" ref={titleRef} tabIndex={-1} className="slab text-[32px] leading-tight !outline-none">
                   {celebration.placeName}
                 </h2>
                 <p className="mt-2 text-[17px] text-niebla">
                   Sello nuevo. Llevas {progress.stamps} de {progress.totalStamps}.
                 </p>
+                {hoodStat && (
+                  <div className="mt-4 text-left">
+                    <p className="flex justify-between text-[14px] font-bold">
+                      <span>{hoodStat.collection.name}</span>
+                      <span className="tabular-nums text-marca-texto">
+                        {hoodStat.done} de {hoodStat.total}
+                      </span>
+                    </p>
+                    <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-menta">
+                      <motion.div
+                        className="h-full rounded-full bg-marca"
+                        initial={{ width: `${((hoodStat.done - 1) / hoodStat.total) * 100}%` }}
+                        animate={{ width: `${(hoodStat.done / hoodStat.total) * 100}%` }}
+                        transition={{ delay: reduce ? 0 : 0.5, duration: reduce ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    </div>
+                    <p className="mt-1.5 text-[14px] text-gris">
+                      {hoodStat.total - hoodStat.done > 0
+                        ? `Te faltan ${hoodStat.total - hoodStat.done} para completar el barrio.`
+                        : "¡Barrio completo!"}
+                    </p>
+                  </div>
+                )}
               </>
             )}
 
             {celebration.levelUp && (
               <motion.p
-                className="mt-4 rounded-[14px] bg-cartel px-4 py-3 text-[17px] leading-snug font-bold"
+                className="mt-4 rounded-md bg-menta px-4 py-3 text-[17px] leading-snug font-bold"
                 {...(reduce
                   ? fade
                   : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.55, duration: 0.25 } })}
@@ -148,7 +202,16 @@ export function CelebrationOverlay() {
                   Ver mi cartilla
                 </Link>
               )}
-              <button type="button" className="btn min-h-11 text-tinta underline" onClick={dismissCelebration}>
+              {next && !(collection && account !== "email") && (
+                <Link
+                  href={`/mapa?lugar=${next.slug}`}
+                  className={big ? "btn-outline" : "btn-primary"}
+                  onClick={dismissCelebration}
+                >
+                  Siguiente: {shortName(next.name, next.slug)}
+                </Link>
+              )}
+              <button type="button" className="btn min-h-11 text-noche underline" onClick={dismissCelebration}>
                 Seguir explorando
               </button>
             </div>

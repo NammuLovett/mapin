@@ -22,10 +22,11 @@ export function CheckInButton({ place, label = "¡Estoy aquí!" }: { place: Plac
   const { checkIn, visited } = usePassport();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [hint, setHint] = useState<"far" | "denied" | null>(null);
 
   if (visited.has(place.slug)) {
     return (
-      <p className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-rosa-claro px-4 font-bold text-rosa-texto">
+      <p className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-rosa-claro px-4 font-bold text-rosa-texto">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m5 12.5 4.5 4.5L19 7.5" />
         </svg>
@@ -37,6 +38,7 @@ export function CheckInButton({ place, label = "¡Estoy aquí!" }: { place: Plac
   async function onClick() {
     setBusy(true);
     setMsg(null);
+    setHint(null);
     try {
       if (place.kind === "custom") {
         const r = await checkIn({ place: place.slug, method: "honor" });
@@ -45,13 +47,15 @@ export function CheckInButton({ place, label = "¡Estoy aquí!" }: { place: Plac
       }
       const position = await getPosition().catch(() => null);
       if (!position) {
-        setMsg(rejectionText.no_position);
+        setMsg(`${rejectionText.no_position} Actívala en los ajustes del navegador o escanea el cartel QR del sitio.`);
+        setHint("denied");
         return;
       }
       const r = await checkIn({ place: place.slug, method: "gps", position });
       if (!r.ok) {
         const base = r.reason === "error" ? "Algo ha fallado. Prueba otra vez." : rejectionText[r.reason];
         setMsg(r.distance ? `${base} Estás a ${formatDistance(r.distance)}.` : base);
+        if (r.reason === "too_far") setHint("far");
       }
     } finally {
       setBusy(false);
@@ -64,9 +68,28 @@ export function CheckInButton({ place, label = "¡Estoy aquí!" }: { place: Plac
         {busy ? "Comprobando…" : place.kind === "custom" ? "¡Hecho!" : label}
       </button>
       {msg && (
-        <p role="status" className="text-[15px] leading-snug font-semibold text-rosa-texto">
-          {msg}
-        </p>
+        <div role="status" className="flex gap-2 rounded-md bg-[#fdecec] px-3 py-2.5 text-[14px] leading-snug font-semibold text-[#b3261e]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true" className="mt-px shrink-0">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7.5v5.5M12 16.5v.01" />
+          </svg>
+          <span>
+            {msg}
+            {hint === "far" && place.location && (
+              <>
+                {" "}
+                <a
+                  className="underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={`https://www.openstreetmap.org/directions?to=${place.location.lat}%2C${place.location.lng}`}
+                >
+                  Cómo llegar
+                </a>
+              </>
+            )}
+          </span>
+        </div>
       )}
     </div>
   );

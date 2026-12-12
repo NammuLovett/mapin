@@ -11,6 +11,7 @@ import type { CheckInOutcome, PassportStore } from "@/lib/store/types";
 import type { Catalog, CheckIn, Collection, Level } from "@/lib/types";
 
 export type Celebration = {
+  placeSlug: string;
   placeName: string;
   completed: Collection[];
   levelUp: Level | null;
@@ -77,6 +78,7 @@ export function PassportProvider({ catalog, children }: { catalog: Catalog; chil
         const nextLevel = computeProgress(catalog, after).level;
         setCheckIns(after);
         setCelebration({
+          placeSlug: req.place,
           placeName: catalog.places.find((p) => p.slug === req.place)?.name ?? "",
           completed: newlyCompleted(catalog, before, req.place),
           levelUp: nextLevel.rank > prevLevel.rank ? nextLevel : null,

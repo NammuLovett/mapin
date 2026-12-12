@@ -8,99 +8,125 @@ import { shortName } from "@/lib/stamp-name";
 export function Cartilla() {
   const { catalog, progress, visited } = usePassport();
   const levels = [...catalog.levels].sort((a, b) => a.rank - b.rank);
+  const hoods = progress.collections.filter((c) => c.collection.kind === "neighborhood");
+  const retos = progress.collections.filter((c) => c.collection.kind !== "neighborhood");
+  const hoodsDone = hoods.filter((h) => h.complete).length;
+  const pct = progress.totalStamps ? Math.round((progress.stamps / progress.totalStamps) * 100) : 0;
 
   return (
-    <main className="flex flex-col">
-      <header className="bg-cartel px-5 pt-6 pb-8 text-tinta">
-        <div className="-mx-5 -mt-6 mb-2">
-        </div>
-        <h1 className="slab text-[40px]">Mi cartilla de {catalog.city.name}</h1>
-        <p className="mt-2 text-[17px]">
-          {progress.stamps} de {progress.totalStamps} sellos. {progress.completedCollections}{" "}
-          {progress.completedCollections === 1 ? "colección completa" : "colecciones completas"}.
-        </p>
-      </header>
+    <main className="flex flex-col lg:px-10 lg:py-10">
+      <div className="lg:mx-auto lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-[360px_1fr] lg:items-start lg:gap-8">
+        <div className="flex flex-col lg:sticky lg:top-10 lg:gap-5">
+          <header className="bg-menta px-5 pt-6 pb-7 text-noche lg:rounded-2xl lg:bg-noche lg:px-7 lg:py-7 lg:text-white">
+            <h1 className="slab text-[36px] leading-tight">Mis sellos de {catalog.city.name}</h1>
+            <p className="mt-2 text-[17px] font-bold tabular-nums">
+              {hoodsDone} de {hoods.length} barrios · {progress.stamps} de {progress.totalStamps} sellos
+            </p>
+            <div className="mt-3 h-3 overflow-hidden rounded-full bg-white lg:bg-white/15">
+              <div className="h-full rounded-full bg-marca transition-[width] duration-500" style={{ width: `${pct}%` }} />
+            </div>
+          </header>
 
-      <section aria-labelledby="niveles" className="bg-cartel-claro px-5 pt-6 pb-7">
-        <h2 id="niveles" className="slab text-[30px]">
-          Eres {progress.level.name}
-        </h2>
-        <ol className="mt-4 grid grid-cols-4 items-start gap-2">
-          {levels.map((l) => {
-            const state = l.rank < progress.level.rank ? "done" : l.rank === progress.level.rank ? "now" : "locked";
-            return (
-              <li key={l.rank} className="flex flex-col items-center gap-1.5 text-center">
-                {state === "locked" ? (
-                  <StampSlot label="" className="w-full max-w-[72px] border-tinta/30" />
-                ) : (
-                  <Stamp ring="Mapin" center={l.name} seed={l.name + l.rank} className="w-full max-w-[72px]" />
-                )}
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[12px] leading-tight font-bold hyphens-auto ${state === "now" ? "bg-rosa" : ""}`}
-                >
-                  {l.name}
-                </span>
-                <span className="sr-only">
-                  {state === "done" ? "conseguido" : state === "now" ? "tu nivel" : "por conseguir"}. {l.rule}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-        {progress.nextLevel && (
-          <p className="mt-4 text-[16px] leading-snug">
-            Siguiente: <strong>{progress.nextLevel.name}</strong>. {progress.nextLevel.unlocks}.
-          </p>
-        )}
-      </section>
-
-      {progress.collections.map(({ collection, done, total, complete }) => (
-        <section
-          key={collection.slug}
-          aria-labelledby={`col-${collection.slug}`}
-          className="border-b-2 border-dashed border-tinta/15 px-5 py-6 last:border-0"
-        >
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 id={`col-${collection.slug}`} className="text-[22px] leading-tight font-extrabold">
-              {collection.name}
+          <section aria-labelledby="niveles" className="px-5 pt-6 pb-7 lg:rounded-2xl lg:bg-white lg:px-7 lg:shadow-[0_12px_40px_-24px_rgb(41_50_65/0.5)]">
+            <h2 id="niveles" className="text-[22px] font-black text-noche">
+              Eres <span className="rounded-md bg-noche px-2 py-0.5 text-white">{progress.level.name}</span>
             </h2>
-            <span
-              className={`shrink-0 rounded-full px-3 py-1 text-[14px] font-bold tabular-nums ${complete ? "bg-rosa text-papel" : "bg-cartel-claro"}`}
-            >
-              {complete ? "¡Completo!" : `${done} de ${total}`}
-            </span>
-          </div>
-          <ul className="mt-4 grid grid-cols-3 gap-3">
-            {collection.places.map((slug) => {
-              const p = catalog.places.find((x) => x.slug === slug);
-              const name = p?.name ?? slug;
-              const on = visited.has(slug);
-              return (
-                <li key={slug}>
-                  <Link
-                    href={p?.location ? `/mapa?lugar=${slug}` : `/lugar/${slug}`}
-                    aria-label={`${name}: ${on ? "sellado" : "por sellar"}`}
-                    className="block rounded-full"
+            <ol className="mt-4 flex flex-col gap-3">
+              {levels.map((l) => {
+                const state = l.rank < progress.level.rank ? "done" : l.rank === progress.level.rank ? "now" : "locked";
+                return (
+                  <li
+                    key={l.rank}
+                    className={`flex items-center gap-3 rounded-xl p-2.5 ${state === "now" ? "bg-menta" : ""}`}
+                    aria-current={state === "now" ? "step" : undefined}
                   >
-                    {on ? (
-                      <Stamp ring={ringFor(name, catalog.city.name)} center={shortName(name)} seed={slug} className="w-full" />
+                    {state === "locked" ? (
+                      <StampSlot label="" className="w-14 shrink-0 border-gris/40" />
                     ) : (
-                      <StampSlot label={shortName(name)} className="w-full text-[15px]" />
+                      <Stamp ring="Mapin" center={l.name} seed={l.name + l.rank} className="w-14 shrink-0" />
                     )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
+                    <span className="flex-1">
+                      <span className={`block text-[16px] font-bold ${state === "locked" ? "text-gris" : "text-noche"}`}>
+                        {l.name}
+                        {state === "done" && <span className="ml-1.5 text-[13px] font-bold text-marca-texto">Conseguido</span>}
+                      </span>
+                      <span className="block text-[14px] leading-snug text-gris">{l.rule}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+            {progress.nextLevel && (
+              <p className="mt-4 text-[15px] leading-snug text-noche">
+                Al llegar a <strong>{progress.nextLevel.name}</strong>: {progress.nextLevel.unlocks.toLowerCase()}.
+              </p>
+            )}
+          </section>
+        </div>
+
+        <div className="flex flex-col">
+          <Group title="Barrios" lead="Sella todos los sitios de un barrio para completarlo." items={hoods} />
+          {retos.length > 0 && <Group title="Retos" lead="Colecciones temáticas que cruzan la ciudad." items={retos} />}
+        </div>
+      </div>
     </main>
   );
+
+  function Group({ title, lead, items }: { title: string; lead: string; items: typeof progress.collections }) {
+    return (
+      <section className="px-5 pt-6 lg:px-0 lg:pt-0 lg:pb-8" aria-label={title}>
+        <h2 className="text-[26px] font-black text-noche">{title}</h2>
+        <p className="text-[15px] text-gris">{lead}</p>
+        <div className="mt-2 flex flex-col">
+          {items.map(({ collection, done, total, complete }) => (
+            <section
+              key={collection.slug}
+              aria-labelledby={`col-${collection.slug}`}
+              className="border-b border-gris-claro py-6 last:border-0 lg:mt-4 lg:rounded-2xl lg:border-0 lg:bg-white lg:px-6 lg:shadow-[0_12px_40px_-24px_rgb(41_50_65/0.5)]"
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 id={`col-${collection.slug}`} className="text-[21px] leading-tight font-extrabold text-noche">
+                  {collection.name}
+                </h3>
+                <span
+                  className={`shrink-0 rounded-md px-3 py-1 text-[14px] font-bold tabular-nums ${complete ? "bg-marca-boton text-white" : "bg-menta text-marca-texto"}`}
+                >
+                  {complete ? "¡Completo!" : `${done} de ${total}`}
+                </span>
+              </div>
+              <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 xl:grid-cols-6">
+                {collection.places.map((slug) => {
+                  const p = catalog.places.find((x) => x.slug === slug);
+                  const name = p?.name ?? slug;
+                  const on = visited.has(slug);
+                  return (
+                    <li key={slug}>
+                      <Link
+                        href={p?.location ? `/mapa?lugar=${slug}` : `/lugar/${slug}`}
+                        aria-label={`${name}: ${on ? "sellado" : "por sellar"}`}
+                        className="block rounded-full transition-transform duration-150 hover:-rotate-3 hover:scale-[1.04]"
+                      >
+                        {on ? (
+                          <Stamp ring={ringFor(name, slug, catalog.city.name)} center={shortName(name, slug)} seed={slug} className="w-full" />
+                        ) : (
+                          <StampSlot label={shortName(name, slug)} className="w-full text-[15px]" />
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+    );
+  }
 }
 
 /** El borde del sello lleva el tipo de sitio cuando el centro solo tiene el nombre. */
-function ringFor(name: string, city: string) {
-  const short = shortName(name);
+function ringFor(name: string, slug: string, city: string) {
+  const short = shortName(name, slug);
   if (short === name || name.startsWith(short)) return city;
   const kind = name.split(/\s+/)[0];
   return /^(Tómate|Cómete|Prueba)$/i.test(kind) ? city : `${kind} ★ ${city}`;

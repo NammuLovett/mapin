@@ -45,7 +45,16 @@ export function MapView({
       center: city.center,
       zoom: city.zoom,
       attributionControl: { compact: true },
+      locale: {
+        "GeolocateControl.FindMyLocation": "Buscar mi ubicación",
+        "GeolocateControl.LocationNotAvailable": "Ubicación no disponible",
+        "NavigationControl.ZoomIn": "Acercar",
+        "NavigationControl.ZoomOut": "Alejar",
+        "NavigationControl.ResetBearing": "Orientar al norte",
+        "AttributionControl.ToggleAttribution": "Ver créditos del mapa",
+      },
     });
+    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     const geo = new maplibregl.GeolocateControl({ trackUserLocation: true, positionOptions: { enableHighAccuracy: true } });
     geo.on("geolocate", (e) =>
       onPositionRef.current?.({ lat: e.coords.latitude, lng: e.coords.longitude }),
@@ -66,12 +75,20 @@ export function MapView({
     const m = map.current;
     if (!m) return;
     const current = markers.current;
+    const keep = new Set(places.map((p) => p.slug));
+    for (const [slug, { marker }] of current) {
+      if (!keep.has(slug)) {
+        marker.remove();
+        current.delete(slug);
+      }
+    }
     for (const p of places) {
       if (!p.location || current.has(p.slug)) continue;
       const el = document.createElement("button");
       el.type = "button";
       el.className = "mapin-marker";
       el.setAttribute("aria-label", p.name);
+      el.title = p.name;
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
         onSelectRef.current(p.slug);
@@ -89,10 +106,29 @@ export function MapView({
   // Centrar en el lugar elegido.
   useEffect(() => {
     const p = places.find((x) => x.slug === selected);
-    if (p?.location && map.current) map.current.easeTo({ center: [p.location.lng, p.location.lat], duration: 600 });
+    if (p?.location && map.current)
+      map.current.easeTo({ center: [p.location.lng, p.location.lat], duration: 600, padding: panelPadding() });
   }, [selected, places]);
 
+  // Al filtrar por barrio, encuadrar sus sitios.
+  useEffect(() => {
+    const m = map.current;
+    const pts = places.filter((p) => p.location).map((p) => [p.location!.lng, p.location!.lat] as [number, number]);
+    if (!m || pts.length < 2 || selected) return;
+    const b = new maplibregl.LngLatBounds(pts[0], pts[0]);
+    pts.forEach((pt) => b.extend(pt));
+    const pad = panelPadding();
+    m.fitBounds(b, { padding: { top: 60, bottom: 60, right: 60, left: 60 + pad.left }, maxZoom: 16, duration: 700 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [places]);
+
   return <div ref={container} className="h-full w-full" role="region" aria-label={`Mapa de ${city.name}`} />;
+}
+
+/** En escritorio el panel flotante tapa la izquierda del mapa: se desplaza el centro. */
+function panelPadding() {
+  const wide = typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
+  return { top: 0, bottom: 0, right: 0, left: wide ? 430 : 0 };
 }
 
 /**
@@ -111,16 +147,16 @@ function inkStyle(m: maplibregl.Map) {
     const id = layer.id;
     const water = /water|ocean|sea|river/.test(id);
     const green = /park|landcover|landuse|grass|wood|forest/.test(id);
-    if (layer.type === "background") set(id, "background-color", "#ffffff");
+    if (layer.type === "background") set(id, "background-color", "#f7faf9");
     else if (layer.type === "fill") {
-      set(id, "fill-color", water ? "#bfeed6" : green ? "#fff7b3" : /building/.test(id) ? "#eef1f5" : "#ffffff");
-      set(id, "fill-outline-color", water ? "#bfeed6" : "#e3e8ee");
+      set(id, "fill-color", water ? "#bfe6f0" : green ? "#d4f3ea" : /building/.test(id) ? "#ececec" : "#f7faf9");
+      set(id, "fill-outline-color", water ? "#bfe6f0" : "#e4e7ea");
     } else if (layer.type === "fill-extrusion") {
-      set(id, "fill-extrusion-color", "#eef1f5");
+      set(id, "fill-extrusion-color", "#ececec");
     } else if (layer.type === "line") {
-      set(id, "line-color", water ? "#bfeed6" : /rail/.test(id) ? "#8a9bb0" : /boundary/.test(id) ? "#ff4f9a" : /casing/.test(id) ? "#c9d2dc" : "#ffffff");
+      set(id, "line-color", water ? "#bfe6f0" : /rail/.test(id) ? "#9aa3ad" : /boundary/.test(id) ? "#7d7d7d" : /casing/.test(id) ? "#d9dde1" : "#ffffff");
     } else if (layer.type === "symbol") {
-      set(id, "text-color", water ? "#0b7a47" : "#0e2a47");
+      set(id, "text-color", water ? "#2a6f86" : "#293241");
       set(id, "text-halo-color", "#ffffff");
       set(id, "icon-opacity", 0.55);
     }

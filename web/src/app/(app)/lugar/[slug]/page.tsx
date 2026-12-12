@@ -18,10 +18,8 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
   const categories = place.categories.map((c) => catalog.categories.find((x) => x.slug === c)?.name ?? c);
 
   return (
-    <main className="flex flex-col">
-      <header className="bg-cartel relative px-5 pt-4 pb-8 text-tinta">
-        <div className="-mx-5 -mt-4 mb-2">
-        </div>
+    <main className="flex flex-col lg:mx-auto lg:w-full lg:max-w-5xl lg:px-10 lg:py-10">
+      <header className="relative bg-menta px-5 pt-4 pb-8 text-noche lg:rounded-2xl lg:px-10 lg:pb-10">
         <Link
           href={`/mapa?lugar=${place.slug}`}
           className="inline-flex min-h-11 items-center gap-1.5 rounded-full pr-3 font-bold underline"
@@ -31,18 +29,19 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
           </svg>
           Mapa
         </Link>
-        <p className="mt-6 font-hand text-2xl text-rosa-texto">{hood?.name ?? catalog.city.name}</p>
+        <p className="mt-6 text-[17px] font-bold text-marca-texto">{hood?.name ?? catalog.city.name}</p>
         <h1 className="slab mt-1 text-[clamp(2.6rem,12vw,3.5rem)]">{place.name}</h1>
         <ul className="mt-4 flex flex-wrap gap-2" aria-label="Categorías">
           {categories.map((c) => (
-            <li key={c} className="rounded-full bg-papel/15 px-3 py-1 text-[14px] font-semibold">
+            <li key={c} className="rounded-md bg-white px-3 py-1 text-[14px] font-semibold">
               {c}
             </li>
           ))}
         </ul>
       </header>
 
-      <div className="flex flex-col gap-5 px-5 pt-6">
+      <div className="flex flex-col gap-5 px-5 pt-6 lg:grid lg:grid-cols-[1fr_340px] lg:items-start lg:gap-10 lg:px-0 lg:pt-8">
+        <div className="flex flex-col gap-5">
         <p className="text-[19px] leading-relaxed">{place.summary}</p>
         {place.description && <p className="text-[17px] leading-relaxed text-niebla">{place.description}</p>}
         {inCollection && (
@@ -51,16 +50,17 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
           </p>
         )}
         {place.tip && (
-          <aside aria-label="Consejo local" className="rounded-[18px] bg-cartel px-5 py-4">
-            <p className="font-hand text-[22px] leading-snug">«{place.tip.text}»</p>
+          <aside aria-label="Consejo local" className="rounded-xl border-l-4 border-marca bg-menta px-5 py-4">
+            <p className="text-[19px] leading-snug italic">«{place.tip.text}»</p>
             <p className="mt-2 text-[14px] font-semibold">{place.tip.author}</p>
           </aside>
         )}
-        <div className="flex flex-col gap-2.5">
+        </div>
+        <div className="flex flex-col gap-2.5 lg:sticky lg:top-10 lg:rounded-2xl lg:bg-white lg:p-6 lg:shadow-[0_12px_40px_-24px_rgb(41_50_65/0.5)]">
           <CheckInButton place={place} label="¡Estoy aquí!" />
           {place.location && (
             <a
-              className="btn-outline text-tinta"
+              className="btn-outline"
               href={`https://www.google.com/maps/dir/?api=1&destination=${place.location.lat},${place.location.lng}`}
               target="_blank"
               rel="noreferrer"
@@ -68,8 +68,8 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
               Cómo llegar
             </a>
           )}
+          <p className="text-center text-[14px] text-niebla">Sin cuenta: tus sellos se guardan en este dispositivo.</p>
         </div>
-        <p className="text-center text-[14px] text-niebla">Sin cuenta: tu cartilla se guarda en este móvil.</p>
       </div>
     </main>
   );

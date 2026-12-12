@@ -1,0 +1,123 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { BrandLogo } from "./site/brand-logo";
+import { usePassport } from "./passport-provider";
+
+/** Las dos pantallas que existen de verdad. Planes y Consejos vuelven cuando tengan contenido. */
+const items = [
+  { href: "/mapa", label: "Mapa", icon: "M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" },
+  { href: "/cartilla", label: "Mis sellos", icon: "stamp" },
+];
+
+function Icon({ d }: { d: string }) {
+  if (d === "stamp")
+    return (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" />
+        <circle cx="12" cy="12" r="5" />
+      </svg>
+    );
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+function useActive() {
+  const path = usePathname();
+  return (href: string) => path === href || path.startsWith(href + "/") || (href === "/mapa" && path.startsWith("/lugar"));
+}
+
+/** Barra inferior en el móvil (como en tu Figma "APP"). */
+export function BottomNav() {
+  const path = usePathname();
+  const active = useActive();
+  const { progress } = usePassport();
+  if (path.startsWith("/q/")) return null;
+  return (
+    <nav
+      aria-label="Principal"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-gris-claro bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+    >
+      <ul className="mx-auto grid max-w-md grid-cols-2 gap-2 px-3 py-2">
+        {items.map((it) => {
+          const on = active(it.href);
+          return (
+            <li key={it.href}>
+              <Link
+                href={it.href}
+                aria-current={on ? "page" : undefined}
+                className={`relative flex min-h-12 items-center justify-center gap-2 rounded-md text-[15px] font-bold transition-colors duration-150 ${on ? "bg-marca-boton text-white" : "text-noche"}`}
+              >
+                <Icon d={it.icon} />
+                {it.label}
+                {it.href === "/cartilla" && (
+                  <span className={`rounded-full px-2 text-[13px] tabular-nums ${on ? "bg-white/20" : "bg-menta text-marca-texto"}`}>
+                    {progress.stamps}/{progress.totalStamps}
+                  </span>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+/** Menú lateral de escritorio (Figma "Menú Escritorio"): logo, secciones y tu progreso siempre a la vista. */
+export function SideNav() {
+  const active = useActive();
+  const { progress, demo } = usePassport();
+  const pct = Math.round((progress.stamps / Math.max(1, progress.totalStamps)) * 100);
+  return (
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-gris-claro bg-white px-5 py-6 lg:flex">
+      <Link href="/es" className="rounded-md" aria-label="Mapin, ir a la portada">
+        <BrandLogo label="Mapin" className="h-12 w-auto" />
+      </Link>
+      <nav aria-label="Principal" className="mt-10">
+        <ul className="space-y-2">
+          {items.map((it) => {
+            const on = active(it.href);
+            return (
+              <li key={it.href}>
+                <Link
+                  href={it.href}
+                  aria-current={on ? "page" : undefined}
+                  className={`flex min-h-12 items-center gap-3 rounded-md px-4 text-[16px] font-bold transition-colors duration-150 ${on ? "bg-marca-boton text-white" : "text-gris hover:bg-menta hover:text-noche"}`}
+                >
+                  <Icon d={it.icon} />
+                  {it.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div className="mt-auto rounded-xl bg-menta p-4">
+        <p className="text-[14px] font-bold text-marca-texto">Eres {progress.level.name}</p>
+        <p className="mt-1 text-[28px] leading-none font-black text-noche tabular-nums">
+          {progress.stamps}
+          <span className="text-[17px] text-gris">/{progress.totalStamps} sellos</span>
+        </p>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-white" aria-hidden="true">
+          <div className="h-full rounded-full bg-marca transition-[width] duration-500" style={{ width: `${pct}%` }} />
+        </div>
+        {progress.nextLevel && (
+          <p className="mt-3 text-[14px] leading-snug text-gris">
+            Siguiente: <strong className="text-noche">{progress.nextLevel.name}</strong>
+          </p>
+        )}
+      </div>
+      {demo && (
+        <Link href="/demo/qr" className="mt-3 rounded-md px-2 py-1.5 text-[14px] font-bold text-marca-texto underline">
+          Modo demo · QR de prueba
+        </Link>
+      )}
+    </aside>
+  );
+}
