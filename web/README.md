@@ -1,0 +1,68 @@
+# Mapin v2 · web
+
+Mapin es el mapa ilustrado de tu ciudad hecho por gente de aquí, que se va completando al visitarla.
+Piloto: **Ceuta**. Esta carpeta es la v2 (la versión PHP de 2023 sigue en la raíz del repo, sin tocar).
+
+**Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind 4 · MapLibre GL + OpenFreeMap · Motion (antes Framer Motion) · Supabase (Postgres + PostGIS, Auth anónima, RLS) · AEMET OpenData · PWA instalable.
+
+## Arrancar
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Sin `.env.local` arranca en **modo demo**: catálogo de ejemplo de Ceuta y cartilla guardada en el navegador.
+Para probar el flujo QR abre `/demo/qr` (o escanea uno de esos QR con el móvil en la misma red).
+
+Con Supabase: copia `.env.example` a `.env.local` y rellena la clave publishable.
+
+```bash
+npx supabase link --project-ref vjlqynmwbikojxmjktzq
+npx supabase db push            # aplica supabase/migrations
+psql "$DATABASE_URL" -f supabase/seed.sql   # datos de ejemplo de Ceuta
+```
+
+En el panel de Supabase activa **Authentication → Sign In / Providers → Anonymous sign-ins**.
+
+## Scripts
+
+| Script | Qué hace |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js |
+| `npm test` | Tests de reglas (niveles, check-in, recomendaciones, AEMET) |
+| `npm run typecheck` / `lint` | Tipos y ESLint |
+| `npm run seed:gen` | Regenera `supabase/seed.sql` desde `src/data/ceuta.ts` |
+
+## Cómo está hecho
+
+```
+src/
+  app/            rutas: /mapa, /lugar/[slug], /q/[slug] (QR), /cartilla, /planes, /consejos, /demo/qr
+  components/     PassportProvider (estado de la cartilla), mapa, check-in, celebración
+  data/ceuta.ts   datos de ejemplo (coordenadas aproximadas: revisar)
+  lib/
+    types.ts            modelo de dominio
+    checkin-rules.ts    reglas antipicaresca (copia de la función SQL check_in)
+    progress.ts         sellos, colecciones y niveles (copia de la función SQL level_for)
+    recommend.ts        "Ahora mismo": cercanía + tiempo + viento
+    weather.ts          AEMET OpenData (previsión cacheada 1 h, "Fuente: AEMET")
+    store/              cartilla en localStorage (demo) o en Supabase
+supabase/
+  migrations/     esquema, RLS y funciones (check_in, level_for, city_catalog)
+  seed.sql        generado; no editar a mano
+  tests/          prueba de humo de check_in()
+```
+
+**Flujo QR → mapa → check-in:** el cartel lleva `/q/<lugar>?t=<token>`. La página valida el token con
+`check_in()` en Supabase (crea una sesión anónima si hace falta), da el sello y abre `/mapa?lugar=<lugar>`
+con la animación. Sin QR, el botón «¡Estoy aquí!» valida por GPS dentro del radio del lugar.
+Las costumbres («Tómate un té moruno») se marcan por honor.
+
+**Tipos de lugar:** `fixed` (curado), `community` (propuesto por Vecinos, pasa a revisión con 3
+recomendaciones de nivel Vecino), `event` (solo se sella mientras está en curso) y `custom` (costumbre).
+
+**Seguridad:** los check-ins solo se crean desde la función `check_in()` (security definer); los tokens de
+los QR no se pueden leer desde la API; recomendar exige haber hecho check-in. Las claves van en variables de
+entorno, nunca en el código.

@@ -1,0 +1,100 @@
+// Modelo de dominio de Mapin v2. Refleja el esquema de supabase/migrations.
+
+/** Tipos de contenido acordados en el documento de posicionamiento. */
+export type PlaceKind =
+  | "fixed" // Lugar fijo: monumento, mirador. Curado por el equipo o el destino.
+  | "community" // Local propuesto por la comunidad (3 recomendaciones de Vecinos).
+  | "event" // Evento con fecha de inicio y fin.
+  | "custom"; // Costumbre: "Tómate un té moruno". Sin ubicación fija.
+
+export type PlaceStatus = "pending" | "review" | "published" | "stale" | "archived";
+
+export type WindName = "levante" | "poniente";
+
+export type CheckInMethod = "qr" | "gps" | "honor";
+
+export interface City {
+  slug: string;
+  name: string;
+  center: [lng: number, lat: number];
+  zoom: number;
+  /** Código INE del municipio para AEMET (Ceuta: 51001). */
+  aemetMunicipio: string;
+}
+
+export interface Neighborhood {
+  slug: string;
+  name: string;
+  color: string;
+}
+
+export interface Category {
+  slug: string;
+  name: string;
+}
+
+export interface Place {
+  slug: string;
+  kind: PlaceKind;
+  status: PlaceStatus;
+  name: string;
+  neighborhood: string | null; // slug
+  categories: string[]; // slugs
+  /** null en costumbres. */
+  location: { lat: number; lng: number } | null;
+  summary: string;
+  description: string;
+  /** Consejo local firmado. */
+  tip: { text: string; author: string } | null;
+  indoor: boolean;
+  /** Playas y sitios que mejoran con un viento concreto. Pendiente de confirmar con locales. */
+  bestWithWind: WindName | null;
+  /** Radio en metros para validar el check-in por GPS. */
+  checkInRadius: number;
+  startsAt: string | null;
+  endsAt: string | null;
+}
+
+export type CollectionKind = "neighborhood" | "theme" | "express" | "season";
+
+export interface Collection {
+  slug: string;
+  name: string;
+  kind: CollectionKind;
+  color: string;
+  places: string[]; // slugs
+}
+
+export interface Level {
+  rank: number;
+  name: string;
+  rule: string;
+  unlocks: string;
+  requirement: LevelRequirement;
+}
+
+export interface LevelRequirement {
+  /** Colecciones completas como mínimo. */
+  completedCollections?: number;
+  /** Barrios distintos con al menos un sello. */
+  distinctNeighborhoods?: number;
+  /** Días desde el primer check-in. */
+  daysActive?: number;
+  /** Porcentaje (0-1) de lugares fijos publicados con sello. */
+  cityCompletion?: number;
+}
+
+export interface CheckIn {
+  place: string; // slug
+  method: CheckInMethod;
+  at: string; // ISO
+}
+
+export interface Catalog {
+  city: City;
+  neighborhoods: Neighborhood[];
+  categories: Category[];
+  places: Place[];
+  collections: Collection[];
+  levels: Level[];
+}

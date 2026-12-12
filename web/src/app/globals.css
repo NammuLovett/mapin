@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Paleta de los bocetos móviles (Mapin Ceuta). */
+@theme {
+  --color-ink: #141414;
+  --color-cream: #fff8ec;
+  --color-sand: #fff1c9;
+  --color-pine: #007a62;
+  --color-mint: #00a887;
+  --color-sun: #ffd23f;
+  --color-aqua: #7fd9c2;
+  --color-coral: #ff6b4a;
+  --color-muted: #3d3d3d;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-hand: var(--font-gochi), cursive;
+}
+
+@utility card {
+  @apply rounded-[20px] border-[2.5px] border-ink bg-white shadow-[3px_3px_0_#141414];
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-[2.5px] border-ink px-5 font-bold shadow-[3px_3px_0_#141414] transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-mint text-white;
+}
+@utility btn-sun {
+  @apply btn bg-sun text-ink;
+}
+@utility btn-ghost {
+  @apply btn bg-white text-ink;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-semibold;
+}
+
+html,
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* Marcadores del mapa (MapLibre usa elementos HTML). */
+.mapin-marker {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: 2.5px solid #141414;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.mapin-marker[data-visited="true"] {
+  background: #00a887;
+}
+.mapin-marker[data-selected="true"] {
+  outline: 3px solid #ffd23f;
+}

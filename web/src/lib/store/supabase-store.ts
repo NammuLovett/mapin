@@ -1,0 +1,58 @@
+import { createBrowserClient } from "@supabase/ssr";
+import { rejectionText, type CheckInRejection, type CheckInRequest } from "../checkin-rules";
+import { supabaseKey, supabaseUrl } from "../env";
+import type { CheckIn } from "../types";
+import type { CheckInOutcome, PassportStore } from "./types";
+
+/**
+ * Cartilla en Supabase. El primer check-in crea una sesión anónima
+ * ("Sin cuenta: tu cartilla se guarda en este móvil"); más adelante el usuario
+ * puede vincular email o Google sin perder sus sellos.
+ */
+export function createSupabaseStore(): PassportStore {
+  const sb = createBrowserClient(supabaseUrl, supabaseKey);
+
+  async function ensureSession() {
+    const { data } = await sb.auth.getSession();
+    if (data.session) return data.session;
+    const { data: anon, error } = await sb.auth.signInAnonymously();
+    if (error) throw error;
+    return anon.session;
+  }
+
+  return {
+    async load() {
+      const { data: s } = await sb.auth.getSession();
+      if (!s.session) return [];
+      const { data, error } = await sb.from("my_check_ins").select("place, method, at");
+      if (error) throw error;
+      return (data ?? []) as CheckIn[];
+    },
+    async checkIn(req: CheckInRequest): Promise<CheckInOutcome> {
+      try {
+        await ensureSession();
+        const { data, error } = await sb.rpc("check_in", {
+          p_place: req.place,
+          p_method: req.method,
+          p_token: req.token ?? null,
+          p_lat: req.position?.lat ?? null,
+          p_lng: req.position?.lng ?? null,
+        });
+        if (error) throw error;
+        const r = data as { ok: boolean; reason?: string; distance?: number; already_had?: boolean; at?: string };
+        if (!r.ok) {
+          const known = r.reason && r.reason in rejectionText;
+          return { ok: false, reason: known ? (r.reason as CheckInRejection) : "error", distance: r.distance };
+        }
+        return {
+          ok: true,
+          alreadyHad: !!r.already_had,
+          checkIn: { place: req.place, method: req.method, at: r.at ?? new Date().toISOString() },
+        };
+      } catch (err) {
+        console.error("[check_in]", err);
+        return { ok: false, reason: "error" };
+      }
+    },
+  };
+}
