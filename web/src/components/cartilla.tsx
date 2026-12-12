@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePassport } from "./passport-provider";
 import { Stamp, StampSlot } from "./stamp";
 import { shortName } from "@/lib/stamp-name";
+import { useAppText } from "@/i18n/app";
 
 export function Cartilla() {
   const { catalog, progress, visited } = usePassport();
+  const t = useAppText();
   const levels = [...catalog.levels].sort((a, b) => a.rank - b.rank);
   const hoods = progress.collections.filter((c) => c.collection.kind === "neighborhood");
   const retos = progress.collections.filter((c) => c.collection.kind !== "neighborhood");
@@ -18,9 +20,9 @@ export function Cartilla() {
       <div className="lg:mx-auto lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-[360px_1fr] lg:items-start lg:gap-8">
         <div className="flex flex-col lg:sticky lg:top-10 lg:gap-5">
           <header className="bg-menta px-5 pt-6 pb-7 text-noche lg:rounded-2xl lg:bg-noche lg:px-7 lg:py-7 lg:text-white">
-            <h1 className="slab text-[36px] leading-tight">Mis sellos de {catalog.city.name}</h1>
+            <h1 className="slab text-[36px] leading-tight">{t.stamps.title} {catalog.city.name}</h1>
             <p className="mt-2 text-[17px] font-bold tabular-nums">
-              {hoodsDone} de {hoods.length} barrios · {progress.stamps} de {progress.totalStamps} sellos
+              {t.stamps.summary(hoodsDone, hoods.length, progress.stamps, progress.totalStamps)}
             </p>
             <div className="mt-3 h-3 overflow-hidden rounded-full bg-white lg:bg-white/15">
               <div className="h-full rounded-full bg-marca transition-[width] duration-500" style={{ width: `${pct}%` }} />
@@ -29,7 +31,7 @@ export function Cartilla() {
 
           <section aria-labelledby="niveles" className="px-5 pt-6 pb-7 lg:rounded-2xl lg:bg-white lg:px-7 lg:shadow-[0_12px_40px_-24px_rgb(41_50_65/0.5)]">
             <h2 id="niveles" className="text-[22px] font-black text-noche">
-              Eres <span className="rounded-md bg-noche px-2 py-0.5 text-white">{progress.level.name}</span>
+              {t.stamps.youAre} <span className="rounded-md bg-noche px-2 py-0.5 text-white">{progress.level.name}</span>
             </h2>
             <ol className="mt-4 flex flex-col gap-3">
               {levels.map((l) => {
@@ -48,7 +50,7 @@ export function Cartilla() {
                     <span className="flex-1">
                       <span className={`block text-[16px] font-bold ${state === "locked" ? "text-gris" : "text-noche"}`}>
                         {l.name}
-                        {state === "done" && <span className="ml-1.5 text-[13px] font-bold text-marca-texto">Conseguido</span>}
+                        {state === "done" && <span className="ml-1.5 text-[13px] font-bold text-marca-texto">{t.stamps.achieved}</span>}
                       </span>
                       <span className="block text-[14px] leading-snug text-gris">{l.rule}</span>
                     </span>
@@ -58,15 +60,15 @@ export function Cartilla() {
             </ol>
             {progress.nextLevel && (
               <p className="mt-4 text-[15px] leading-snug text-noche">
-                Al llegar a <strong>{progress.nextLevel.name}</strong>: {progress.nextLevel.unlocks.toLowerCase()}.
+                {t.stamps.whenReach} <strong>{progress.nextLevel.name}</strong>: {progress.nextLevel.unlocks.toLowerCase()}.
               </p>
             )}
           </section>
         </div>
 
         <div className="flex flex-col">
-          <Group title="Barrios" lead="Sella todos los sitios de un barrio para completarlo." items={hoods} />
-          {retos.length > 0 && <Group title="Retos" lead="Colecciones temáticas que cruzan la ciudad." items={retos} />}
+          <Group title={t.stamps.hoods} lead={t.stamps.hoodsLead} items={hoods} />
+          {retos.length > 0 && <Group title={t.stamps.challenges} lead={t.stamps.challengesLead} items={retos} />}
         </div>
       </div>
     </main>
@@ -91,7 +93,7 @@ export function Cartilla() {
                 <span
                   className={`shrink-0 rounded-md px-3 py-1 text-[14px] font-bold tabular-nums ${complete ? "bg-marca-boton text-white" : "bg-menta text-marca-texto"}`}
                 >
-                  {complete ? "¡Completo!" : `${done} de ${total}`}
+                  {complete ? t.stamps.complete : t.stamps.of(done, total)}
                 </span>
               </div>
               <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 xl:grid-cols-6">
@@ -103,7 +105,7 @@ export function Cartilla() {
                     <li key={slug}>
                       <Link
                         href={p?.location ? `/mapa?lugar=${slug}` : `/lugar/${slug}`}
-                        aria-label={`${shortName(name, slug)}${shortName(name, slug) === name ? "" : ` (${name})`}: ${on ? "sellado" : "por sellar"}`}
+                        aria-label={`${shortName(name, slug)}${shortName(name, slug) === name ? "" : ` (${name})`}: ${on ? t.stamps.stamped : t.stamps.toStamp}`}
                         className="block rounded-full transition-transform duration-150 hover:-rotate-3 hover:scale-[1.04]"
                       >
                         {on ? (

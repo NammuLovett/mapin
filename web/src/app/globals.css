@@ -135,6 +135,15 @@ a {
 .mapin-marker:hover {
   transform: scale(1.12);
 }
+.mapin-cluster {
+  width: 38px;
+  height: 38px;
+  background: var(--color-noche);
+  border-color: #fff;
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+}
 .mapin-marker[data-visited="true"] {
   background: var(--color-rosa);
   transform: rotate(-8deg);

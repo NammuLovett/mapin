@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckInButton } from "@/components/check-in-button";
+import { AppT } from "@/i18n/app-t";
 import { getCatalog, placeBySlug } from "@/lib/catalog";
 
 export async function generateStaticParams() {
@@ -33,11 +34,11 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m15 5-7 7 7 7" />
           </svg>
-          Mapa
+          <AppT s="place" k="back" />
         </Link>
         <p className="mt-6 text-[17px] font-bold text-marca-texto">{hood?.name ?? catalog.city.name}</p>
         <h1 className="slab mt-1 text-[clamp(2.6rem,12vw,3.5rem)]">{place.name}</h1>
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Categorías">
+        <ul className="mt-4 flex flex-wrap gap-2">
           {categories.map((c) => (
             <li key={c} className="rounded-md bg-white px-3 py-1 text-[14px] font-semibold">
               {c}
@@ -52,18 +53,21 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
         {place.description && <p className="text-[17px] leading-relaxed text-niebla">{place.description}</p>}
         {inCollection && (
           <p className="text-[16px]">
-            Cuenta para completar <strong>{inCollection.name}</strong>.
+            <AppT s="place" k="counts" /> <strong>{inCollection.name}</strong>.
           </p>
         )}
         {place.tip && (
-          <aside aria-label="Consejo local" className="rounded-xl bg-menta px-5 py-4">
+          <aside className="rounded-xl bg-menta px-5 py-4">
+            <h2 className="mb-1 text-[14px] font-bold text-marca-texto">
+              <AppT s="place" k="tip" />
+            </h2>
             <p className="text-[19px] leading-snug italic">«{place.tip.text}»</p>
             <p className="mt-2 text-[14px] font-semibold">{place.tip.author}</p>
           </aside>
         )}
         </div>
         <div className="flex flex-col gap-2.5 lg:sticky lg:top-10 lg:rounded-2xl lg:bg-white lg:p-6 lg:shadow-[0_12px_40px_-24px_rgb(41_50_65/0.5)]">
-          <CheckInButton place={place} label="¡Estoy aquí!" />
+          <CheckInButton place={place} />
           {place.location && (
             <a
               className="btn-outline"
@@ -71,10 +75,10 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
               target="_blank"
               rel="noreferrer"
             >
-              Cómo llegar
+              <AppT s="place" k="directions" />
             </a>
           )}
-          <p className="text-center text-[14px] text-niebla">Sin cuenta: tus sellos se guardan en este dispositivo.</p>
+          <p className="text-center text-[14px] text-niebla"><AppT s="place" k="device" /></p>
         </div>
       </div>
     </main>

@@ -7,13 +7,19 @@ import { useEffect, useMemo, useState } from "react";
 import { formatDistance, distanceMeters } from "@/lib/geo";
 import { pickForNow } from "@/lib/recommend";
 import { useLocalFlag } from "@/lib/use-local-flag";
+import { useAppLang, useAppText } from "@/i18n/app";
 import type { WeatherNow } from "@/lib/weather";
 import { CheckInButton } from "./check-in-button";
 import { usePassport } from "./passport-provider";
 
+function MapLoading() {
+  const t = useAppText();
+  return <div className="grid h-full place-items-center text-[17px] font-bold text-marca-texto">{t.map.loading}</div>;
+}
+
 const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
   ssr: false,
-  loading: () => <div className="grid h-full place-items-center text-[17px] font-bold text-marca-texto">Desplegando el mapa…</div>,
+  loading: () => <MapLoading />,
 });
 
 /**
@@ -22,6 +28,8 @@ const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
  */
 export function MapScreen({ weather }: { weather: WeatherNow | null }) {
   const { catalog, visited, progress, demo, loadError, reload } = usePassport();
+  const t = useAppText();
+  const [lang, setLang] = useAppLang();
   const params = useSearchParams();
   const router = useRouter();
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(null);
@@ -68,23 +76,32 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
         <header className="order-1 bg-menta px-5 pt-5 pb-4 text-noche lg:bg-white lg:pb-3">
           <div className="flex items-center justify-between gap-3">
             <h1 className="text-[26px] leading-none font-black tracking-tight">
-              Mapa de <span className="text-marca-texto">{catalog.city.name}</span>
+              {t.map.title} <span className="text-marca-texto">{catalog.city.name}</span>
             </h1>
             <Link
               href="/cartilla"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-white px-3 font-bold text-noche tabular-nums shadow-sm lg:hidden"
             >
               {progress.stamps}/{progress.totalStamps}
-              <span className="sr-only"> sellos, ver mis sellos</span>
+              <span className="sr-only"> {t.level.stampsSr}</span>
             </Link>
+            <button
+              type="button"
+              lang={lang === "es" ? "en" : "es"}
+              onClick={() => setLang(lang === "es" ? "en" : "es")}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 text-[15px] font-bold text-noche underline lg:hidden"
+            >
+              {lang === "es" ? "EN" : "ES"}
+              <span className="sr-only"> ({t.nav.langLabel})</span>
+            </button>
           </div>
           <p className="mt-1.5 text-[15px] text-gris">
             {missing > 0
-              ? `${progress.stamps} de ${progress.totalStamps} sellos · ${hoodsDone} de ${hoods.length} barrios completos`
-              : "¡Tienes Ceuta entera!"}
+              ? t.map.summary(progress.stamps, progress.totalStamps, hoodsDone, hoods.length)
+              : t.map.allDone}
           </p>
-          <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" role="group" aria-label="Filtrar por barrio">
-            {[{ slug: null as string | null, name: "Todos" }, ...hoods].map((h) => {
+          <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" role="group" aria-label={t.map.filter}>
+            {[{ slug: null as string | null, name: t.map.all }, ...hoods].map((h) => {
               const on = hood === h.slug;
               const stat = h.slug ? progress.collections.find((c) => c.collection.slug === h.slug) : null;
               return (
@@ -106,19 +123,22 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
         <div className="order-3 flex flex-1 flex-col gap-4 bg-white px-5 pt-5 pb-28 lg:overflow-y-auto lg:pb-6">
           {loadError && (
             <div role="alert" className="flex items-center justify-between gap-3 rounded-md bg-error-fondo px-3 py-2.5 text-[14px] font-semibold text-error-texto">
-              No hemos podido cargar tus sellos.
+              {t.map.loadError}
               <button type="button" className="min-h-11 shrink-0 rounded-md px-2 underline" onClick={reload}>
-                Reintentar
+                {t.map.retry}
               </button>
             </div>
           )}
           {showHowto && !place && (
             <section aria-labelledby="como" className="rounded-xl bg-noche p-5 text-white">
-              <h2 id="como" className="text-[19px] font-black">Cómo se consigue un sello</h2>
+              <h2 id="como" className="text-[19px] font-black">{t.map.howtoTitle}</h2>
               <ol className="mt-3 space-y-2.5 text-[15px] leading-snug text-white/85">
-                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[13px] font-black text-noche">1</span>Elige un sitio en el mapa o en la lista.</li>
-                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[13px] font-black text-noche">2</span>Ve hasta allí y escanea su cartel QR, o pulsa «¡Estoy aquí!».</li>
-                <li className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[13px] font-black text-noche">3</span>Completa los sitios de un barrio para subir de nivel.</li>
+                {t.map.howto.map((step, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[13px] font-black text-noche">{i + 1}</span>
+                    {step}
+                  </li>
+                ))}
               </ol>
               <button
                 type="button"
@@ -128,7 +148,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
                   setHowtoOpen(false);
                 }}
               >
-                Entendido
+                {t.map.gotIt}
               </button>
             </section>
           )}
@@ -140,7 +160,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
                   <p className="text-[14px] font-bold text-marca-texto">
                     {placeHood?.name ?? catalog.city.name}
                     {position && place.location && (
-                      <span className="font-normal text-gris"> · a {formatDistance(distanceMeters(position, place.location))}</span>
+                      <span className="font-normal text-gris"> · {t.map.away} {formatDistance(distanceMeters(position, place.location))}</span>
                     )}
                   </p>
                   <h2 id="lugar-titulo" className="mt-1 text-[26px] leading-tight font-black text-noche">
@@ -150,7 +170,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
                 </div>
                 <button
                   type="button"
-                  aria-label="Cerrar y volver a la lista"
+                  aria-label={t.map.close}
                   className="grid size-11 shrink-0 place-items-center rounded-md bg-menta text-noche"
                   onClick={() => select(null)}
                 >
@@ -161,13 +181,13 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
               </div>
               {!visited.has(place.slug) && place.kind !== "custom" && (
                 <p className="rounded-md bg-menta px-3 py-2 text-[14px] leading-snug text-noche">
-                  Para sellarlo: escanea su cartel QR o pulsa «¡Estoy aquí!» cuando estés allí.
+                  {t.map.howToStamp}
                 </p>
               )}
               <div className="flex flex-col gap-2.5">
                 <CheckInButton place={place} />
                 <Link href={`/lugar/${place.slug}`} className="btn-outline">
-                  Ver ficha completa
+                  {t.map.fullCard}
                 </Link>
               </div>
             </section>
@@ -175,11 +195,11 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
             <section aria-labelledby="lista">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 id="lista" className="text-[21px] font-black text-noche">
-                  {hoodCol ? hoodCol.name : weather || position ? "Ahora mismo" : "Empieza por aquí"}
+                  {hoodCol ? hoodCol.name : weather || position ? t.map.now : t.map.start}
                 </h2>
                 {!showHowto && (
                   <button type="button" className="text-[14px] font-bold text-marca-texto underline" onClick={() => setHowtoOpen(true)}>
-                    ¿Cómo se sella?
+                    {t.map.howtoReopen}
                   </button>
                 )}
               </div>
@@ -187,7 +207,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
                 <p className="mt-1 text-[14px] text-gris">
                   {weather.maxTemp !== null ? `${weather.maxTemp} °C` : ""}
                   {weather.wind ? ` · ${weather.wind}` : ""}
-                  {weather.rainProbability >= 50 ? " · lluvia" : ""} · Tiempo: AEMET
+                  {weather.rainProbability >= 50 ? ` · ${t.map.rain}` : ""} · {t.map.weatherSource}
                 </p>
               )}
               <ul className="mt-2 flex flex-col">
@@ -214,7 +234,7 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
                         <span className="flex-1">
                           <span className="block text-[17px] leading-tight font-bold text-noche">{p.place.name}</span>
                           <span className="mt-0.5 block text-[14px] leading-snug text-gris">
-                            {on ? "Sellado" : (p.reason ?? p.place.summary)}
+                            {on ? t.map.stamped : (p.reason ?? p.place.summary)}
                           </span>
                         </span>
                         {p.distance !== null && (
@@ -232,9 +252,9 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
           )}
           {demo && (
             <p className="mt-auto text-[13px] text-gris lg:hidden">
-              Modo demo: datos de ejemplo guardados en este dispositivo.{" "}
+              {t.map.demo}{" "}
               <Link href="/demo/qr" className="inline-block py-2 font-bold text-marca-texto underline">
-                QR de prueba
+                {t.map.demoQr}
               </Link>
             </p>
           )}
@@ -252,10 +272,10 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
         />
         <div className="pointer-events-none absolute bottom-3 left-3 flex gap-2 text-[13px] font-bold text-noche lg:right-5 lg:bottom-5 lg:left-auto">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 shadow-sm">
-            <span className="size-3 rounded-full bg-marca" /> Sellado
+            <span className="size-3 rounded-full bg-marca" /> {t.map.stamped}
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 shadow-sm">
-            <span className="size-3 rounded-full border-[2.5px] border-marca bg-white" /> Por sellar
+            <span className="size-3 rounded-full border-[2.5px] border-marca bg-white" /> {t.map.toStamp}
           </span>
         </div>
       </div>

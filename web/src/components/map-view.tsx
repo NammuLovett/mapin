@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import * as maplibregl from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import type { City, Place } from "@/lib/types";
+import { useAppText } from "@/i18n/app";
 
 /** Estilo libre y sin clave, recoloreado con inkStyle. Más adelante: estilo ilustrado propio. */
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
@@ -29,13 +30,18 @@ export function MapView({
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const markers = useRef(new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>());
+  const clusters = useRef<maplibregl.Marker[]>([]);
+  const regroupRef = useRef<() => void>(() => {});
   const onSelectRef = useRef(onSelect);
   const onPositionRef = useRef(onPosition);
   // Si el estilo del mapa no llega (sin red, servidor caído), se avisa en vez de dejar un lienzo vacío.
   const [failed, setFailed] = useState(false);
+  const t = useAppText();
+  const groupLabelRef = useRef(t.map.groupLabel);
   useEffect(() => {
     onSelectRef.current = onSelect;
     onPositionRef.current = onPosition;
+    groupLabelRef.current = t.map.groupLabel;
   });
 
   // Crear el mapa una vez.
@@ -72,7 +78,14 @@ export function MapView({
     });
     map.current = m;
     const all = markers.current;
+    // Los pines que se tocan en pantalla se agrupan en un círculo con el número; al pulsarlo, el mapa se acerca.
+    const regroup = () => groupMarkers(m, all, clusters.current, (n) => groupLabelRef.current(n));
+    m.on("moveend", regroup);
+    m.on("load", regroup);
+    regroupRef.current = regroup;
     return () => {
+      clusters.current.forEach((c) => c.remove());
+      clusters.current = [];
       all.clear();
       m.remove();
       map.current = null;
@@ -105,6 +118,7 @@ export function MapView({
       const marker = new maplibregl.Marker({ element: el }).setLngLat([p.location.lng, p.location.lat]).addTo(m);
       current.set(p.slug, { marker, el });
     }
+    regroupRef.current();
   }, [places]);
 
   // Estado visual: visitado y seleccionado.
@@ -116,7 +130,7 @@ export function MapView({
   useEffect(() => {
     const p = places.find((x) => x.slug === selected);
     if (p?.location && map.current)
-      map.current.easeTo({ center: [p.location.lng, p.location.lat], duration: 600, padding: panelPadding() });
+      map.current.easeTo({ center: [p.location.lng, p.location.lat], zoom: Math.max(map.current.getZoom(), 16), duration: 600, padding: panelPadding() });
   }, [selected, places]);
 
   // Al filtrar por barrio, encuadrar sus sitios.
@@ -133,14 +147,56 @@ export function MapView({
 
   return (
     <div className="relative h-full w-full">
-      <div ref={container} className="h-full w-full" role="region" aria-label={`Mapa de ${city.name}`} />
+      <div ref={container} className="h-full w-full" role="region" aria-label={`${t.map.mapOf} ${city.name}`} />
       {failed && (
         <p role="status" className="absolute inset-x-4 top-4 rounded-md bg-white px-4 py-3 text-[14px] leading-snug text-noche shadow-md lg:right-auto lg:left-[450px] lg:max-w-sm">
-          No se han podido cargar las calles del mapa. Los sitios siguen marcados y puedes elegirlos en la lista.
+          {t.map.noTiles}
         </p>
       )}
     </div>
   );
+}
+
+const TOUCH = 34; // px: dos pines más cerca que esto se tapan
+
+function groupMarkers(
+  m: maplibregl.Map,
+  markers: Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>,
+  clusters: maplibregl.Marker[],
+  label: (n: number) => string,
+) {
+  clusters.forEach((c) => c.remove());
+  clusters.length = 0;
+  const pts = [...markers.values()].map((x) => ({ ...x, p: m.project(x.marker.getLngLat()) }));
+  const used = new Set<number>();
+  pts.forEach((a, i) => {
+    if (used.has(i)) return;
+    const group = [i];
+    pts.forEach((b, j) => {
+      if (j <= i || used.has(j)) return;
+      if (group.some((g) => Math.hypot(pts[g].p.x - b.p.x, pts[g].p.y - b.p.y) < TOUCH)) group.push(j);
+    });
+    group.forEach((g) => used.add(g));
+    const hidden = group.length > 1;
+    group.forEach((g) => {
+      pts[g].el.style.visibility = hidden ? "hidden" : "";
+      pts[g].el.tabIndex = hidden ? -1 : 0;
+      pts[g].el.setAttribute("aria-hidden", hidden ? "true" : "false");
+    });
+    if (!hidden) return;
+    const bounds = new maplibregl.LngLatBounds();
+    group.forEach((g) => bounds.extend(pts[g].marker.getLngLat()));
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "mapin-marker mapin-cluster";
+    el.textContent = String(group.length);
+    el.setAttribute("aria-label", label(group.length));
+    el.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      m.fitBounds(bounds, { padding: { top: 80, bottom: 80, right: 80, left: 80 + panelPadding().left }, maxZoom: 18, duration: 600 });
+    });
+    clusters.push(new maplibregl.Marker({ element: el }).setLngLat(bounds.getCenter()).addTo(m));
+  });
 }
 
 /** En escritorio el panel flotante tapa la izquierda del mapa: se desplaza el centro. */

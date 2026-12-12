@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { es } from "@/i18n/es";
+import { useAppText } from "@/i18n/app";
 import { shortName } from "@/lib/stamp-name";
 import { usePassport } from "./passport-provider";
 import { Stamp } from "./stamp";
@@ -23,6 +23,7 @@ const CONFETTI = Array.from({ length: 14 }, (_, i) => {
 export function CelebrationOverlay() {
   const { celebration, dismissCelebration, progress, account, catalog, visited } = usePassport();
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const t = useAppText();
   const dismissRef = useRef(dismissCelebration);
   useEffect(() => {
     dismissRef.current = dismissCelebration;
@@ -125,7 +126,7 @@ export function CelebrationOverlay() {
                     })}
               >
                 <Stamp
-                  ring={collection ? `Completo ★ ${catalog.city.name}` : catalog.city.name}
+                  ring={collection ? `${t.celebration.complete} ★ ${catalog.city.name}` : catalog.city.name}
                   center={stampCenter}
                   seed={stampCenter}
                   className="size-full"
@@ -136,10 +137,10 @@ export function CelebrationOverlay() {
             {collection ? (
               <>
                 <h2 id="celebracion-titulo" ref={titleRef} tabIndex={-1} className="slab text-[32px] leading-tight !outline-none">
-                  ¡Has completado {collection.name}!
+                  {t.celebration.completed(collection.name)}
                 </h2>
                 <p className="mt-2 text-[17px] text-niebla">
-                  {collection.places.length} de {collection.places.length} sitios sellados.
+                  {t.celebration.allStamped(collection.places.length)}
                 </p>
               </>
             ) : (
@@ -148,14 +149,14 @@ export function CelebrationOverlay() {
                   {celebration.placeName}
                 </h2>
                 <p className="mt-2 text-[17px] text-niebla">
-                  Sello nuevo. Llevas {progress.stamps} de {progress.totalStamps}.
+                  {t.celebration.newStamp(progress.stamps, progress.totalStamps)}
                 </p>
                 {hoodStat && (
                   <div className="mt-4 text-left">
                     <p className="flex justify-between text-[14px] font-bold">
                       <span>{hoodStat.collection.name}</span>
                       <span className="tabular-nums text-marca-texto">
-                        {hoodStat.done} de {hoodStat.total}
+                        {hoodStat.done} {t.celebration.of} {hoodStat.total}
                       </span>
                     </p>
                     <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-menta">
@@ -168,8 +169,8 @@ export function CelebrationOverlay() {
                     </div>
                     <p className="mt-1.5 text-[14px] text-gris">
                       {hoodStat.total - hoodStat.done > 0
-                        ? `Te faltan ${hoodStat.total - hoodStat.done} para completar el barrio.`
-                        : "¡Barrio completo!"}
+                        ? t.celebration.left(hoodStat.total - hoodStat.done)
+                        : t.celebration.hoodDone}
                     </p>
                   </div>
                 )}
@@ -183,14 +184,14 @@ export function CelebrationOverlay() {
                   ? fade
                   : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.55, duration: 0.25 } })}
               >
-                ¡Subes a {celebration.levelUp.name}! Desbloqueas: {celebration.levelUp.unlocks.toLowerCase()}.
+                {t.celebration.levelUp(celebration.levelUp.name, celebration.levelUp.unlocks.toLowerCase())}
               </motion.p>
             )}
 
             <div className="mt-6 flex flex-col gap-2.5">
               {collection && account !== "email" && (
                 <Link href="/es/login?motivo=barrio" className="btn-primary" onClick={dismissCelebration}>
-                  {es.app.createAccountAfterNeighborhood}
+                  {t.celebration.createAccount}
                 </Link>
               )}
               {big && (
@@ -199,7 +200,7 @@ export function CelebrationOverlay() {
                   className={collection && account !== "email" ? "btn-outline text-tinta" : "btn-primary"}
                   onClick={dismissCelebration}
                 >
-                  Ver mi cartilla
+                  {t.celebration.seeStamps}
                 </Link>
               )}
               {next && !(collection && account !== "email") && (
@@ -208,11 +209,11 @@ export function CelebrationOverlay() {
                   className={big ? "btn-outline" : "btn-primary"}
                   onClick={dismissCelebration}
                 >
-                  Siguiente: {shortName(next.name, next.slug)}
+                  {t.celebration.next(shortName(next.name, next.slug))}
                 </Link>
               )}
               <button type="button" className="btn min-h-11 text-noche underline" onClick={dismissCelebration}>
-                Seguir explorando
+                {t.celebration.keepExploring}
               </button>
             </div>
           </motion.div>

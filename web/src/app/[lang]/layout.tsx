@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/site/brand-logo";
 import { LanguageSwitch } from "@/components/site/language-switch";
 import { hasLocale, locales, siteUrl } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
+import { LangSync } from "@/i18n/app-t";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -31,6 +32,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={lang} className={`${fontVariables} antialiased`} suppressHydrationWarning>
       <body className="min-h-dvh font-sans">
+        <LangSync lang={lang} />
         <a
           href="#contenido"
           className="sr-only z-50 rounded-md bg-marca-boton px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
