@@ -30,7 +30,7 @@ Recorrido evaluado: entrar → ver el mapa → elegir sitio → sellar → ver p
 | # | Dimensión | Nota | Hallazgo clave |
 |---|---|---|---|
 | 1 | Accesibilidad | 3 | axe 0 errores en 8 páginas × 3 anchos, salvo `target-size` en pines solapados del Centro (ver excepción) |
-| 2 | Rendimiento | 2 | Lighthouse móvil portada 78-81 (lantern); LCP observado 0,27 s; JS de animación pesa en la simulación |
+| 2 | Rendimiento | 2 | Lighthouse móvil portada 78-87 (lantern, 3 pasadas); LCP observado 0,27 s; el JS de animación pesa en la simulación |
 | 3 | Theming | 3 | Solo tokens de DESIGN.md; error-texto y error-fondo añadidos y documentados |
 | 4 | Responsive | 4 | Sin desbordes a 375/768/1440; zonas de 44 px |
 | 5 | Integridad | 3 | Detector: solo avisos justificados (abajo) |
@@ -43,11 +43,11 @@ Avisos del detector que se quedan, con su motivo:
 - `oversized-h1` (84 px, «104 caracteres»): el contador suma el texto oculto para lectores de pantalla; el visible son 36 caracteres. Bajado de 95 a 84 px.
 - `hero-eyebrow-chip` «Ya en Ceuta»: dato real (ciudad piloto), no adorno.
 - `low-contrast` en «EXPLORA LA CIUDAD»: es parte del logo de Nammu; WCAG exime los logotipos.
-- axe `target-size` en pines del Centro a zoom inicial: excepción de control equivalente (WCAG 2.5.8): cada sitio está también en la lista del panel con zona de 64 px. Al filtrar por barrio el mapa se acerca y se separan.
+- axe `target-size` en pines del Centro: resuelto agrupando los pines que se tapan en un círculo con el número (axe 0 en 24 combinaciones de página y ancho).
 
 Corregido en esta pasada: tarjeta dentro de tarjeta (portada), borde lateral (ficha), palabras sueltas (`text-wrap: pretty/balance`), y el «0,01 ms» global de movimiento reducido ahora conserva los cambios de color y opacidad.
 
-P0: 0 · P1: 2 (rendimiento < 90, app sin inglés) · P2: 1 (QR inválido) · P3: 0.
+P0: 0 · P1: 1 (rendimiento < 90; la app ya está en inglés) · P2: 1 (QR inválido) · P3: 0.
 
 ## 3. Harden
 

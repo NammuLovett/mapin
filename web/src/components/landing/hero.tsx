@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -10,9 +9,8 @@ import RotatingText from "@/components/bits/RotatingText";
 import Magnet from "@/components/bits/Magnet";
 import type { Dictionary } from "@/i18n";
 import { useCalm } from "./calm";
+import { CeutaScene } from "./ceuta-scene";
 
-// Las ondas son un canvas decorativo: llegan después de lo principal para no retrasar el LCP.
-const Waves = dynamic(() => import("@/components/bits/Waves"), { ssr: false });
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
@@ -31,38 +29,17 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const capsuleScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 1.35]);
   const cardY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -90]);
-  const artY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 60]);
-
-  // Las ondas llegan cuando la página ya está lista: no compiten con el titular.
-  const [wavesReady, setWavesReady] = useState(false);
-  useEffect(() => {
-    const start = () => setWavesReady(true);
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
-    const id = window.setTimeout(() => idle(start), 2500);
-    return () => window.clearTimeout(id);
-  }, []);
 
   const word = useWordIndex();
   const shownWord = calm ? 0 : word;
 
   return (
-    <section ref={ref} aria-labelledby="portada" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-white to-menta">
-      {!calm && wavesReady && (
-        <Waves
-          className="absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_80%_at_80%_50%,#000_30%,transparent_85%)]"
-          lineColor="rgba(0,172,141,0.14)"
-          accentColor="rgba(0,172,141,0.45)"
-          backgroundColor="transparent"
-          lightMode
-          spacing={26}
-          amplitude={30}
-          speed={0.35}
-          mouseRadius={180}
-          fade={0.25}
-        />
-      )}
+    <section ref={ref} aria-labelledby="portada" className="relative isolate overflow-hidden">
+      <div className="hidden lg:block">
+        <CeutaScene target={ref} calm={calm} reduce={reduce} pins={t.heroImagesAlt} />
+      </div>
 
-      <div className="mx-auto grid min-h-[calc(100svh-72px)] w-full max-w-7xl items-center gap-10 px-5 pt-8 pb-14 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12 lg:pt-10">
+      <div className="mx-auto grid min-h-[calc(100svh-72px)] w-full max-w-7xl items-start gap-10 px-5 pt-8 pb-14 sm:px-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12 lg:pt-10 lg:pb-[40vh]">
         <div>
           <motion.span
             className="pill"
@@ -77,7 +54,7 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
             {t.pill}
           </motion.span>
 
-          <h1 id="portada" className="mt-6 text-[clamp(2.75rem,6.6vw,5.75rem)] leading-[0.95] font-black tracking-[-0.035em] text-noche">
+          <h1 id="portada" className="mt-6 text-[clamp(2.6rem,5.6vw,5rem)] leading-[0.95] font-black tracking-[-0.035em] text-noche">
             <span className="sr-only">{t.titleFull}</span>
             <span aria-hidden="true" className="block text-marca-texto">
               {reduce ? t.titleStart : <BlurText text={t.titleStart} animateBy="words" delay={90} trigger="load" className="text-marca-texto" />}
@@ -122,7 +99,7 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-[50ch] text-[18px] leading-relaxed text-gris sm:text-[19px]">{t.lead}</p>
+          <p className="mt-6 max-w-[48ch] text-[18px] leading-relaxed text-gris">{t.lead}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Magnet padding={60} magnetStrength={4} disabled={calm}>
@@ -136,11 +113,12 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
           </div>
         </div>
 
+        <div className="-mx-5 -my-4 h-[280px] sm:-mx-8 sm:h-[340px] lg:hidden">
+          <CeutaScene target={ref} calm={calm} reduce={reduce} pins={t.heroImagesAlt} inline />
+        </div>
+
         {/* Tarjeta para empezar (como el buscador flotante de Way Farer) sobre el explorador. */}
-        <div className="relative mx-auto w-full max-w-[440px] lg:mr-0">
-          <motion.div aria-hidden="true" className="relative z-0 -mb-28 ml-auto hidden w-[72%] lg:block" style={{ y: artY }}>
-            <Image src="/img/hero-ilustracion.webp" alt="" width={640} height={640} sizes="320px" className="h-auto w-full" />
-          </motion.div>
+        <div className="relative mx-auto w-full max-w-[400px] lg:mt-10 lg:mr-0">
 
           <motion.div
             className="relative rounded-2xl bg-white/95 p-6 shadow-[0_30px_70px_-24px_rgb(41_50_65/0.45)] ring-1 ring-gris-claro backdrop-blur"
@@ -223,8 +201,10 @@ const RotatingWord = memo(function RotatingWord({ words }: { words: string[] }) 
       onNext={setWordIndex}
       texts={words}
       rotationInterval={2600}
-      staggerDuration={0.02}
+      staggerDuration={0.015}
       splitBy="characters"
+      transition={{ type: "spring", damping: 30, stiffness: 520 }}
+      exit={{ y: "-120%", opacity: 0 }}
       mainClassName="overflow-hidden rounded-xl bg-marca-boton px-[0.22em] pb-[0.08em] text-white"
       elementLevelClassName="inline-block"
     />
