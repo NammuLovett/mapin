@@ -14,6 +14,8 @@ colors:
   aviso: "#ebbc2e"
   info: "#2f80ed"
   error: "#ed3a3a"
+  error-texto: "#b3261e"  # error de la guía oscurecido para texto (AA sobre blanco y sobre error-fondo)
+  error-fondo: "#fdecec"  # fondo suave de mensajes de error
 typography:
   display:
     fontFamily: "Lato, system-ui, sans-serif"

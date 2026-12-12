@@ -23,6 +23,9 @@ interface PassportContext {
   visited: Set<string>;
   progress: Progress;
   ready: boolean;
+  /** No se pudieron leer los sellos guardados (sin red o servidor caído). */
+  loadError: boolean;
+  reload(): void;
   demo: boolean;
   /** "anonymous": sellos solo en este móvil; "email": cuenta real. */
   account: "none" | "anonymous" | "email";
@@ -40,6 +43,8 @@ export function PassportProvider({ catalog, children }: { catalog: Catalog; chil
   );
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [celebration, setCelebration] = useState<Celebration | null>(null);
   const [account, setAccount] = useState<PassportContext["account"]>(isDemo ? "anonymous" : "none");
 
@@ -65,13 +70,20 @@ export function PassportProvider({ catalog, children }: { catalog: Catalog; chil
     let alive = true;
     store
       .load()
-      .then((c) => alive && setCheckIns(c))
-      .catch((e) => console.error("[cartilla]", e))
+      .then((c) => {
+        if (!alive) return;
+        setCheckIns(c);
+        setLoadError(false);
+      })
+      .catch((e) => {
+        console.error("[cartilla]", e);
+        if (alive) setLoadError(true);
+      })
       .finally(() => alive && setReady(true));
     return () => {
       alive = false;
     };
-  }, [store]);
+  }, [store, attempt]);
 
   const progress = useMemo(() => computeProgress(catalog, checkIns), [catalog, checkIns]);
   const visited = useMemo(() => new Set(checkIns.map((c) => c.place)), [checkIns]);
@@ -103,6 +115,8 @@ export function PassportProvider({ catalog, children }: { catalog: Catalog; chil
     visited,
     progress,
     ready,
+    loadError,
+    reload: () => setAttempt((a) => a + 1),
     demo: isDemo,
     account,
     checkIn,

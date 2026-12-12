@@ -2,7 +2,7 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import * as maplibregl from "maplibre-gl";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { City, Place } from "@/lib/types";
 
 /** Estilo libre y sin clave, recoloreado con inkStyle. Más adelante: estilo ilustrado propio. */
@@ -31,6 +31,8 @@ export function MapView({
   const markers = useRef(new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>());
   const onSelectRef = useRef(onSelect);
   const onPositionRef = useRef(onPosition);
+  // Si el estilo del mapa no llega (sin red, servidor caído), se avisa en vez de dejar un lienzo vacío.
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     onSelectRef.current = onSelect;
     onPositionRef.current = onPosition;
@@ -60,7 +62,14 @@ export function MapView({
       onPositionRef.current?.({ lat: e.coords.latitude, lng: e.coords.longitude }),
     );
     m.addControl(geo, "top-right");
-    m.on("style.load", () => inkStyle(m));
+    m.on("style.load", () => {
+      setFailed(false);
+      inkStyle(m);
+    });
+    m.on("error", (e) => {
+      if (!m.isStyleLoaded()) setFailed(true);
+      console.warn("[mapa]", e.error?.message);
+    });
     map.current = m;
     const all = markers.current;
     return () => {
@@ -122,7 +131,16 @@ export function MapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [places]);
 
-  return <div ref={container} className="h-full w-full" role="region" aria-label={`Mapa de ${city.name}`} />;
+  return (
+    <div className="relative h-full w-full">
+      <div ref={container} className="h-full w-full" role="region" aria-label={`Mapa de ${city.name}`} />
+      {failed && (
+        <p role="status" className="absolute inset-x-4 top-4 rounded-md bg-white px-4 py-3 text-[14px] leading-snug text-noche shadow-md lg:right-auto lg:left-[450px] lg:max-w-sm">
+          No se han podido cargar las calles del mapa. Los sitios siguen marcados y puedes elegirlos en la lista.
+        </p>
+      )}
+    </div>
+  );
 }
 
 /** En escritorio el panel flotante tapa la izquierda del mapa: se desplaza el centro. */

@@ -56,7 +56,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
           </p>
         )}
         {place.tip && (
-          <aside aria-label="Consejo local" className="rounded-xl border-l-4 border-marca bg-menta px-5 py-4">
+          <aside aria-label="Consejo local" className="rounded-xl bg-menta px-5 py-4">
             <p className="text-[19px] leading-snug italic">«{place.tip.text}»</p>
             <p className="mt-2 text-[14px] font-semibold">{place.tip.author}</p>
           </aside>

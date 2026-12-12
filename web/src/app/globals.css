@@ -18,6 +18,8 @@
   --color-aviso: #ebbc2e;
   --color-info: #2f80ed;
   --color-error: #ed3a3a;
+  --color-error-texto: #b3261e; /* #ED3A3A oscurecido para texto AA sobre blanco */
+  --color-error-fondo: #fdecec;
 
   --color-papel: #ffffff;
   --color-tinta: #293241;
@@ -142,6 +144,18 @@ a {
   transform: scale(1.15);
 }
 
+/* Sin palabras sueltas al final de párrafo ni titulares descompensados. */
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 /* Quien pide menos movimiento no ve desplazamientos ni escalas: solo fundidos. Motion usa useReducedMotion. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -149,8 +163,9 @@ a {
   ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    /* Se conservan los cambios de color y opacidad (son la respuesta a lo que pulsas); nada se desplaza ni escala. */
+    transition-property: color, background-color, border-color, opacity !important;
   }
 }
 

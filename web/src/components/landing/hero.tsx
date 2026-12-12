@@ -77,7 +77,7 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
             {t.pill}
           </motion.span>
 
-          <h1 id="portada" className="mt-6 text-[clamp(2.75rem,7.4vw,6.5rem)] leading-[0.95] font-black tracking-[-0.035em] text-noche">
+          <h1 id="portada" className="mt-6 text-[clamp(2.75rem,6.6vw,5.75rem)] leading-[0.95] font-black tracking-[-0.035em] text-noche">
             <span className="sr-only">{t.titleFull}</span>
             <span aria-hidden="true" className="block text-marca-texto">
               {reduce ? t.titleStart : <BlurText text={t.titleStart} animateBy="words" delay={90} trigger="load" className="text-marca-texto" />}
@@ -173,7 +173,7 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
               })}
             </ul>
 
-            <div className="mt-4 flex gap-3 rounded-md border border-gris-claro p-3">
+            <div className="mt-4 flex gap-3 border-t border-gris-claro pt-4">
               <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-aviso/25 text-noche">
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
                   <circle cx="12" cy="12" r="4" />

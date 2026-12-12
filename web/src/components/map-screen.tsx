@@ -21,7 +21,7 @@ const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
  * completa y un panel flotante a la izquierda con lo mismo (el panel usa `display: contents` en móvil).
  */
 export function MapScreen({ weather }: { weather: WeatherNow | null }) {
-  const { catalog, visited, progress, demo } = usePassport();
+  const { catalog, visited, progress, demo, loadError, reload } = usePassport();
   const params = useSearchParams();
   const router = useRouter();
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(null);
@@ -104,6 +104,14 @@ export function MapScreen({ weather }: { weather: WeatherNow | null }) {
         </header>
 
         <div className="order-3 flex flex-1 flex-col gap-4 bg-white px-5 pt-5 pb-28 lg:overflow-y-auto lg:pb-6">
+          {loadError && (
+            <div role="alert" className="flex items-center justify-between gap-3 rounded-md bg-error-fondo px-3 py-2.5 text-[14px] font-semibold text-error-texto">
+              No hemos podido cargar tus sellos.
+              <button type="button" className="min-h-11 shrink-0 rounded-md px-2 underline" onClick={reload}>
+                Reintentar
+              </button>
+            </div>
+          )}
           {showHowto && !place && (
             <section aria-labelledby="como" className="rounded-xl bg-noche p-5 text-white">
               <h2 id="como" className="text-[19px] font-black">Cómo se consigue un sello</h2>
