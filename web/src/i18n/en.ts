@@ -39,6 +39,7 @@ export const en: Dictionary = {
     ],
     heroImages: ["/img/parque-maritimo.webp", "/img/murallas-reales.webp", "/img/playa-ribera.webp", "/img/casa-dragones.webp"],
     heroImagesAlt: ["Parque Marítimo", "Murallas Reales", "Playa de La Ribera", "Casa de los Dragones"],
+    heroCredit: "Photo: Ceuta from the Isabel II viewpoint, by",
     plannerTitle: "Where do you start?",
     plannerLead: "Pick a neighbourhood and stamp its places to complete it.",
     plannerHoods: [
@@ -97,6 +98,7 @@ export const en: Dictionary = {
     credits: "Credits",
     weatherCredit: "Weather: Source: AEMET",
     mapCredit: "Map: © OpenStreetMap, OpenFreeMap",
+    photoCredit: "Photos of Ceuta: Mario Sánchez Bueno, DMY, Jaro Varga and CarlosVdeHabsburgo (Wikimedia Commons, CC BY-SA and CC BY)",
     illustrationCredit: "Illustrations: Storyset",
     copyright: "© 2026 Mapin",
   },

@@ -5,7 +5,8 @@ const lato = Lato({
   variable: "--font-lato",
   subsets: ["latin"],
   weight: ["400", "700", "900"],
-  style: ["normal", "italic"],
+  // Sin cursiva propia (solo la usan las citas de consejos): el navegador la simula y la portada baja 3 fuentes.
+  style: ["normal"],
   display: "swap",
 });
 

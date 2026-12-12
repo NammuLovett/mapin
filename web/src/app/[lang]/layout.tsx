@@ -91,6 +91,11 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
                 <li>
                   <a href="https://storyset.com" className="underline hover:text-white">{t.footer.illustrationCredit}</a>
                 </li>
+                <li>
+                  <a href="https://github.com/NammuLovett/mapin/blob/v2/web/public/img/CREDITOS.md" className="underline hover:text-white">
+                    {t.footer.photoCredit}
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

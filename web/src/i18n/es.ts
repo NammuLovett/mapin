@@ -41,6 +41,7 @@ export const es = {
     ],
     heroImages: ["/img/parque-maritimo.webp", "/img/murallas-reales.webp", "/img/playa-ribera.webp", "/img/casa-dragones.webp"],
     heroImagesAlt: ["Parque Marítimo", "Murallas Reales", "Playa de La Ribera", "Casa de los Dragones"],
+    heroCredit: "Foto: Panorámica de Ceuta desde el mirador de Isabel II, de",
     plannerTitle: "¿Por dónde empiezas?",
     plannerLead: "Elige un barrio y sella sus sitios para completarlo.",
     plannerHoods: [
@@ -99,6 +100,7 @@ export const es = {
     credits: "Créditos",
     weatherCredit: "Tiempo: Fuente: AEMET",
     mapCredit: "Mapa: © OpenStreetMap, OpenFreeMap",
+    photoCredit: "Fotos de Ceuta: Mario Sánchez Bueno, DMY, Jaro Varga y CarlosVdeHabsburgo (Wikimedia Commons, CC BY-SA y CC BY)",
     illustrationCredit: "Ilustraciones: Storyset",
     copyright: "© 2026 Mapin",
   },

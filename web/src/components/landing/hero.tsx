@@ -1,33 +1,51 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { memo, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import RotatingText from "@/components/bits/RotatingText";
 import Magnet from "@/components/bits/Magnet";
 import type { Dictionary } from "@/i18n";
 import { useCalm } from "./calm";
-import { CeutaScene } from "./ceuta-scene";
 
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
 /**
- * Portada a pantalla completa sobre la escena dibujada de Ceuta. Referencias (motionsites.ai, Travel):
- * «Wild Pil» (una foto dentro de una cápsula en medio del titular), «Way Farer» (barra flotante para
- * elegir por dónde empezar) y los paisajes a pantalla completa de «Mostar Guide» y «yondering».
+ * Portada a pantalla completa con una foto real de Ceuta (Commons, CC BY-SA, crédito visible) y un
+ * movimiento de cámara lento. Referencias (motionsites.ai, Travel): «Mostar Guide» y «yondering» (foto
+ * del destino a sangre con el titular encima), «Wild Pil» (foto en una cápsula dentro del titular) y
+ * «Way Farer» (barra flotante para elegir por dónde empezar).
  * Siempre con la guía de Figma de Nammu: Lato, verde #00AC8D, azul noche, menta y botones de 6 px.
  * La palabra final rota (lo que más le gustó a Nammu) y la foto de la cápsula cambia con ella.
  * Con movimiento reducido o pausa, todo queda quieto y legible.
  */
+const { props: mobilePhoto } = getImageProps({
+  src: "/img/ceuta-panoramica-movil.webp",
+  alt: "",
+  width: 1400,
+  height: 1185,
+  quality: 60,
+  sizes: "(min-width: 640px) 130vw, 110vw",
+});
+const {
+  props: { srcSet: desktopSrcSet },
+} = getImageProps({ src: "/img/ceuta-panoramica.webp", alt: "", width: 2880, height: 1079, quality: 65, sizes: "160vw" });
+const desktopPhoto = { srcSet: desktopSrcSet ?? "", sizes: "160vw" };
+
 export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
+  // La foto es lo primero que se ve (LCP): se pide en el <head>, una u otra según el ancho.
+  preload(mobilePhoto.src, { as: "image", imageSrcSet: mobilePhoto.srcSet ?? "", imageSizes: mobilePhoto.sizes, fetchPriority: "high", media: "(max-width: 1023.98px)" });
+  preload(desktopPhoto.srcSet.split(" ")[0], { as: "image", imageSrcSet: desktopPhoto.srcSet, imageSizes: desktopPhoto.sizes, fetchPriority: "high", media: "(min-width: 1024px)" });
   const { reduce, calm } = useCalm();
   const words = useMemo(() => [...t.titleWords], [t.titleWords]);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const capsuleScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 1.35]);
-  const textY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -60]);
+  const textY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -80]);
+  const photoY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 160]);
 
   const word = useWordIndex();
   const shownWord = calm ? 0 : word;
@@ -54,30 +72,39 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
   );
 
   return (
-    <section ref={ref} aria-labelledby="portada" className="relative isolate overflow-hidden">
-      {/* Primera pantalla: la escena de Ceuta ocupa todo el fondo; el texto va sobre el cielo y el Estrecho. */}
-      <div className="relative flex min-h-[calc(100svh-64px)] flex-col lg:min-h-[calc(100svh-72px)]">
-        <CeutaScene target={ref} calm={calm} reduce={reduce} stamp={t.heroStamp} />
+    <section ref={ref} aria-labelledby="portada" className="relative isolate overflow-hidden bg-noche">
+      {/* Primera pantalla: Ceuta de verdad, a pantalla completa, con un movimiento de cámara lento. */}
+      <div className="relative flex min-h-[calc(100svh-64px)] flex-col justify-end lg:min-h-[calc(100svh-72px)]">
+        <motion.div aria-hidden="true" className="absolute inset-0 -z-10" style={{ y: photoY }}>
+          {/* Móvil: recorte centrado en el Monte Hacho, arriba; escritorio: la panorámica entera. */}
+          <div className={`absolute inset-x-0 top-0 h-[64%] lg:inset-0 lg:h-full ${calm ? "" : "camara-lenta"}`}>
+            <picture>
+              <source media="(min-width: 1024px)" srcSet={desktopPhoto.srcSet} sizes={desktopPhoto.sizes} />
+              <img {...mobilePhoto} alt="" loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_60%] lg:object-[50%_50%]" />
+            </picture>
+          </div>
+          {/* Velo para leer el texto: oscuro abajo y a la izquierda, la foto limpia arriba a la derecha. */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(41_50_65/0.92)_0%,rgb(41_50_65/0.55)_38%,rgb(41_50_65/0)_68%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(41_50_65/0.45)_0%,rgb(41_50_65/0)_55%)]" />
+        </motion.div>
 
-        <motion.div className="mx-auto w-full max-w-7xl px-5 pt-6 sm:px-8 lg:pt-12" style={{ y: textY }}>
-          <span className="pill">
+        <motion.div className="mx-auto w-full max-w-7xl px-5 pt-24 pb-8 sm:px-8 lg:pb-10" style={{ y: textY }}>
+          <span className="inline-flex min-h-8 items-center gap-2 rounded-full bg-white/15 px-3 text-[14px] font-bold text-white ring-1 ring-white/30 backdrop-blur-sm">
             <span className="relative flex size-2.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-marca opacity-60 motion-reduce:hidden" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-marca opacity-70 motion-reduce:hidden" />
               <span className="relative inline-flex size-2.5 rounded-full bg-marca" />
             </span>
             {t.pill}
           </span>
 
-          <h1 id="portada" className="mt-5 text-[clamp(2.5rem,5.2vw,4.75rem)] leading-[0.95] font-black tracking-[-0.035em] text-noche lg:mt-6">
+          <h1 id="portada" className="mt-5 text-[clamp(2.75rem,6.2vw,5.75rem)] leading-[0.92] font-black tracking-[-0.035em] text-white [text-shadow:0_2px_18px_rgb(14_20_30/0.55)]">
             <span className="sr-only">{t.titleFull}</span>
-            <span aria-hidden="true" className="block text-marca-texto">
-              {t.titleStart}
-            </span>
-            <span aria-hidden="true" className="mt-2 flex flex-wrap items-center gap-x-[0.22em] gap-y-2">
+            <span aria-hidden="true" className="block">{t.titleStart}</span>
+            <span aria-hidden="true" className="mt-1 flex flex-wrap items-center gap-x-[0.22em] gap-y-2">
               <span>{t.titleEnd}</span>
               {/* Cápsula con la foto del sitio: cambia a la vez que la palabra y crece al bajar. */}
               <motion.span
-                className="relative inline-block h-[0.82em] w-[1.9em] overflow-hidden rounded-full bg-menta align-middle shadow-[0_14px_30px_-12px_rgb(41_50_65/0.55)] ring-4 ring-white"
+                className="relative inline-block h-[0.82em] w-[1.9em] overflow-hidden rounded-full bg-menta align-middle shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)] ring-4 ring-white"
                 style={{ scale: capsuleScale }}
               >
                 <AnimatePresence initial={false} mode="popLayout">
@@ -89,14 +116,7 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.7, ease: EASE }}
                   >
-                    <Image
-                      src={t.heroImages[shownWord]}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 220px, 140px"
-                      className="object-cover"
-                      priority={shownWord === 0}
-                    />
+                    <Image src={t.heroImages[shownWord]} alt="" fill sizes="(min-width: 1024px) 260px, 150px" className="object-cover" />
                   </motion.span>
                 </AnimatePresence>
               </motion.span>
@@ -110,36 +130,41 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
             </span>
           </h1>
 
-          <p className="mt-6 hidden max-w-[44ch] text-[18px] leading-relaxed text-gris lg:block">{t.lead}</p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-8">
-            <Magnet padding={60} magnetStrength={4} disabled={calm}>
-              <Link href="/mapa" className="btn-primary min-h-13 px-6 text-[16px] lg:min-h-14 lg:px-8 lg:text-[17px]">
-                {t.ctaPrimary}
-              </Link>
-            </Magnet>
-            <Link href={`/${lang}/login`} className="btn-outline min-h-13 bg-white px-5 text-[16px] lg:min-h-14 lg:px-7 lg:text-[17px]">
-              {t.ctaSecondary}
-            </Link>
+          <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+            <div>
+              <p className="max-w-[44ch] text-[17px] leading-relaxed text-white/90 lg:text-[19px]">{t.lead}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Magnet padding={60} magnetStrength={4} disabled={calm}>
+                  <Link href="/mapa" className="btn-primary min-h-13 px-6 text-[16px] lg:min-h-14 lg:px-8 lg:text-[17px]">
+                    {t.ctaPrimary}
+                  </Link>
+                </Magnet>
+                <Link
+                  href={`/${lang}/login`}
+                  className="btn min-h-13 border-2 border-white/80 px-5 text-[16px] text-white hover:bg-white hover:text-noche lg:min-h-14 lg:px-7 lg:text-[17px]"
+                >
+                  {t.ctaSecondary}
+                </Link>
+              </div>
+            </div>
+            {/* Barra para elegir barrio (como el buscador flotante de Way Farer). */}
+            <div className="entra-sube hidden shrink-0 rounded-2xl bg-white/95 p-3 pl-5 shadow-[0_30px_70px_-24px_rgb(0_0_0/0.6)] backdrop-blur lg:block" style={{ "--d": "0.3s" } as React.CSSProperties}>
+              {hoods}
+            </div>
           </div>
+
+          <p className="mt-6 pr-44 text-[12px] text-white/75 lg:pr-0">
+            {t.heroCredit}{" "}
+            <a className="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Pan%C3%B3ramica_de_Ceuta_desde_el_mirador_de_Isabel_II.jpg">
+              Mario Sánchez Bueno
+            </a>{" "}
+            · <a className="underline hover:text-white" href="https://creativecommons.org/licenses/by-sa/2.0/deed.es">CC BY-SA 2.0</a>
+          </p>
         </motion.div>
-
-        {/* Escritorio: barra para elegir barrio flotando sobre el mar (como el buscador de Way Farer). */}
-        <div className="mx-auto mt-auto hidden w-full max-w-7xl px-8 pt-8 pb-8 lg:block">
-          <div
-            className="entra-sube inline-block rounded-2xl bg-white/95 p-3 pl-5 shadow-[0_30px_70px_-24px_rgb(41_50_65/0.45)] ring-1 ring-gris-claro backdrop-blur"
-            style={{ "--d": "0.3s" } as React.CSSProperties}
-          >
-            {hoods}
-          </div>
-        </div>
       </div>
 
-      {/* Móvil: el resto debajo de la escena. */}
-      <div className="flex flex-col gap-6 px-5 pt-6 pb-10 sm:px-8 lg:hidden">
-        <p className="max-w-[48ch] text-[17px] leading-relaxed text-gris">{t.lead}</p>
-        {hoods}
-      </div>
+      {/* Móvil: los barrios debajo de la foto. */}
+      <div className="bg-white px-5 pt-6 pb-10 sm:px-8 lg:hidden">{hoods}</div>
     </section>
   );
 }
