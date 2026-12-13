@@ -3,9 +3,7 @@
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', false);
 
-select 'bad token', public.check_in('murallas-reales','qr','nope');
-select 'qr ok', public.check_in('murallas-reales','qr',(select token from place_qr_tokens t join places p on p.id=t.place_id where p.slug='murallas-reales'));
-select 'repeat', public.check_in('murallas-reales','qr',(select token from place_qr_tokens t join places p on p.id=t.place_id where p.slug='murallas-reales'));
+select 'qr disabled (method_not_allowed)', public.check_in('murallas-reales','qr','cualquiera');
 select 'gps far', public.check_in('plaza-de-africa','gps',null,35.90,-5.314);
 select 'gps ok', public.check_in('plaza-de-africa','gps',null,35.8894,-5.3141);
 select 'honor monument', public.check_in('catedral','honor');
