@@ -73,7 +73,7 @@ export function BottomNav() {
 /** Menú lateral de escritorio (Figma "Menú Escritorio"): logo, secciones y tu progreso siempre a la vista. */
 export function SideNav() {
   const active = useActive();
-  const { progress, demo } = usePassport();
+  const { progress } = usePassport();
   const t = useAppText();
   const [lang, setLang] = useAppLang();
   const pct = Math.round((progress.stamps / Math.max(1, progress.totalStamps)) * 100);
@@ -117,11 +117,6 @@ export function SideNav() {
           </p>
         )}
       </div>
-      {demo && (
-        <Link href="/demo/qr" className="mt-3 rounded-md px-2 py-1.5 text-[14px] font-bold text-marca-texto underline">
-          {t.nav.demoQr}
-        </Link>
-      )}
       <button
         type="button"
         lang={lang === "es" ? "en" : "es"}

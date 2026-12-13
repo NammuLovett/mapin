@@ -4,9 +4,6 @@ import type { CheckInOutcome, PassportStore } from "./types";
 
 const KEY = "mapin:cartilla:v1";
 
-/** En modo demo cualquier cartel usa el token "demo". */
-export const DEMO_TOKEN = "demo";
-
 export function createDemoStore(catalog: Catalog): PassportStore {
   const read = (): CheckIn[] => {
     try {
@@ -21,7 +18,7 @@ export function createDemoStore(catalog: Catalog): PassportStore {
     },
     async checkIn(req: CheckInRequest): Promise<CheckInOutcome> {
       const place = catalog.places.find((p) => p.slug === req.place);
-      const v = validateCheckIn(place, req, (_p, t) => t === DEMO_TOKEN);
+      const v = validateCheckIn(place, req);
       if (!v.ok) return v;
       const all = read();
       const existing = all.find((c) => c.place === req.place);

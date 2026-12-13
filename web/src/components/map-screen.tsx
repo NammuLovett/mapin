@@ -428,15 +428,7 @@ export function MapScreen({
             </section>
           )}
           {demo && (
-            <p className="mt-auto text-[13px] text-gris lg:hidden">
-              {t.map.demo}{" "}
-              <Link
-                href="/demo/qr"
-                className="inline-block py-2 font-bold text-marca-texto underline"
-              >
-                {t.map.demoQr}
-              </Link>
-            </p>
+            <p className="mt-auto text-[13px] text-gris lg:hidden">{t.map.demo}</p>
           )}
         </div>
       </div>

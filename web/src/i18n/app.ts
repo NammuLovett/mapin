@@ -10,7 +10,7 @@ import type { Locale } from "./config";
  * Los nombres y descripciones de los sitios vienen del catálogo y de momento están en español.
  */
 const es = {
-  nav: { label: "Principal", map: "Mapa", stamps: "Mis sellos", home: "Mapin, ir a la portada", skip: "Saltar al contenido", demoQr: "Modo demo · QR de prueba", lang: "English", langLabel: "Cambiar a inglés" },
+  nav: { label: "Principal", map: "Mapa", stamps: "Mis sellos", home: "Mapin, ir a la portada", skip: "Saltar al contenido", lang: "English", langLabel: "Cambiar a inglés" },
   level: { youAre: "Eres", stamps: "sellos", next: "Siguiente:", stampsSr: "sellos, ver mis sellos" },
   map: {
     title: "Mapa de",
@@ -20,7 +20,7 @@ const es = {
     filter: "Filtrar por barrio",
     all: "Todos",
     howtoTitle: "Cómo se consigue un sello",
-    howto: ["Elige un sitio en el mapa o en la lista.", "Ve hasta allí y escanea su cartel QR, o pulsa «¡Estoy aquí!».", "Completa los sitios de un barrio para subir de nivel."],
+    howto: ["Elige un sitio en el mapa o en la lista.", "Ve hasta allí y pulsa «¡Estoy aquí!»: el móvil comprueba que estás en el sitio.", "Completa los sitios de un barrio para subir de nivel."],
     gotIt: "Entendido",
     howtoReopen: "¿Cómo se sella?",
     now: "Ahora mismo",
@@ -31,10 +31,9 @@ const es = {
     toStamp: "Por sellar",
     close: "Cerrar y volver a la lista",
     away: "a",
-    howToStamp: "Para sellarlo: escanea su cartel QR o pulsa «¡Estoy aquí!» cuando estés allí.",
+    howToStamp: "Para sellarlo: pulsa «¡Estoy aquí!» cuando estés allí.",
     fullCard: "Ver ficha completa",
     demo: "Modo demo: datos de ejemplo guardados en este dispositivo.",
-    demoQr: "QR de prueba",
     loadError: "No hemos podido cargar tus sellos.",
     retry: "Reintentar",
     noTiles: "Sin calles en el mapa ahora. Los sitios siguen en la lista.",
@@ -47,14 +46,13 @@ const es = {
     checking: "Comprobando…",
     stamped: "Sellado",
     failed: "Algo ha fallado. Prueba otra vez.",
-    denied: "Actívala en los ajustes del navegador o escanea el cartel QR del sitio.",
+    denied: "Actívala en los ajustes del navegador: sin ubicación no podemos darte el sello.",
     youAreAt: (d: string) => `Estás a ${d}.`,
     directions: "Cómo llegar",
   },
   rejection: {
     unknown_place: "Este sitio no está en el mapa.",
     not_live: "Este evento no está en marcha ahora.",
-    bad_token: "Este QR no es válido. Busca el cartel oficial de Mapin.",
     no_position: "Necesitamos tu ubicación para darte el sello.",
     too_far: "Aún estás lejos. Acércate un poco más.",
     method_not_allowed: "Este sello se consigue de otra forma.",
@@ -96,14 +94,6 @@ const es = {
     directions: "Cómo llegar",
     device: "Sin cuenta: tus sellos se guardan en este dispositivo.",
   },
-  qr: {
-    stamp: "Sello",
-    stamping: "Poniendo tu sello…",
-    goMap: "Ir al mapa",
-    reading: "Leyendo el sello…",
-    demoTitle: "QR de prueba",
-    demoLead: "Escanea uno con el móvil (o pulsa el enlace) para simular que estás en el sitio. En producción cada cartel lleva un código secreto distinto.",
-  },
   weather: {
     title: "Ahora mismo en",
     wind: "Viento",
@@ -123,7 +113,7 @@ const es = {
 export type AppText = typeof es;
 
 const en: AppText = {
-  nav: { label: "Main", map: "Map", stamps: "My stamps", home: "Mapin, go to the home page", skip: "Skip to content", demoQr: "Demo mode · test QR codes", lang: "Español", langLabel: "Switch to Spanish" },
+  nav: { label: "Main", map: "Map", stamps: "My stamps", home: "Mapin, go to the home page", skip: "Skip to content", lang: "Español", langLabel: "Switch to Spanish" },
   level: { youAre: "You are", stamps: "stamps", next: "Next:", stampsSr: "stamps, see my stamps" },
   map: {
     title: "Map of",
@@ -133,7 +123,7 @@ const en: AppText = {
     filter: "Filter by neighbourhood",
     all: "All",
     howtoTitle: "How to get a stamp",
-    howto: ["Pick a place on the map or in the list.", "Go there and scan its QR sign, or tap “I'm here!”.", "Stamp every place in a neighbourhood to level up."],
+    howto: ["Pick a place on the map or in the list.", "Go there and tap “I'm here!”: your phone checks you're at the place.", "Stamp every place in a neighbourhood to level up."],
     gotIt: "Got it",
     howtoReopen: "How do stamps work?",
     now: "Right now",
@@ -144,10 +134,9 @@ const en: AppText = {
     toStamp: "Not yet",
     close: "Close and go back to the list",
     away: "",
-    howToStamp: "To stamp it: scan its QR sign or tap “I'm here!” when you're there.",
+    howToStamp: "To stamp it: tap “I'm here!” when you're there.",
     fullCard: "See full details",
     demo: "Demo mode: sample data saved on this device.",
-    demoQr: "Test QR codes",
     loadError: "We couldn't load your stamps.",
     retry: "Try again",
     noTiles: "No map streets right now. Places are still in the list.",
@@ -160,14 +149,13 @@ const en: AppText = {
     checking: "Checking…",
     stamped: "Stamped",
     failed: "Something went wrong. Try again.",
-    denied: "Turn it on in your browser settings or scan the place's QR sign.",
+    denied: "Turn it on in your browser settings: without your location we can't give you the stamp.",
     youAreAt: (d) => `You're ${d} away.`,
     directions: "Directions",
   },
   rejection: {
     unknown_place: "This place isn't on the map.",
     not_live: "This event isn't on right now.",
-    bad_token: "This QR code isn't valid. Look for the official Mapin sign.",
     no_position: "We need your location to give you the stamp.",
     too_far: "You're still far away. Get a bit closer.",
     method_not_allowed: "This stamp is earned another way.",
@@ -208,14 +196,6 @@ const en: AppText = {
     tip: "Local tip",
     directions: "Directions",
     device: "No account: your stamps are saved on this device.",
-  },
-  qr: {
-    stamp: "Stamp",
-    stamping: "Adding your stamp…",
-    goMap: "Go to the map",
-    reading: "Reading the stamp…",
-    demoTitle: "Test QR codes",
-    demoLead: "Scan one with your phone (or tap the link) to pretend you're at the place. In production every sign has its own secret code.",
   },
   weather: {
     title: "Right now in",

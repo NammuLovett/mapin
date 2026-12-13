@@ -14,7 +14,7 @@ web
 
 ## Product Purpose
 
-An illustrated city map made by locals that fills in as you visit. Each place gives a stamp (QR on site, or GPS within a radius; honour only for customs like té moruno). Stamps complete neighbourhoods and collections, neighbourhoods raise your level (Turista → Explorador → Vecino → Caballa de honor). Success for the pilot: people complete at least one neighbourhood and come back for a second.
+An illustrated city map made by locals that fills in as you visit. Each place gives a stamp by GPS within a radius (honour only for customs like té moruno). QR stamping was dropped on 13 Dec 2026: a shared photo of the sign let people stamp from home. Stamps complete neighbourhoods and collections, neighbourhoods raise your level (Turista → Explorador → Vecino → Caballa de honor). Success for the pilot: people complete at least one neighbourhood and come back for a second.
 
 ## Positioning
 
@@ -22,7 +22,7 @@ USE-IT-style local maps (opinionated, by people from there, no ads) plus a colle
 
 ## Operating Context
 
-Pilot city Ceuta (then Jerez). QR stickers on monuments, miradores and bars. Wind matters (levante / poniente decide the beach), weather from AEMET with visible credit. No domain yet; deployed on Vercel.
+Pilot city Ceuta (then Jerez). Wind matters (levante / poniente decide the beach), weather from AEMET with visible credit. No domain yet; deployed on Vercel.
 
 ## Capabilities and Constraints
 
@@ -30,7 +30,7 @@ Pilot city Ceuta (then Jerez). QR stickers on monuments, miradores and bars. Win
 - Languages: Spanish (reference) and English. Every visible string lives in the dictionaries.
 - Usage data is a possible business model: profiling only with explicit, separate, revocable consent, never pre-checked.
 - Location is read only when the user presses the check-in button.
-- Undecided: logo (user is generating it; keep the slot), illustrated map artwork (to be generated), AI crawler policy, owner legal data, QR domain.
+- Undecided: logo (user is generating it; keep the slot), illustrated map artwork (to be generated), AI crawler policy, owner legal data (the site says it is a project in development until then).
 
 ## Brand Commitments
 

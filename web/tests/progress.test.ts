@@ -4,7 +4,7 @@ import { computeProgress, newlyCompleted } from "@/lib/progress";
 import type { CheckIn } from "@/lib/types";
 
 const at = "2026-12-01T10:00:00Z";
-const ci = (...places: string[]): CheckIn[] => places.map((place) => ({ place, method: "qr", at }));
+const ci = (...places: string[]): CheckIn[] => places.map((place) => ({ place, method: "gps", at }));
 const centro = ceuta.collections.find((c) => c.slug === "barrio-centro")!.places;
 
 describe("computeProgress", () => {

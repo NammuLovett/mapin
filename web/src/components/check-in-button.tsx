@@ -17,7 +17,7 @@ function getPosition(): Promise<{ lat: number; lng: number }> {
   });
 }
 
-/** "¡Estoy aquí!": check-in por GPS (o por honor en costumbres). El QR va por /q/[slug]. */
+/** "¡Estoy aquí!": check-in por GPS (o por honor en costumbres). El QR ya no sella (solo GPS). */
 export function CheckInButton({ place, label }: { place: Place; label?: string }) {
   const { checkIn, visited } = usePassport();
   const t = useAppText();

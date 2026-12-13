@@ -15,8 +15,8 @@ El estilo visual NO es tuyo (colores, tipografía, animación: lo cubren DESIGN.
 qué pasa, en qué orden y por qué la gente sigue jugando. En Bash solo comandos que no cambien nada.
 
 ## Qué revisas
-1. **Primera experiencia**: del QR o la portada al primer sello. Cuenta los toques. ¿Se pide algo antes de dar valor
-   (ubicación, cuenta, idioma)? `src/app/(app)/q`, `mapa`, `src/components/check-in-button.tsx`, `qr-check-in.tsx`.
+1. **Primera experiencia**: de la portada o el mapa al primer sello. Cuenta los toques. ¿Se pide algo antes de dar valor
+   (ubicación, cuenta, idioma)? `src/app/(app)/mapa`, `lugar`, `src/components/check-in-button.tsx`.
 2. **Bucle del juego**: sellos, barrios, colecciones, niveles (`src/lib/progress.ts` y su espejo `level_for()` en SQL:
    comprueba que coinciden). ¿Las reglas se entienden? ¿Hay siempre un «siguiente objetivo» visible y alcanzable?
    ¿Empuja a barrios menos visitados (principio 5 de PRODUCT.md)?

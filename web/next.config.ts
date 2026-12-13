@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/planes", destination: "/mapa", permanent: true },
       { source: "/consejos", destination: "/mapa", permanent: true },
+      // Desde el 13-12-2026 se sella solo por GPS: un QR o enlace antiguo abre la ficha del lugar.
+      { source: "/q/:slug", destination: "/lugar/:slug", permanent: true },
+      { source: "/demo/qr", destination: "/mapa", permanent: true },
     ];
   },
   cacheComponents: true,

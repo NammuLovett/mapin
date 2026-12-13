@@ -5,7 +5,7 @@ Si algo de aquí queda viejo, se corrige aquí y no en cada mentor.
 
 ## Qué es Mapin
 - Guía de ciudad gamificada, al estilo USE-IT (mapas hechos por gente local, sin publicidad) pero jugable:
-  visitas sitios, consigues sellos (QR en el sitio o GPS dentro de un radio; «palabra de honor» solo para costumbres
+  visitas sitios, consigues sellos (por GPS dentro de un radio; el QR se quitó el 13-12-2026; «palabra de honor» solo para costumbres
   como el té moruno), completas barrios y subes de nivel: Turista → Explorador → Vecino → Caballa de honor.
 - Solo recomienda, nunca puntúa: sin estrellas ni reseñas negativas. «Nadie paga por salir en el mapa.»
 - Ciudad piloto: Ceuta. Después Jerez, luego Cádiz y Andalucía poco a poco.

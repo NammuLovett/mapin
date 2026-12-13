@@ -14,7 +14,7 @@ npm run dev        # http://localhost:3000
 ```
 
 Sin `.env.local` arranca en **modo demo**: catálogo de ejemplo de Ceuta y cartilla guardada en el navegador.
-Para probar el flujo QR abre `/demo/qr` (o escanea uno de esos QR con el móvil en la misma red).
+Para probar un sello sin moverte, usa la simulación de ubicación de las herramientas del navegador.
 
 Con Supabase: copia `.env.example` a `.env.local` y rellena la clave publishable.
 
@@ -40,7 +40,7 @@ En el panel de Supabase activa **Authentication → Sign In / Providers → Anon
 ```
 src/
   app/[lang]/     web pública en es/en: portada, /login, /privacy, /legal ("/" redirige según el idioma)
-  app/(app)/      la app: /mapa, /lugar/[slug], /q/[slug] (QR), /cartilla, /planes, /consejos, /auth/callback, /demo/qr
+  app/(app)/      la app: /mapa, /lugar/[slug], /cartilla, /auth/callback (/q/[slug] redirige a /lugar/[slug])
   i18n/           diccionarios es.ts y en.ts (ningún texto visible fuera de ellos en la web pública)
   components/     PassportProvider (estado de la cartilla), mapa, check-in, celebración
   data/ceuta.ts   datos de ejemplo (coordenadas aproximadas: revisar)
@@ -57,9 +57,9 @@ supabase/
   tests/          prueba de humo de check_in()
 ```
 
-**Flujo QR → mapa → check-in:** el cartel lleva `/q/<lugar>?t=<token>`. La página valida el token con
-`check_in()` en Supabase (crea una sesión anónima si hace falta), da el sello y abre `/mapa?lugar=<lugar>`
-con la animación. Sin QR, el botón «¡Estoy aquí!» valida por GPS dentro del radio del lugar.
+**Sellar:** el botón «¡Estoy aquí!» de la ficha valida con `check_in()` en Supabase que estás dentro del
+radio GPS del lugar (crea una sesión anónima si hace falta) y da el sello con la animación. El sellado por QR se
+quitó el 13-12-2026 porque una foto del cartel permitía sellar desde casa; `/q/<lugar>` redirige a la ficha.
 Las costumbres («Tómate un té moruno») se marcan por honor.
 
 **Cuenta real sin perder sellos:** la app empieza con sesión anónima. Al pedir el enlace mágico desde
@@ -75,6 +75,6 @@ revocable desde `/privacy`, donde también se puede borrar la cuenta (`delete_my
 **Tipos de lugar:** `fixed` (curado), `community` (propuesto por Vecinos, pasa a revisión con 3
 recomendaciones de nivel Vecino), `event` (solo se sella mientras está en curso) y `custom` (costumbre).
 
-**Seguridad:** los check-ins solo se crean desde la función `check_in()` (security definer); los tokens de
-los QR no se pueden leer desde la API; recomendar exige haber hecho check-in. Las claves van en variables de
+**Seguridad:** los check-ins solo se crean desde la función `check_in()` (security definer), que exige estar dentro del radio GPS;
+recomendar exige haber hecho check-in. Las claves van en variables de
 entorno, nunca en el código.

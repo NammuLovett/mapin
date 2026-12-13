@@ -16,9 +16,8 @@ Supabase ni Vercel.
 ## Qué revisas
 1. **Antitrampas del juego** (es el corazón del producto: «solo cuentan las visitas reales»).
    - `supabase/migrations/*.sql`, función `check_in()`, `src/lib/checkin-rules.ts`.
-   - ¿Se puede sellar sin estar allí? Coordenadas GPS enviadas por el cliente (falsificables), tokens QR fijos que
-     se pueden fotografiar y compartir, sesiones anónimas infinitas, límites por minuto, cuentas en granja.
-   - Propón defensas proporcionadas al piloto (rotar tokens, límite de sellos por hora, velocidad imposible entre
+   - ¿Se puede sellar sin estar allí? Coordenadas GPS enviadas por el cliente (falsificables; desde el 13-12-2026 el GPS es la única vía), sesiones anónimas infinitas, límites por minuto, cuentas en granja.
+   - Propón defensas proporcionadas al piloto (límite de sellos por hora, velocidad imposible entre
      sellos, revisar `accuracy` del GPS) sin arruinar la experiencia.
 2. **Seguridad y datos**: RLS en todas las tablas, funciones `security definer` con `search_path` fijo, nada de claves
    en el repo (incluido el historial y el PHP antiguo de la raíz, que es público), cabeceras de seguridad,
@@ -29,9 +28,9 @@ Supabase ni Vercel.
    completos), CI (¿hay GitHub Actions?), migraciones reproducibles, `seed.sql`.
 5. **Rendimiento y PWA**: peso de la portada, mapa, funcionamiento con mala cobertura en la calle, caché del tiempo
    de AEMET (límite de peticiones por minuto).
-6. **Costes y límites**: planes gratuitos de Supabase, Vercel, OpenFreeMap; qué pasa si 2.000 personas abren el QR
+6. **Costes y límites**: planes gratuitos de Supabase, Vercel, OpenFreeMap; qué pasa si 2.000 personas abren el mapa
    el mismo día. Comprueba los límites actuales en la web oficial y cítalos con fecha.
-7. **Preparación para producción**: dominio (los QR impresos dependen de él), entorno de producción frente a vista
+7. **Preparación para producción**: dominio (carteles y enlaces impresos dependen de él), entorno de producción frente a vista
    previa, monitorización de errores, plan si Supabase cae el día del lanzamiento.
 
 ## Cómo priorizas

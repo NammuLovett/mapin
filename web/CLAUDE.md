@@ -2,7 +2,7 @@
 
 ## Proyecto
 Mapin es una guía de ciudad gamificada, al estilo de USE-IT pero jugable: visitas sitios, consigues sellos
-(QR físico o GPS) y completas barrios hasta subir de nivel (Turista → Explorador → Vecino → Caballa de honor).
+(por GPS, al estar en el sitio) y completas barrios hasta subir de nivel (Turista → Explorador → Vecino → Caballa de honor).
 Ciudad piloto: Ceuta; después Jerez. Público: jóvenes de 18 a 30 (Erasmus, recién llegados, turistas) y vecinos.
 Objetivo: entrar en un programa de apoyo a startups de Ceuta (El Ángulo / Ceuta Open Future o la Cámara de Comercio) cuando el producto esté redondo. Dueño: Nammu, a título personal. Acción principal: abrir el mapa y conseguir el primer sello.
 
@@ -16,7 +16,7 @@ Objetivo: entrar en un programa de apoyo a startups de Ceuta (El Ángulo / Ceuta
 
 ## Estructura
 - `src/app/[lang]/`: web pública en es/en (portada, login, legal). Textos en `src/i18n/{es,en}.ts`.
-- `src/app/(app)/`: la app (mapa, mis sellos, ficha de lugar, QR). Menú en `src/components/app-nav.tsx`.
+- `src/app/(app)/`: la app (mapa, mis sellos, ficha de lugar). Menú en `src/components/app-nav.tsx`.
 - `src/components/landing/` y `src/components/bits/`: portada y componentes copiados de React Bits (MIT + Commons Clause, con crédito en cada archivo).
 - `src/lib/`: reglas de sellado, niveles (`progress.ts`), recomendaciones, tiempo AEMET.
 - `src/data/ceuta.ts`: catálogo de la ciudad. `supabase/`: esquema, RLS y `seed.sql` (`npm run seed:gen`).
@@ -33,7 +33,7 @@ Objetivo: entrar en un programa de apoyo a startups de Ceuta (El Ángulo / Ceuta
 3. Todo texto visible va en los diccionarios es/en, nunca escrito en el componente.
 4. Nunca inventar horarios, precios, teléfonos ni datos históricos: `[PENDIENTE: dato]`.
 5. Nada de estrellas ni reseñas negativas, ni publicidad encubierta: «nadie paga por salir en el mapa».
-6. Sellar solo pasa por la función SQL `check_in()` (QR, radio GPS u honor solo en costumbres). La ubicación se pide solo al pulsar «¡Estoy aquí!».
+6. Sellar solo pasa por la función SQL `check_in()` (radio GPS u honor solo en costumbres; el QR no sella desde el 13-12-2026). La ubicación se pide solo al pulsar «¡Estoy aquí!».
 7. Sin claves en el repositorio; solo la URL de Supabase en `.env.example`.
 8. Contraste AA: el verde #00AC8D no sirve para texto sobre blanco (2,9:1); usar #007A64.
 9. Zonas táctiles de 44 px como mínimo, también los pines del mapa.
