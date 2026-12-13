@@ -52,8 +52,8 @@ export const ceutaEn: CatalogTranslation = {
   },
   levels: {
     1: { name: "Tourist", rule: "Your first stamp", unlocks: "See the map, check in and save places to visit" },
-    2: { name: "Explorer", rule: "1 complete collection and 2 neighbourhoods", unlocks: "“Do it like a local” challenges and partner rewards" },
-    3: { name: "Local", rule: "3 collections, 4 neighbourhoods and one month", unlocks: "Suggest places and have your recommendation count" },
+    2: { name: "Explorer", rule: "1 complete neighbourhood", unlocks: "“Do it like a local” challenges and partner rewards" },
+    3: { name: "Local", rule: "3 complete neighbourhoods and 1 challenge", unlocks: "Suggest places and have your recommendation count" },
     4: { name: "Honorary Caballa", rule: "Almost all of Ceuta", unlocks: "Create collections and appear in “Locals”" },
   },
 };

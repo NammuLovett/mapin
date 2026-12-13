@@ -289,16 +289,16 @@ export const ceuta: Catalog = {
     {
       rank: 2,
       name: "Explorador",
-      rule: "1 colección completa y 2 barrios",
+      rule: "1 barrio completo",
       unlocks: "Retos «Haz como un local» y premios de socios",
-      requirement: { completedCollections: 1, distinctNeighborhoods: 2 },
+      requirement: { completedNeighborhoods: 1 },
     },
     {
       rank: 3,
       name: "Vecino",
-      rule: "3 colecciones, 4 barrios y un mes",
+      rule: "3 barrios completos y 1 reto",
       unlocks: "Proponer sitios y que tu recomendación cuente",
-      requirement: { completedCollections: 3, distinctNeighborhoods: 4, daysActive: 30 },
+      requirement: { completedNeighborhoods: 3, completedChallenges: 1 },
     },
     {
       rank: 4,

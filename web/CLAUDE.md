@@ -4,7 +4,7 @@
 Mapin es una guía de ciudad gamificada, al estilo de USE-IT pero jugable: visitas sitios, consigues sellos
 (QR físico o GPS) y completas barrios hasta subir de nivel (Turista → Explorador → Vecino → Caballa de honor).
 Ciudad piloto: Ceuta; después Jerez. Público: jóvenes de 18 a 30 (Erasmus, recién llegados, turistas) y vecinos.
-Es para un concurso de startups. Dueño: Nammu, a título personal. Acción principal: abrir el mapa y conseguir el primer sello.
+Objetivo: entrar en un programa de apoyo a startups de Ceuta (El Ángulo / Ceuta Open Future o la Cámara de Comercio) cuando el producto esté redondo. Dueño: Nammu, a título personal. Acción principal: abrir el mapa y conseguir el primer sello.
 
 ## Stack y comandos
 - Next.js 16 (App Router, `cacheComponents`), TypeScript, Tailwind 4, Motion, MapLibre + OpenFreeMap,

@@ -20,22 +20,35 @@ describe("computeProgress", () => {
     expect(p.stamps).toBe(0);
   });
 
-  it("sube a Explorador con un barrio completo y dos barrios", () => {
-    const onlyCentro = computeProgress(ceuta, ci(...centro));
-    expect(onlyCentro.completedCollections).toBe(1);
-    expect(onlyCentro.level.name).toBe("Turista"); // falta el segundo barrio
-    const p = computeProgress(ceuta, ci(...centro, "fortaleza-del-hacho"));
+  it("un sello suelto en varios barrios no sube de nivel", () => {
+    const sueltos = ceuta.collections
+      .filter((c) => c.kind === "neighborhood")
+      .map((c) => c.places[0]);
+    const p = computeProgress(ceuta, ci(...sueltos));
+    expect(p.completedNeighborhoods).toBe(0);
+    expect(p.level.name).toBe("Turista");
+  });
+
+  it("sube a Explorador al completar un barrio", () => {
+    const almost = computeProgress(ceuta, ci(...centro.slice(0, -1)));
+    expect(almost.level.name).toBe("Turista");
+    const p = computeProgress(ceuta, ci(...centro));
+    expect(p.completedNeighborhoods).toBe(1);
     expect(p.level.name).toBe("Explorador");
   });
 
-  it("Vecino exige un mes de uso", () => {
-    const many = ceuta.collections
+  it("Vecino pide 3 barrios completos y 1 reto, sin esperar días", () => {
+    const barrios = ceuta.collections
       .filter((c) => c.kind === "neighborhood")
       .slice(0, 3)
       .flatMap((c) => c.places);
-    const all = [...many, "mirador-de-isabel-ii"];
-    expect(computeProgress(ceuta, ci(...all), new Date("2026-12-10")).level.name).toBe("Explorador");
-    expect(computeProgress(ceuta, ci(...all), new Date("2027-01-15")).level.name).toBe("Vecino");
+    const reto = ceuta.collections.find((c) => c.kind !== "neighborhood")!.places;
+    const soloBarrios = computeProgress(ceuta, ci(...barrios), new Date("2026-12-01"));
+    expect(soloBarrios.completedNeighborhoods).toBe(3);
+    expect(soloBarrios.level.name).toBe("Explorador"); // falta el reto
+    const p = computeProgress(ceuta, ci(...barrios, ...reto), new Date("2026-12-01"));
+    expect(p.completedChallenges).toBeGreaterThanOrEqual(1);
+    expect(p.level.name).toBe("Vecino");
   });
 });
 

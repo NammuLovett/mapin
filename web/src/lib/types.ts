@@ -74,7 +74,11 @@ export interface Level {
 }
 
 export interface LevelRequirement {
-  /** Colecciones completas como mínimo. */
+  /** Barrios completos (colecciones de tipo «neighborhood»). */
+  completedNeighborhoods?: number;
+  /** Retos completos (cualquier colección que no sea un barrio: temáticas, exprés, de temporada). */
+  completedChallenges?: number;
+  /** Colecciones completas como mínimo, de cualquier tipo. */
   completedCollections?: number;
   /** Barrios distintos con al menos un sello. */
   distinctNeighborhoods?: number;

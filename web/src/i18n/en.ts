@@ -77,8 +77,8 @@ export const en: Dictionary = {
     levelsLead: "You level up by completing neighbourhoods and challenges, not by piling up visits. Keep scrolling and watch them stack.",
     levels: [
       { name: "Tourist", text: "Your first stamp. You're on the map." },
-      { name: "Explorer", text: "One full neighbourhood and two visited." },
-      { name: "Neighbour", text: "You can suggest places and your recommendation counts." },
+      { name: "Explorer", text: "Your first complete neighbourhood." },
+      { name: "Neighbour", text: "Three neighbourhoods and a challenge. Now you can suggest places." },
       { name: "Honorary Caballa", text: "Almost all of Ceuta. You create your own collections." },
     ],
     levelLabel: "Level",

@@ -10,7 +10,7 @@ Si algo de aquí queda viejo, se corrige aquí y no en cada mentor.
 - Solo recomienda, nunca puntúa: sin estrellas ni reseñas negativas. «Nadie paga por salir en el mapa.»
 - Ciudad piloto: Ceuta. Después Jerez, luego Cádiz y Andalucía poco a poco.
 - Público: jóvenes de 18 a 30 (Erasmus, recién llegados, turistas) y vecinos. Idiomas: español e inglés.
-- Fin inmediato: presentarlo a un concurso de startups (cuál y con qué bases: sin confirmar).
+- Objetivo: entrar en un programa de apoyo a startups de Ceuta (Ceuta Open Future en El Ángulo, o Impulsa Startup de la Cámara de Comercio). No es un concurso. Solo se presenta cuando el producto esté redondo.
 - Titular: Nammu, a título personal. Todavía no hay empresa ni dominio propio.
 
 ## Hipótesis de negocio (sin validar)

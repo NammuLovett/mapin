@@ -12,6 +12,8 @@ export interface Progress {
   totalStamps: number;
   collections: CollectionProgress[];
   completedCollections: number;
+  completedNeighborhoods: number;
+  completedChallenges: number;
   distinctNeighborhoods: number;
   daysActive: number;
   cityCompletion: number;
@@ -48,7 +50,7 @@ export function computeProgress(catalog: Catalog, checkIns: CheckIn[], now?: Dat
     return min === null || t < min ? t : min;
   }, null);
   // Solo se lee la hora si hay check-ins: así el HTML estático (sin cartilla) no depende del reloj.
-  const daysActive = first === null ? 0 : Math.floor(((now ?? new Date()).getTime() - first) / 86_400_000);
+  const daysActive = first === null ? 0 : Math.max(0, Math.floor(((now ?? new Date()).getTime() - first) / 86_400_000));
 
   const fixed = stampable.filter((p) => p.kind === "fixed");
   const cityCompletion = fixed.length
@@ -57,6 +59,8 @@ export function computeProgress(catalog: Catalog, checkIns: CheckIn[], now?: Dat
 
   const base = {
     completedCollections: collections.filter((c) => c.complete).length,
+    completedNeighborhoods: collections.filter((c) => c.complete && c.collection.kind === "neighborhood").length,
+    completedChallenges: collections.filter((c) => c.complete && c.collection.kind !== "neighborhood").length,
     distinctNeighborhoods: neighborhoods.size,
     daysActive,
     cityCompletion,
@@ -83,10 +87,19 @@ export function computeProgress(catalog: Catalog, checkIns: CheckIn[], now?: Dat
 /** Misma regla que la función SQL `mapin.level_for`. Mantener las dos en sincronía. */
 export function meetsRequirement(
   level: Level,
-  p: { completedCollections: number; distinctNeighborhoods: number; daysActive: number; cityCompletion: number },
+  p: {
+    completedCollections: number;
+    completedNeighborhoods: number;
+    completedChallenges: number;
+    distinctNeighborhoods: number;
+    daysActive: number;
+    cityCompletion: number;
+  },
 ): boolean {
   const r = level.requirement;
   return (
+    (r.completedNeighborhoods ?? 0) <= p.completedNeighborhoods &&
+    (r.completedChallenges ?? 0) <= p.completedChallenges &&
     (r.completedCollections ?? 0) <= p.completedCollections &&
     (r.distinctNeighborhoods ?? 0) <= p.distinctNeighborhoods &&
     (r.daysActive ?? 0) <= p.daysActive &&

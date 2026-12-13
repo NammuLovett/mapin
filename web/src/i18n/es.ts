@@ -79,8 +79,8 @@ export const es = {
     levelsLead: "Subes completando barrios y retos, no sumando visitas. Sigue bajando y mira cómo se apilan.",
     levels: [
       { name: "Turista", text: "Tu primer sello. Ya estás en el mapa." },
-      { name: "Explorador", text: "Un barrio completo y dos barrios pisados." },
-      { name: "Vecino", text: "Puedes proponer sitios y tu recomendación cuenta." },
+      { name: "Explorador", text: "Tu primer barrio completo." },
+      { name: "Vecino", text: "Tres barrios y un reto. Ya puedes proponer sitios." },
       { name: "Caballa de honor", text: "Casi toda Ceuta. Creas tus propias colecciones." },
     ],
     levelLabel: "Nivel",
