@@ -178,7 +178,7 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
             </div>
           </div>
 
-          <p className="mt-6 pr-44 text-[12px] text-white/75 lg:pr-0">
+          <p className="mt-6 pr-52 text-[12px] text-white/75 lg:pr-0">
             {t.heroCredit}{" "}
             <a className="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Pan%C3%B3ramica_de_Ceuta_desde_el_mirador_de_Isabel_II.jpg">
               Mario Sánchez Bueno
