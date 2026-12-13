@@ -60,3 +60,9 @@ Lo que se mueva en bucle más de 5 s lleva botón de pausa.
 ## Documentos de consulta
 - Guía de flujo y checklist: `config-skills-diseno.md` (archivos del proyecto). Secciones 8 (accesibilidad), 9 (umbrales) y 11 (app).
 - Antes de tocar interfaz: `PRODUCT.md` y `DESIGN.md`.
+
+## Mentores por área
+Seis revisores en `.claude/agents/mentor-*.md` (tecnología, legal, economía, comunicación, producto y juego,
+turismo e instituciones), con contexto común en `docs/mentores/CONTEXTO.md`. Solo leen y proponen.
+`/mentoria` los lanza en paralelo y guarda el informe en `docs/mentores/informe-AAAA-MM-DD.md`.
+El diseño visual no es suyo: sigue en el flujo de `config-skills-diseno.md`.
