@@ -154,7 +154,7 @@ export const es = {
     sections: [
       {
         title: "Quién es el responsable",
-        body: ["Mapin es un proyecto de una persona física. Sus datos están en el aviso legal."],
+        body: ["Mapin es un proyecto personal en desarrollo. Cuando se abra al público, los datos de quien lo gestiona estarán en el aviso legal."],
       },
       {
         title: "Qué datos usamos y para qué",
@@ -181,7 +181,7 @@ export const es = {
       {
         title: "Tus derechos",
         body: [
-          "Puedes acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte y llevártelos. Escríbenos al correo del aviso legal.",
+          "Puedes acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte y llevártelos. Puedes borrar tu cuenta y todos tus datos desde esta misma página, más abajo.",
           "Puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
           "Mapin es para mayores de 14 años.",
         ],
@@ -195,6 +195,8 @@ export const es = {
     taxIdLabel: "NIF",
     addressLabel: "Domicilio",
     emailLabel: "Correo",
+    projectNotice:
+      "Mapin es un proyecto personal en desarrollo, sin actividad comercial. Cuando se abra al público como servicio, aquí estarán los datos de quien lo gestiona, como pide la Ley 34/2002 (LSSI-CE).",
     usageTitle: "Uso",
     usage:
       "Los contenidos de Mapin son orientativos. Comprueba horarios y accesos antes de ir. Los sitios no pagan por aparecer.",

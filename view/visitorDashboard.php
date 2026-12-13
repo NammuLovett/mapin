@@ -137,7 +137,7 @@ var_dump($_SESSION); */
         </section>
     </main>
     <!-- Api KEY google -->
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCJXT7vkQCPszRpdMfAJO7hMr55J31aZug&callback=initMap&libraries=geometry" type="text/javascript"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=<?= htmlspecialchars(getenv('GOOGLE_MAPS_API_KEY') ?: '') ?>&callback=initMap&libraries=geometry" type="text/javascript"></script>
     <!-- Mapa Google mostrando los sitios que están a 1km a tu alrededor vista DAHSBOARD -->
     <script>
         // Función para inicializar el mapa

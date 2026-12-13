@@ -60,9 +60,7 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
           </h2>
           <p className="relative mt-5 max-w-[56ch] text-[18px] leading-relaxed text-white/80">{l.closeText}</p>
           <div className="relative mt-8">
-            {owner.email.startsWith("[") ? (
-              <p className="inline-flex rounded-md bg-white/10 px-4 py-2 text-[15px]">{owner.email}</p>
-            ) : (
+            {owner.email && (
               <a href={`mailto:${owner.email}`} className="btn min-h-12 bg-white px-7 text-noche hover:bg-menta">
                 {l.closeCta}
               </a>

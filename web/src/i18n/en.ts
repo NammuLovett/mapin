@@ -152,7 +152,7 @@ export const en: Dictionary = {
     sections: [
       {
         title: "Who is responsible",
-        body: ["Mapin is run by an individual. Their details are in the legal notice."],
+        body: ["Mapin is a personal project in development. When it opens to the public, the details of whoever runs it will be in the legal notice."],
       },
       {
         title: "What data we use and why",
@@ -179,7 +179,7 @@ export const en: Dictionary = {
       {
         title: "Your rights",
         body: [
-          "You can access, correct, delete, restrict, object to and take away your data. Email us at the address in the legal notice.",
+          "You can access, correct, delete, restrict, object to and take away your data. You can delete your account and all your data further down this page.",
           "You can complain to the Spanish Data Protection Agency (aepd.es).",
           "Mapin is for people aged 14 and over.",
         ],
@@ -193,6 +193,8 @@ export const en: Dictionary = {
     taxIdLabel: "Tax ID",
     addressLabel: "Address",
     emailLabel: "Email",
+    projectNotice:
+      "Mapin is a personal project in development, with no commercial activity. When it opens to the public as a service, the details of whoever runs it will be here, as required by Spanish Law 34/2002 (LSSI-CE).",
     usageTitle: "Use",
     usage:
       "Mapin content is for guidance only. Check opening times and access before you go. Places do not pay to appear.",
