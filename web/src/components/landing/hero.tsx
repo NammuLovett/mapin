@@ -113,23 +113,31 @@ export function Hero({ t, lang }: { t: Dictionary["landing"]; lang: string }) {
             <span aria-hidden="true" className="block">{t.titleStart}</span>
             <span aria-hidden="true" className="mt-1 flex flex-wrap items-center gap-x-[0.22em] gap-y-2">
               <span>{t.titleEnd}</span>
-              {/* Cápsula con la foto del sitio: cambia a la vez que la palabra y crece al bajar. */}
+              {/* Postal del sitio: foto + nombre, cambia a la vez que la palabra y se inclina como una foto pegada. */}
               <motion.span
-                className="relative inline-block h-[0.82em] w-[1.9em] overflow-hidden rounded-full bg-menta align-middle shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)] ring-4 ring-white"
+                className="relative inline-flex -rotate-[4deg] flex-col rounded-[6px] bg-white p-[5px] pb-0 align-middle shadow-[0_16px_34px_-12px_rgb(0_0_0/0.65)] lg:p-2 lg:pb-0"
                 style={{ scale: capsuleScale }}
               >
-                <AnimatePresence initial={false} mode="popLayout">
-                  <motion.span
-                    key={shownWord}
-                    className="absolute inset-0"
-                    initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.25 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.7, ease: EASE }}
-                  >
-                    <Image src={t.heroImages[shownWord]} alt="" fill sizes="(min-width: 1024px) 260px, 150px" className="object-cover" />
-                  </motion.span>
-                </AnimatePresence>
+                <span className="relative block h-[1.05em] w-[1.5em] overflow-hidden rounded-[3px] bg-menta">
+                  <AnimatePresence initial={false} mode="popLayout">
+                    <motion.span
+                      key={shownWord}
+                      className="absolute inset-0"
+                      initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.2 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.6, ease: EASE }}
+                    >
+                      <Image src={t.heroImages[shownWord]} alt="" fill sizes="(min-width: 1024px) 200px, 110px" className="object-cover" />
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+                <span className="flex h-6 items-center gap-1 text-[11px] leading-none font-black tracking-normal text-noche [text-shadow:none] lg:h-8 lg:text-[14px]">
+                  <svg viewBox="0 0 24 24" className="size-3 shrink-0 fill-marca lg:size-3.5" aria-hidden="true">
+                    <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                  </svg>
+                  <span className="truncate">{t.heroImagesAlt[shownWord]}</span>
+                </span>
               </motion.span>
             </span>
             <span aria-hidden="true" className="mt-3 flex">
