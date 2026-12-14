@@ -3,8 +3,9 @@ import type { Catalog, Place } from "@/lib/types";
 /**
  * Datos de ejemplo de Ceuta para la demo y para generar supabase/seed.sql.
  *
- * OJO: las coordenadas son aproximadas y los consejos son borradores del equipo.
- * Hay que revisarlos sobre el terreno con gente de Ceuta antes del piloto.
+ * Coordenadas: sacadas de las categorías de Wikimedia Commons (datos de Wikidata) el 14-12-2026.
+ * Antes estaban desviadas entre 160 m y 1,4 km. La de El Chorrillo viene redondeada: comprobar sobre el terreno.
+ * Los consejos son borradores del equipo: revisarlos con gente de Ceuta antes del piloto.
  * Lo mismo con `bestWithWind` de las playas: es una suposición por confirmar.
  */
 
@@ -31,7 +32,7 @@ const places: Place[] = [
     name: "Murallas Reales",
     neighborhood: "centro",
     categories: ["monumento", "vistas"],
-    location: { lat: 35.8887, lng: -5.317 },
+    location: { lat: 35.88861, lng: -5.31889 },
     summary: "Fortaleza con foso navegable que cruza la ciudad de mar a mar.",
     description:
       "Árabes, portugueses y españoles la fueron levantando durante siglos. El foso de San Felipe une las dos bahías.",
@@ -42,7 +43,7 @@ const places: Place[] = [
     name: "Plaza de África",
     neighborhood: "centro",
     categories: ["plaza"],
-    location: { lat: 35.8893, lng: -5.314 },
+    location: { lat: 35.88845, lng: -5.31668 },
     summary: "La plaza grande de Ceuta, entre la catedral y el santuario.",
   }),
   place({
@@ -50,7 +51,7 @@ const places: Place[] = [
     name: "Santuario de Nuestra Señora de África",
     neighborhood: "centro",
     categories: ["monumento"],
-    location: { lat: 35.8897, lng: -5.3133 },
+    location: { lat: 35.88884, lng: -5.3166 },
     summary: "El santuario de la patrona de Ceuta.",
     indoor: true,
   }),
@@ -59,7 +60,7 @@ const places: Place[] = [
     name: "Catedral de la Asunción",
     neighborhood: "centro",
     categories: ["monumento"],
-    location: { lat: 35.8889, lng: -5.3127 },
+    location: { lat: 35.88778, lng: -5.31667 },
     summary: "Catedral levantada sobre la antigua mezquita mayor.",
     indoor: true,
   }),
@@ -68,7 +69,7 @@ const places: Place[] = [
     name: "Museo del Revellín",
     neighborhood: "centro",
     categories: ["museo"],
-    location: { lat: 35.8883, lng: -5.3193 },
+    location: { lat: 35.8876, lng: -5.31114 },
     summary: "Arte contemporáneo en pleno centro. Plan perfecto si llueve.",
     indoor: true,
   }),
@@ -78,7 +79,7 @@ const places: Place[] = [
     name: "Fortaleza del Monte Hacho",
     neighborhood: "monte-hacho",
     categories: ["monumento", "vistas"],
-    location: { lat: 35.8968, lng: -5.2862 },
+    location: { lat: 35.89616, lng: -5.29066 },
     summary: "Lo más alto de la península de Almina, con el Estrecho a tus pies.",
   }),
   place({
@@ -86,7 +87,7 @@ const places: Place[] = [
     name: "Ermita de San Antonio",
     neighborhood: "monte-hacho",
     categories: ["monumento", "vistas"],
-    location: { lat: 35.8975, lng: -5.2935 },
+    location: { lat: 35.89938, lng: -5.29383 },
     summary: "Ermita y mirador. En junio se llena por la romería.",
   }),
   place({
@@ -94,7 +95,7 @@ const places: Place[] = [
     name: "Castillo del Desnarigado",
     neighborhood: "monte-hacho",
     categories: ["museo", "monumento"],
-    location: { lat: 35.8885, lng: -5.283 },
+    location: { lat: 35.89472, lng: -5.28136 },
     summary: "Fortín junto al mar con museo militar.",
     indoor: true,
   }),
@@ -103,7 +104,7 @@ const places: Place[] = [
     name: "Faro de Punta Almina",
     neighborhood: "monte-hacho",
     categories: ["vistas"],
-    location: { lat: 35.8993, lng: -5.2795 },
+    location: { lat: 35.8982, lng: -5.28065 },
     summary: "El faro en la punta este. África a un lado, Europa al otro.",
   }),
   // Puerto y La Ribera
@@ -112,7 +113,7 @@ const places: Place[] = [
     name: "Estación Marítima",
     neighborhood: "puerto",
     categories: ["llegada"],
-    location: { lat: 35.8925, lng: -5.32 },
+    location: { lat: 35.89359, lng: -5.32134 },
     summary: "Donde empieza todo si llegas en ferry.",
     checkInRadius: 150,
   }),
@@ -121,7 +122,7 @@ const places: Place[] = [
     name: "Parque Marítimo del Mediterráneo",
     neighborhood: "puerto",
     categories: ["ocio"],
-    location: { lat: 35.8915, lng: -5.3165 },
+    location: { lat: 35.88981, lng: -5.30914 },
     summary: "Piscinas de agua salada junto a la muralla.",
   }),
   place({
@@ -129,7 +130,7 @@ const places: Place[] = [
     name: "Playa de La Ribera",
     neighborhood: "puerto",
     categories: ["playa"],
-    location: { lat: 35.8862, lng: -5.3175 },
+    location: { lat: 35.88694, lng: -5.31528 },
     summary: "Playa urbana a dos pasos de las murallas.",
     bestWithWind: "poniente",
   }),
@@ -138,7 +139,7 @@ const places: Place[] = [
     name: "Playa de El Chorrillo",
     neighborhood: "puerto",
     categories: ["playa"],
-    location: { lat: 35.885, lng: -5.312 },
+    location: { lat: 35.885, lng: -5.3225 },
     summary: "La playa grande del sur, con paseo.",
     bestWithWind: "levante",
   }),
@@ -148,7 +149,7 @@ const places: Place[] = [
     name: "Mirador de Isabel II",
     neighborhood: "campo-exterior",
     categories: ["vistas"],
-    location: { lat: 35.8964, lng: -5.3487 },
+    location: { lat: 35.89281, lng: -5.36368 },
     summary: "La mejor foto de Ceuta entera, con el Hacho al fondo.",
   }),
   place({
@@ -156,7 +157,7 @@ const places: Place[] = [
     name: "Playa de Benítez",
     neighborhood: "campo-exterior",
     categories: ["playa"],
-    location: { lat: 35.899, lng: -5.338 },
+    location: { lat: 35.89667, lng: -5.33778 },
     summary: "Playa tranquila en la bahía norte.",
   }),
   place({
@@ -164,7 +165,7 @@ const places: Place[] = [
     name: "Calamocarro",
     neighborhood: "campo-exterior",
     categories: ["naturaleza"],
-    location: { lat: 35.901, lng: -5.352 },
+    location: { lat: 35.91222, lng: -5.35778 },
     summary: "Pinar y cala para escaparse del centro.",
   }),
   // Costumbres ("Haz como un local")
@@ -191,7 +192,7 @@ const places: Place[] = [
     name: "Evento de ejemplo: música en el Revellín",
     neighborhood: "centro",
     categories: ["evento"],
-    location: { lat: 35.8879, lng: -5.3188 },
+    location: { lat: 35.8876, lng: -5.31114 },
     summary: "Evento ficticio para probar la agenda con check-in.",
     startsAt: "2026-12-18T18:00:00+01:00",
     endsAt: "2026-12-20T23:00:00+01:00",
