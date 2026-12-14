@@ -12,7 +12,11 @@ import { isDemo } from "@/lib/env";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] }) {
-  const fromNeighborhood = useSearchParams().get("motivo") === "barrio";
+  const params = useSearchParams();
+  const fromNeighborhood = params.get("motivo") === "barrio";
+  // Solo rutas internas de la app (evita redirecciones abiertas).
+  const next = params.get("next");
+  const returnTo = next && /^\/(mapa|cartilla|cuenta)(\/|\?|$)/.test(next) ? next : "/mapa";
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +38,7 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
     setError(null);
     try {
       rememberPendingConsent(consent);
-      const r = await requestMagicLink(value);
+      const r = await requestMagicLink(value, returnTo);
       if (!r.ok) {
         setError(r.reason === "rate_limit" ? t.errorRateLimit : t.errorGeneric);
         return;

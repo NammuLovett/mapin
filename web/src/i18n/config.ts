@@ -16,4 +16,4 @@ export const owner = {
 };
 
 /** Versión de los textos legales. Si cambia el texto de un consentimiento, se sube y se vuelve a pedir. */
-export const policyVersion = "2026-12-12";
+export const policyVersion = "2026-12-15";

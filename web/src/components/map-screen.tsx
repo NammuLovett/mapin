@@ -7,6 +7,7 @@ import {
   type CategoryGroup,
 } from "@/lib/categories";
 import { useLikes } from "@/lib/use-likes";
+import { recordRouteStart } from "@/lib/account";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -176,6 +177,7 @@ export function MapScreen({
     syncUrl(slug, routeSlug);
   };
   const openRoute = (r: string | null) => {
+    if (r) void recordRouteStart(r);
     setRouteSlug(r);
     setSelected(null);
     syncUrl(null, r);

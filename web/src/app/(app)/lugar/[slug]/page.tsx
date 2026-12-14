@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckInButton } from "@/components/check-in-button";
 import { PlacePhoto } from "@/components/place-photo";
+import { PlaceViewCounter } from "@/components/place-view-counter";
 import { AppT } from "@/i18n/app-t";
 import { CatalogT, CategoryT } from "@/components/catalog-t";
 import { getCatalog, placeBySlug } from "@/lib/catalog";
@@ -28,6 +29,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
 
   return (
     <main className="flex flex-col lg:mx-auto lg:w-full lg:max-w-5xl lg:px-10 lg:py-10">
+      <PlaceViewCounter slug={place.slug} />
       <header className="relative bg-menta px-5 pt-4 pb-8 text-noche lg:rounded-2xl lg:px-10 lg:pb-10">
         <Link
           href={`/mapa?lugar=${place.slug}`}
