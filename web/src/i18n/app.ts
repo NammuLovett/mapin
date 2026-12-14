@@ -113,7 +113,10 @@ const es = {
     categories: "Categorías",
     counts: "Cuenta para completar",
     tip: "Consejo local",
-    directions: "Cómo llegar",
+    directions: "Abrir en Google Maps",
+    howTo: "Cómo llegar",
+    photo: "Foto",
+    sources: "De dónde sale esta información",
     device: "Sin cuenta: tus sellos se guardan en este dispositivo.",
   },
   qr: {
@@ -246,7 +249,10 @@ const en: AppText = {
     categories: "Categories",
     counts: "Counts towards",
     tip: "Local tip",
-    directions: "Directions",
+    directions: "Open in Google Maps",
+    howTo: "Getting there",
+    photo: "Photo",
+    sources: "Where this information comes from",
     device: "No account: your stamps are saved on this device.",
   },
   qr: {

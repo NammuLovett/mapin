@@ -20,7 +20,7 @@ describe("pickForNow", () => {
     expect(picks[0].reason).toMatch(/llueve/);
   });
   it("con levante recomienda la playa buena y no la otra", () => {
-    const picks = pickForNow({ places: ceuta.places, visited: new Set(), weather: w({ wind: "levante" }), position: null, limit: 20 });
+    const picks = pickForNow({ places: ceuta.places, visited: new Set(), weather: w({ wind: "levante" }), position: null, limit: 100 });
     const slugs = picks.map((p) => p.place.slug);
     expect(slugs.indexOf("playa-el-chorrillo")).toBeLessThan(slugs.indexOf("playa-la-ribera"));
   });

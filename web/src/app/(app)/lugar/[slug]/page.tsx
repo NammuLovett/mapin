@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckInButton } from "@/components/check-in-button";
@@ -50,6 +51,31 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
 
       <div className="flex flex-col gap-5 px-5 pt-6 lg:grid lg:grid-cols-[1fr_340px] lg:items-start lg:gap-10 lg:px-0 lg:pt-8">
         <div className="flex flex-col gap-5">
+        {place.photo && (
+          <figure className="flex flex-col gap-2">
+            <Image
+              src={place.photo.src}
+              alt={place.photo.alt}
+              width={960}
+              height={640}
+              sizes="(min-width: 1024px) 600px, 100vw"
+              quality={70}
+              priority
+              className="aspect-[3/2] w-full rounded-xl object-cover"
+            />
+            <figcaption className="text-[13px] leading-snug text-gris">
+              <AppT s="place" k="photo" />:{" "}
+              <a href={place.photo.sourceUrl} target="_blank" rel="noreferrer" className="underline">
+                {place.photo.author}
+              </a>{" "}
+              ·{" "}
+              <a href={place.photo.licenseUrl} target="_blank" rel="noreferrer license" className="underline">
+                {place.photo.license}
+              </a>{" "}
+              · Wikimedia Commons
+            </figcaption>
+          </figure>
+        )}
         <p className="text-[19px] leading-relaxed"><CatalogT slug={place.slug} field="summary" fallback={place.summary} /></p>
         {place.description && <p className="text-[17px] leading-relaxed text-gris"><CatalogT slug={place.slug} field="description" fallback={place.description} /></p>}
         {inCollection && (
@@ -65,6 +91,26 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
             <p className="text-[19px] leading-snug italic">«<CatalogT slug={place.slug} field="tip" fallback={place.tip.text} />»</p>
             <p className="mt-2 text-[14px] font-semibold">{place.tip.author}</p>
           </aside>
+        )}
+        {place.howTo && (
+          <section>
+            <h2 className="mb-1 text-[17px] font-bold"><AppT s="place" k="howTo" /></h2>
+            <p className="text-[17px] leading-relaxed"><CatalogT slug={place.slug} field="howTo" fallback={place.howTo} /></p>
+          </section>
+        )}
+        {(place.sources ?? []).length > 0 && (
+          <section className="border-t border-gris-claro pt-4">
+            <h2 className="mb-1.5 text-[14px] font-bold text-gris"><AppT s="place" k="sources" /></h2>
+            <ul className="flex flex-col gap-1 text-[14px] text-gris">
+              {place.sources.map((src) => (
+                <li key={src.url}>
+                  <a href={src.url} target="_blank" rel="noreferrer" className="underline">
+                    {src.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
         </div>
         <div className="flex flex-col gap-2.5 lg:sticky lg:top-10 lg:rounded-2xl lg:bg-white lg:p-6 lg:shadow-[0_12px_40px_-24px_rgb(41_50_65/0.5)]">
