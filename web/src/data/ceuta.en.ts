@@ -26,6 +26,7 @@ export const ceutaEn: CatalogTranslation = {
       description:
         "A baroque church with three naves on Plaza de África. Our Lady of Africa is the city's patron saint and people of other faiths visit her too. Her big day is 5 August.",
       howTo: "On Plaza de África, 11 minutes' walk from the ferry terminal.",
+      photoAlt: "Yellow and white front of the sanctuary of Our Lady of Africa",
     },
     catedral: {
       summary: "A cathedral built on the site of the old main mosque.",

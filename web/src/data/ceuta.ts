@@ -108,6 +108,13 @@ const places: Place[] = [
       "Templo barroco de tres naves en la Plaza de África. La Virgen de África es la patrona de la ciudad y la visitan también vecinos de otras religiones. Su gran día es el 5 de agosto.",
     indoor: true,
     howTo: "En la Plaza de África, a 11 minutos andando de la Estación Marítima.",
+    photo: commons(
+      "/img/lugares/santuario-de-africa.webp",
+      "Iglesia de Nuestra Señora de África, Ceuta, España, 2015-12-10, DD 05.JPG",
+      "Diego Delso, delso.photo",
+      "CC BY-SA 4.0",
+      "Fachada amarilla y blanca del santuario de Nuestra Señora de África",
+    ),
     sources: [SRC.spainCeuta, SRC.repsolReligiones, SRC.patrona],
   }),
   place({
@@ -259,7 +266,7 @@ const places: Place[] = [
     photo: commons(
       "/img/lugares/castillo-del-desnarigado.webp",
       "Castillo del Desnarigado y faro Punta Almina, Ceuta, España, 2015-12-10, DD 38.JPG",
-      "Diego Delso",
+      "Diego Delso, delso.photo",
       "CC BY-SA 4.0",
       "Costa del Monte Hacho con el castillo y el faro al fondo",
     ),
