@@ -30,8 +30,15 @@ Por comprobar sobre el terreno: El Chorrillo (redondeada), Benzú (centro de la 
 | Eventos anuales | Romería de San Antonio (13 de junio), Fiestas de la Virgen de África (4 y 5 de agosto) |
 | Colección nueva | «Las cuatro culturas»: catedral, sinagoga, templo hindú y mezquita |
 
-Los 20 sitios que ya había tienen ahora foto (menos el santuario), texto ampliado donde hay fuente,
-«cómo llegar» y fuentes.
+Los 20 sitios que ya había tienen ahora foto, texto ampliado donde hay fuente, «cómo llegar» y fuentes.
+Sin foto: trenzas de Agustina (no hay ninguna libre en Commons).
+
+## Categorías, rutas y gustos
+- 6 categorías visibles (`src/lib/categories.ts`): Monumentos (monumento + plaza), Museos, Playas,
+  Vistas y naturaleza, Sabores y Eventos. Filtro en el mapa e icono en cada pin.
+- Rutas guiadas por categoría: «Ruta de los museos» y «Ruta de las playas» (orden puesto a mano).
+- «¿Qué te gusta?»: la persona marca categorías; se guardan solo en su dispositivo y suben esos sitios en
+  la lista. Deducir gustos de lo que visita sería perfilado: necesita consentimiento aparte (RGPD).
 
 ## «Cómo llegar»
 Tiempos andando calculados en línea recta más un 25 %, a paso tranquilo, desde la Plaza de África o la
