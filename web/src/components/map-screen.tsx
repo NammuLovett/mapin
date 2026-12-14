@@ -11,6 +11,8 @@ import type { WeatherNow } from "@/lib/weather";
 import { WeatherCard } from "./weather-card";
 import { CheckInButton } from "./check-in-button";
 import { usePassport } from "./passport-provider";
+import { RoutePanel, RoutesCard } from "./route-panel";
+import { buildRoute, isRoute } from "@/lib/route";
 
 function MapLoading() {
   const t = useAppText();
@@ -59,11 +61,14 @@ export function MapScreen({
   weather,
   initialPlace = null,
   initialHood = null,
+  initialRoute = null,
 }: {
   weather: WeatherNow | null;
   /** `?lugar=` y `?barrio=` leídos en el servidor, para que el panel llegue ya pintado en el HTML. */
   initialPlace?: string | null;
   initialHood?: string | null;
+  /** `?ruta=`: abre directamente el modo ruta. */
+  initialRoute?: string | null;
 }) {
   const { catalog, visited, progress, demo, loadError, reload } = usePassport();
   const t = useAppText();
@@ -73,6 +78,7 @@ export function MapScreen({
   );
   const [hood, setHood] = useState<string | null>(initialHood);
   const [selected, setSelected] = useState<string | null>(initialPlace);
+  const [routeSlug, setRouteSlug] = useState<string | null>(initialRoute);
   // Si se llega con otro ?lugar= (un enlace dentro de la app), se adopta sin recargar el mapa.
   const [lastInitial, setLastInitial] = useState(initialPlace);
   if (lastInitial !== initialPlace) {
@@ -97,16 +103,36 @@ export function MapScreen({
     () => catalog.collections.filter((c) => c.kind === "neighborhood"),
     [catalog],
   );
-  const hoodCol = hoods.find((h) => h.slug === hood) ?? null;
+  const routes = useMemo(() => catalog.collections.filter(isRoute), [catalog]);
+  const routeCol = routes.find((r) => r.slug === routeSlug) ?? null;
+  const route = useMemo(
+    () => (routeCol ? buildRoute(routeCol, catalog.places, visited) : null),
+    [routeCol, catalog, visited],
+  );
+  const routeLine = useMemo(
+    () =>
+      route
+        ? route.stops.flatMap((s) =>
+            s.place.location
+              ? [{ slug: s.place.slug, n: s.n, location: s.place.location }]
+              : [],
+          )
+        : null,
+    [route],
+  );
+  const hoodCol = routeCol
+    ? null
+    : (hoods.find((h) => h.slug === hood) ?? null);
+  const filterCol = routeCol ?? hoodCol;
   const mapPlaces = useMemo(
     () =>
       catalog.places.filter(
         (p) =>
           p.location &&
           p.status === "published" &&
-          (!hoodCol || hoodCol.places.includes(p.slug)),
+          (!filterCol || filterCol.places.includes(p.slug)),
       ),
-    [catalog, hoodCol],
+    [catalog, filterCol],
   );
   const place = catalog.places.find((p) => p.slug === selected) ?? null;
   const placeHood = place
@@ -127,13 +153,23 @@ export function MapScreen({
   );
 
   // Cambiar de sitio no pide nada al servidor: estado local y la URL se actualiza para poder compartirla.
+  const syncUrl = (slug: string | null, r: string | null) => {
+    const q = new URLSearchParams();
+    if (r) q.set("ruta", r);
+    if (slug) q.set("lugar", slug);
+    const qs = q.toString();
+    window.history.replaceState(null, "", qs ? `/mapa?${qs}` : "/mapa");
+  };
   const select = (slug: string | null) => {
     setSelected(slug);
-    window.history.replaceState(
-      null,
-      "",
-      slug ? `/mapa?lugar=${encodeURIComponent(slug)}` : "/mapa",
-    );
+    syncUrl(slug, routeSlug);
+  };
+  const openRoute = (r: string | null) => {
+    setRouteSlug(r);
+    setSelected(null);
+    syncUrl(null, r);
+    // En móvil la lista queda abajo: se vuelve arriba para ver el recorrido en el mapa.
+    window.scrollTo({ top: 0 });
   };
 
   const missing = progress.totalStamps - progress.stamps;
@@ -188,7 +224,7 @@ export function MapScreen({
           >
             {[{ slug: null as string | null, name: t.map.all }, ...hoods].map(
               (h) => {
-                const on = hood === h.slug;
+                const on = !routeCol && hood === h.slug;
                 const stat = h.slug
                   ? progress.collections.find(
                       (c) => c.collection.slug === h.slug,
@@ -199,7 +235,10 @@ export function MapScreen({
                     key={h.slug ?? "todos"}
                     type="button"
                     aria-pressed={on}
-                    onClick={() => setHood(h.slug)}
+                    onClick={() => {
+                      setHood(h.slug);
+                      if (routeSlug) openRoute(null);
+                    }}
                     className={`min-h-10 shrink-0 rounded-full px-3.5 text-[14px] font-bold whitespace-nowrap transition-colors duration-150 ${on ? "bg-noche text-white" : "bg-white text-noche ring-1 ring-gris-claro hover:ring-marca"}`}
                   >
                     {h.name}
@@ -233,14 +272,14 @@ export function MapScreen({
               </button>
             </div>
           )}
-          {!place && (
+          {!place && !route && (
             <WeatherCard
               weather={weather}
               places={catalog.places}
               city={catalog.city.name}
             />
           )}
-          {showHowto && !place && (
+          {showHowto && !place && !route && (
             <section
               aria-labelledby="como"
               className="rounded-xl bg-noche p-5 text-white"
@@ -332,100 +371,119 @@ export function MapScreen({
                 </Link>
               </div>
             </section>
+          ) : route ? (
+            <RoutePanel
+              route={route}
+              position={position}
+              onSelect={select}
+              onExit={() => openRoute(null)}
+            />
           ) : (
-            <section aria-labelledby="lista">
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 id="lista" className="text-[21px] font-black text-noche">
-                  {hoodCol
-                    ? hoodCol.name
-                    : weather || position
-                      ? t.map.now
-                      : t.map.start}
-                </h2>
-                {!showHowto && (
-                  <button
-                    type="button"
-                    className="text-[14px] font-bold text-marca-texto underline"
-                    onClick={() => setHowtoOpen(true)}
-                  >
-                    {t.map.howtoReopen}
-                  </button>
-                )}
-              </div>
-              <ul className="mt-2 flex flex-col">
-                {(hoodCol
-                  ? hoodCol.places
-                      .map((s) => ({
-                        place: catalog.places.find((p) => p.slug === s)!,
-                        reason: null as string | null,
-                        distance: null as number | null,
-                      }))
-                      .filter((x) => x.place)
-                  : picks
-                ).map((p) => {
-                  const on = visited.has(p.place.slug);
-                  return (
-                    <li
-                      key={p.place.slug}
-                      className="border-b border-gris-claro last:border-0"
+            <>
+              {!hoodCol && (
+                <RoutesCard
+                  routes={routes}
+                  places={catalog.places}
+                  visited={visited}
+                  onStart={openRoute}
+                />
+              )}
+              <section aria-labelledby="lista">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h2 id="lista" className="text-[21px] font-black text-noche">
+                    {hoodCol
+                      ? hoodCol.name
+                      : weather || position
+                        ? t.map.now
+                        : t.map.start}
+                  </h2>
+                  {!showHowto && (
+                    <button
+                      type="button"
+                      className="text-[14px] font-bold text-marca-texto underline"
+                      onClick={() => setHowtoOpen(true)}
                     >
-                      <button
-                        type="button"
-                        onClick={() => select(p.place.slug)}
-                        className="flex min-h-16 w-full items-center gap-3 rounded-md py-3 text-left hover:bg-menta/60"
+                      {t.map.howtoReopen}
+                    </button>
+                  )}
+                </div>
+                <ul className="mt-2 flex flex-col">
+                  {(hoodCol
+                    ? hoodCol.places
+                        .map((s) => ({
+                          place: catalog.places.find((p) => p.slug === s)!,
+                          reason: null as string | null,
+                          distance: null as number | null,
+                        }))
+                        .filter((x) => x.place)
+                    : picks
+                  ).map((p) => {
+                    const on = visited.has(p.place.slug);
+                    return (
+                      <li
+                        key={p.place.slug}
+                        className="border-b border-gris-claro last:border-0"
                       >
-                        <span
-                          aria-hidden="true"
-                          className={`grid size-9 shrink-0 place-items-center rounded-full ${on ? "bg-marca text-white" : "border-2 border-dashed border-marca/60"}`}
+                        <button
+                          type="button"
+                          onClick={() => select(p.place.slug)}
+                          className="flex min-h-16 w-full items-center gap-3 rounded-md py-3 text-left hover:bg-menta/60"
                         >
-                          {on && (
-                            <svg
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="3"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="m5 12.5 4.5 4.5L19 7.5" />
-                            </svg>
+                          <span
+                            aria-hidden="true"
+                            className={`grid size-9 shrink-0 place-items-center rounded-full ${on ? "bg-marca text-white" : "border-2 border-dashed border-marca/60"}`}
+                          >
+                            {on && (
+                              <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="3"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="m5 12.5 4.5 4.5L19 7.5" />
+                              </svg>
+                            )}
+                          </span>
+                          <span className="flex-1">
+                            <span className="block text-[17px] leading-tight font-bold text-noche">
+                              {p.place.name}
+                            </span>
+                            <span className="mt-0.5 block text-[14px] leading-snug text-gris">
+                              {on
+                                ? t.map.stamped
+                                : (p.reason ?? p.place.summary)}
+                            </span>
+                          </span>
+                          {p.distance !== null && (
+                            <span className="text-[14px] font-semibold text-gris tabular-nums">
+                              {formatDistance(p.distance)}
+                            </span>
                           )}
-                        </span>
-                        <span className="flex-1">
-                          <span className="block text-[17px] leading-tight font-bold text-noche">
-                            {p.place.name}
-                          </span>
-                          <span className="mt-0.5 block text-[14px] leading-snug text-gris">
-                            {on ? t.map.stamped : (p.reason ?? p.place.summary)}
-                          </span>
-                        </span>
-                        {p.distance !== null && (
-                          <span className="text-[14px] font-semibold text-gris tabular-nums">
-                            {formatDistance(p.distance)}
-                          </span>
-                        )}
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                          className="shrink-0 text-gris"
-                        >
-                          <path d="m9 5 7 7-7 7" />
-                        </svg>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            className="shrink-0 text-gris"
+                          >
+                            <path d="m9 5 7 7-7 7" />
+                          </svg>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            </>
           )}
           {demo && (
             <p className="mt-auto text-[13px] text-gris lg:hidden">
@@ -452,6 +510,7 @@ export function MapScreen({
             selected={selected}
             onSelect={select}
             onPosition={setPosition}
+            route={routeLine}
           />
         )}
         <div className="pointer-events-none absolute bottom-3 left-3 flex gap-2 text-[13px] font-bold text-noche lg:right-5 lg:bottom-5 lg:left-auto">

@@ -19,6 +19,7 @@ export function MapView({
   selected,
   onSelect,
   onPosition,
+  route = null,
 }: {
   city: City;
   places: Place[];
@@ -26,6 +27,8 @@ export function MapView({
   selected: string | null;
   onSelect: (slug: string) => void;
   onPosition?: (pos: { lat: number; lng: number }) => void;
+  /** Modo ruta: paradas en orden. Los pines llevan su número y una línea discontinua las une. */
+  route?: { slug: string; n: number; location: { lat: number; lng: number } }[] | null;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
@@ -38,6 +41,7 @@ export function MapView({
   const [failed, setFailed] = useState(false);
   const t = useAppText();
   const groupLabelRef = useRef(t.map.groupLabel);
+  const routeRef = useRef(route);
   useEffect(() => {
     onSelectRef.current = onSelect;
     onPositionRef.current = onPosition;
@@ -71,6 +75,7 @@ export function MapView({
     m.on("style.load", () => {
       setFailed(false);
       inkStyle(m);
+      drawRoute(m, routeRef.current);
     });
     m.on("error", (e) => {
       if (!m.isStyleLoaded()) setFailed(true);
@@ -110,6 +115,7 @@ export function MapView({
       el.type = "button";
       el.className = "mapin-marker";
       el.setAttribute("aria-label", p.name);
+      el.dataset.name = p.name;
       el.title = p.name;
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
@@ -121,10 +127,18 @@ export function MapView({
     regroupRef.current();
   }, [places]);
 
-  // Estado visual: visitado y seleccionado.
+  // Estado visual: visitado, seleccionado y número de parada.
   useEffect(() => {
-    paintMarkers(markers.current, visited, selected);
-  }, [visited, selected, places]);
+    paintMarkers(markers.current, visited, selected, route);
+    regroupRef.current();
+  }, [visited, selected, places, route]);
+
+  // Línea de la ruta.
+  useEffect(() => {
+    routeRef.current = route;
+    const m = map.current;
+    if (m?.isStyleLoaded()) drawRoute(m, route);
+  }, [route]);
 
   // Centrar en el lugar elegido.
   useEffect(() => {
@@ -189,8 +203,11 @@ function groupMarkers(
     const el = document.createElement("button");
     el.type = "button";
     el.className = "mapin-marker mapin-cluster";
-    el.textContent = String(group.length);
-    el.setAttribute("aria-label", label(group.length));
+    // En modo ruta el círculo dice qué paradas junta («5·6»), para no confundirlo con una parada.
+    const stops = group.map((g) => Number(pts[g].el.dataset.stop)).filter((n) => n > 0).sort((x, y) => x - y);
+    el.textContent = stops.length === group.length ? stops.join("·") : String(group.length);
+    if (stops.length === group.length) el.dataset.stops = "true";
+    el.setAttribute("aria-label", stops.length === group.length ? `${el.textContent}: ${label(group.length)}` : label(group.length));
     el.addEventListener("click", (ev) => {
       ev.stopPropagation();
       m.fitBounds(bounds, { padding: { top: 80, bottom: 80, right: 80, left: 80 + panelPadding().left }, maxZoom: 18, duration: 600 });
@@ -244,10 +261,40 @@ function paintMarkers(
   markers: Map<string, { el: HTMLButtonElement }>,
   visited: Set<string>,
   selected: string | null,
+  route: { slug: string; n: number }[] | null,
 ) {
+  const num = new Map(route?.map((r) => [r.slug, r.n]));
   for (const [slug, { el }] of markers) {
+    const n = num.get(slug);
     el.dataset.visited = String(visited.has(slug));
     el.dataset.selected = String(selected === slug);
-    el.innerHTML = visited.has(slug) ? CHECK : "";
+    el.dataset.stop = n ? String(n) : "";
+    const numbered = n && !visited.has(slug);
+    el.innerHTML = visited.has(slug) ? CHECK : numbered ? String(n) : "";
+    // El nombre accesible empieza por lo que se ve (el número), como pide WCAG 2.5.3.
+    el.setAttribute("aria-label", numbered ? `${n}. ${el.dataset.name}` : (el.dataset.name ?? ""));
+  }
+}
+
+const ROUTE_ID = "mapin-ruta";
+
+/** Dibuja (o quita) la línea discontinua que une las paradas, por debajo de los pines. */
+function drawRoute(m: maplibregl.Map, route: { location: { lat: number; lng: number } }[] | null) {
+  const data: GeoJSON.Feature<GeoJSON.LineString> = {
+    type: "Feature",
+    properties: {},
+    geometry: { type: "LineString", coordinates: (route ?? []).map((r) => [r.location.lng, r.location.lat]) },
+  };
+  const src = m.getSource(ROUTE_ID) as maplibregl.GeoJSONSource | undefined;
+  if (src) src.setData(data);
+  else {
+    m.addSource(ROUTE_ID, { type: "geojson", data });
+    m.addLayer({
+      id: ROUTE_ID,
+      type: "line",
+      source: ROUTE_ID,
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#293241", "line-width": 3, "line-dasharray": [1.5, 1.8], "line-opacity": 0.8 },
+    });
   }
 }

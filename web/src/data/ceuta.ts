@@ -278,6 +278,23 @@ export const ceuta: Catalog = {
         "campero",
       ],
     },
+    {
+      slug: "ruta-paseo-centro",
+      name: "Paseo por el centro",
+      kind: "express",
+      color: "#00AC8D",
+      places: [
+        "estacion-maritima",
+        "murallas-reales",
+        "playa-la-ribera",
+        "catedral",
+        "plaza-de-africa",
+        "santuario-de-africa",
+        "museo-del-revellin",
+        "parque-maritimo",
+        "te-moruno",
+      ],
+    },
   ],
   levels: [
     {

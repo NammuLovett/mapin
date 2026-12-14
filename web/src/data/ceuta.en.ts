@@ -49,6 +49,7 @@ export const ceutaEn: CatalogTranslation = {
     "barrio-campo-exterior": "Outer area",
     "sabores-de-ceuta": "Flavours of Ceuta",
     "ruta-expres-48h": "48-hour express route",
+    "ruta-paseo-centro": "A stroll through the centre",
   },
   levels: {
     1: { name: "Tourist", rule: "Your first stamp", unlocks: "See the map, check in and save places to visit" },
