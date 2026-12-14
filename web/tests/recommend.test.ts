@@ -62,3 +62,10 @@ describe("AEMET", () => {
     });
   });
 });
+
+describe("pickForNow con gustos", () => {
+  it("si te gustan los museos, salen primero", () => {
+    const picks = pickForNow({ places: ceuta.places, visited: new Set(), weather: null, position: null, likes: ["museos"] });
+    expect(picks[0].place.categories).toContain("museo");
+  });
+});

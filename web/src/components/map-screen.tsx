@@ -6,6 +6,7 @@ import {
   inGroup,
   type CategoryGroup,
 } from "@/lib/categories";
+import { useLikes } from "@/lib/use-likes";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -84,6 +85,7 @@ export function MapScreen({
   );
   const [hood, setHood] = useState<string | null>(initialHood);
   const [group, setGroup] = useState<CategoryGroup | null>(null);
+  const [likes, toggleLike] = useLikes();
   const [selected, setSelected] = useState<string | null>(initialPlace);
   const [routeSlug, setRouteSlug] = useState<string | null>(initialRoute);
   // Si se llega con otro ?lugar= (un enlace dentro de la app), se adopta sin recargar el mapa.
@@ -156,8 +158,9 @@ export function MapScreen({
         position,
         now,
         texts: t.reasons,
+        likes,
       }),
-    [catalog, visited, weather, position, now, t.reasons],
+    [catalog, visited, weather, position, now, t.reasons, likes],
   );
 
   // Cambiar de sitio no pide nada al servidor: estado local y la URL se actualiza para poder compartirla.
@@ -424,6 +427,39 @@ export function MapScreen({
                   visited={visited}
                   onStart={openRoute}
                 />
+              )}
+              {!hoodCol && !group && (
+                <section
+                  aria-labelledby="gustos"
+                  className="rounded-xl bg-menta px-4 py-3.5"
+                >
+                  <h2 id="gustos" className="text-[17px] font-black text-noche">
+                    {t.map.likesTitle}
+                  </h2>
+                  <p className="mt-0.5 text-[14px] text-gris">
+                    {t.map.likesLead}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {CATEGORY_GROUPS.map(({ slug: g }) => {
+                      const on = likes.includes(g);
+                      return (
+                        <button
+                          key={g}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() => toggleLike(g)}
+                          className={`inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-[14px] font-bold transition-colors duration-150 ${on ? "bg-marca-boton text-white" : "bg-white text-noche ring-1 ring-gris-claro hover:ring-marca"}`}
+                        >
+                          <span
+                            className="grid place-items-center"
+                            dangerouslySetInnerHTML={{ __html: iconSvg(g, 16) }}
+                          />
+                          {t.map.groups[g]}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
               )}
               <section aria-labelledby="lista">
                 <div className="flex items-baseline justify-between gap-3">

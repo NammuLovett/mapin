@@ -21,6 +21,8 @@ const es = {
     all: "Todos",
     categoriesLabel: "Filtrar por tipo de sitio",
     allTypes: "Todo",
+    likesTitle: "¿Qué te gusta?",
+    likesLead: "Marca lo tuyo y te lo pondremos primero. Se guarda solo en este dispositivo.",
     groups: { monumentos: "Monumentos", museos: "Museos", playas: "Playas", vistas: "Vistas y naturaleza", sabores: "Sabores", eventos: "Eventos" },
     howtoTitle: "Cómo se consigue un sello",
     howto: ["Elige un sitio en el mapa o en la lista.", "Ve hasta allí y escanea su cartel QR, o pulsa «¡Estoy aquí!».", "Completa los sitios de un barrio para subir de nivel."],
@@ -143,6 +145,8 @@ const es = {
     rain: "Hoy llueve: plan a cubierto.",
     heat: "Hace calor: plan a la sombra.",
     wind: (w: string) => `Con ${w}, esta es la playa buena.`,
+    like: (g: "monumentos" | "museos" | "playas" | "vistas" | "sabores" | "eventos") =>
+      ({ monumentos: "Te gustan los monumentos.", museos: "Te gustan los museos.", playas: "Te gustan las playas.", vistas: "Te gustan las vistas y la naturaleza.", sabores: "Te gusta probar cosas.", eventos: "Te gustan los planes." })[g],
   },
 };
 
@@ -160,6 +164,8 @@ const en: AppText = {
     all: "All",
     categoriesLabel: "Filter by type of place",
     allTypes: "Everything",
+    likesTitle: "What do you like?",
+    likesLead: "Pick yours and we'll put it first. It's only saved on this device.",
     groups: { monumentos: "Monuments", museos: "Museums", playas: "Beaches", vistas: "Views and nature", sabores: "Flavours", eventos: "Events" },
     howtoTitle: "How to get a stamp",
     howto: ["Pick a place on the map or in the list.", "Go there and scan its QR sign, or tap “I'm here!”.", "Stamp every place in a neighbourhood to level up."],
@@ -282,6 +288,8 @@ const en: AppText = {
     rain: "Rain today: an indoor plan.",
     heat: "It's hot: a plan in the shade.",
     wind: (w) => `With the ${w} wind, this is the beach to pick.`,
+    like: (g) =>
+      ({ monumentos: "You like monuments.", museos: "You like museums.", playas: "You like beaches.", vistas: "You like views and nature.", sabores: "You like trying things.", eventos: "You like things to do." })[g],
   },
 };
 
