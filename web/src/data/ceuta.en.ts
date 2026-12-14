@@ -231,6 +231,8 @@ export const ceutaEn: CatalogTranslation = {
     "ruta-expres-48h": "48-hour express route",
     "ruta-paseo-centro": "A stroll through the centre",
     "cuatro-culturas": "The four cultures",
+    "ruta-museos": "Museum route",
+    "ruta-playas": "Beach route",
   },
   levels: {
     1: { name: "Tourist", rule: "Your first stamp", unlocks: "See the map, check in and save places to visit" },

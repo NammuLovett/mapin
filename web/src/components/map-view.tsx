@@ -5,6 +5,7 @@ import * as maplibregl from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import type { City, Place } from "@/lib/types";
 import { useAppText } from "@/i18n/app";
+import { groupOf, iconSvg, type CategoryGroup } from "@/lib/categories";
 
 /** Estilo libre y sin clave, recoloreado con inkStyle. Más adelante: estilo ilustrado propio. */
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
@@ -116,6 +117,7 @@ export function MapView({
       el.className = "mapin-marker";
       el.setAttribute("aria-label", p.name);
       el.dataset.name = p.name;
+      el.dataset.group = groupOf(p) ?? "";
       el.title = p.name;
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
@@ -270,7 +272,11 @@ function paintMarkers(
     el.dataset.selected = String(selected === slug);
     el.dataset.stop = n ? String(n) : "";
     const numbered = n && !visited.has(slug);
-    el.innerHTML = visited.has(slug) ? CHECK : numbered ? String(n) : "";
+    el.innerHTML = visited.has(slug)
+      ? CHECK
+      : numbered
+        ? String(n)
+        : iconSvg((el.dataset.group || null) as CategoryGroup | null, 15);
     // El nombre accesible empieza por lo que se ve (el número), como pide WCAG 2.5.3.
     el.setAttribute("aria-label", numbered ? `${n}. ${el.dataset.name}` : (el.dataset.name ?? ""));
   }

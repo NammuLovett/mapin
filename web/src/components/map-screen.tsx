@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  CATEGORY_GROUPS,
+  iconSvg,
+  inGroup,
+  type CategoryGroup,
+} from "@/lib/categories";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -77,6 +83,7 @@ export function MapScreen({
     null,
   );
   const [hood, setHood] = useState<string | null>(initialHood);
+  const [group, setGroup] = useState<CategoryGroup | null>(null);
   const [selected, setSelected] = useState<string | null>(initialPlace);
   const [routeSlug, setRouteSlug] = useState<string | null>(initialRoute);
   // Si se llega con otro ?lugar= (un enlace dentro de la app), se adopta sin recargar el mapa.
@@ -130,9 +137,10 @@ export function MapScreen({
         (p) =>
           p.location &&
           p.status === "published" &&
-          (!filterCol || filterCol.places.includes(p.slug)),
+          (!filterCol || filterCol.places.includes(p.slug)) &&
+          (!group || routeCol || inGroup(p, group)),
       ),
-    [catalog, filterCol],
+    [catalog, filterCol, group, routeCol],
   );
   const place = catalog.places.find((p) => p.slug === selected) ?? null;
   const placeHood = place
@@ -253,6 +261,35 @@ export function MapScreen({
                 );
               },
             )}
+          </div>
+          <div
+            className="-mx-5 mt-2 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]"
+            role="group"
+            aria-label={t.map.categoriesLabel}
+          >
+            {[null, ...CATEGORY_GROUPS.map((g) => g.slug)].map((g) => {
+              const on = !routeCol && group === g;
+              return (
+                <button
+                  key={g ?? "todo"}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    setGroup(g);
+                    if (routeSlug) openRoute(null);
+                  }}
+                  className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md px-3 text-[14px] font-bold whitespace-nowrap transition-colors duration-150 ${on ? "bg-marca-boton text-white" : "bg-white text-noche ring-1 ring-gris-claro hover:ring-marca"}`}
+                >
+                  {g && (
+                    <span
+                      className="grid place-items-center"
+                      dangerouslySetInnerHTML={{ __html: iconSvg(g, 16) }}
+                    />
+                  )}
+                  {g ? t.map.groups[g] : t.map.allTypes}
+                </button>
+              );
+            })}
           </div>
         </header>
 
@@ -392,10 +429,14 @@ export function MapScreen({
                 <div className="flex items-baseline justify-between gap-3">
                   <h2 id="lista" className="text-[21px] font-black text-noche">
                     {hoodCol
-                      ? hoodCol.name
-                      : weather || position
-                        ? t.map.now
-                        : t.map.start}
+                      ? group
+                        ? `${hoodCol.name} · ${t.map.groups[group]}`
+                        : hoodCol.name
+                      : group
+                        ? t.map.groups[group]
+                        : weather || position
+                          ? t.map.now
+                          : t.map.start}
                   </h2>
                   {!showHowto && (
                     <button
@@ -408,8 +449,26 @@ export function MapScreen({
                   )}
                 </div>
                 <ul className="mt-2 flex flex-col">
-                  {(hoodCol
-                    ? hoodCol.places
+                  {(hoodCol || group
+                    ? (hoodCol
+                        ? hoodCol.places
+                        : catalog.places
+                            .filter(
+                              (p) =>
+                                p.status === "published" && inGroup(p, group!),
+                            )
+                            .map((p) => p.slug)
+                      )
+                        .filter(
+                          (s) =>
+                            !group ||
+                            inGroup(
+                              catalog.places.find((p) => p.slug === s) ?? {
+                                categories: [],
+                              },
+                              group,
+                            ),
+                        )
                         .map((s) => ({
                           place: catalog.places.find((p) => p.slug === s)!,
                           reason: null as string | null,

@@ -120,6 +120,7 @@ a {
   border-radius: 9999px;
   border: 3px solid var(--color-marca);
   background: #fff;
+  color: var(--color-noche);
   display: grid;
   place-items: center;
   cursor: pointer;

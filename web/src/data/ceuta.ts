@@ -633,6 +633,20 @@ export const ceuta: Catalog = {
         "te-moruno",
       ],
     },
+    {
+      slug: "ruta-museos",
+      name: "Ruta de los museos",
+      kind: "express",
+      color: "#2F80ED",
+      places: ["basilica-tardorromana", "museo-del-revellin", "banos-arabes", "castillo-del-desnarigado"],
+    },
+    {
+      slug: "ruta-playas",
+      name: "Ruta de las playas",
+      kind: "express",
+      color: "#EBBC2E",
+      places: ["playa-del-sarchal", "playa-la-ribera", "playa-el-chorrillo", "playa-de-benitez", "calamocarro"],
+    },
   ],
   levels: [
     {
