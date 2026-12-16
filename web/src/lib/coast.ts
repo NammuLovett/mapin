@@ -20,6 +20,11 @@ export interface CoastNow {
   seaState: Douglas | null;
   /** Mar de fondo en metros, si AEMET lo da. */
   swell: { min: number; max: number } | null;
+  /**
+   * Mar de fondo en la subzona vecina del Estrecho, «De Punta Camarinal a Punta Carnero» (Tarifa),
+   * por donde entra el mar de fondo del Atlántico. La subzona de Ceuta a menudo no lo cita.
+   */
+  swellWest?: { min: number; max: number } | null;
   source: "AEMET";
 }
 
@@ -47,31 +52,57 @@ export function swellOf(text: string): { min: number; max: number } | null {
 
 type Node = { nombre?: unknown; texto?: unknown; [k: string]: unknown };
 
-/** Busca en la respuesta (sea cual sea su forma exacta) la subzona cuyo nombre cita Ceuta. */
-function findCeuta(node: unknown): { zone: string; text: string } | null {
-  if (Array.isArray(node)) {
-    for (const x of node) {
-      const r = findCeuta(x);
-      if (r) return r;
+/**
+ * Busca en la respuesta (sea cual sea su forma exacta) el texto de la subzona de Ceuta.
+ * Hay varios nodos que citan Ceuta (p. ej. «Avisos para Andalucía Occidental y Ceuta»): se descartan
+ * los avisos y se prefiere la subzona del área de Algeciras-Ceuta.
+ */
+function findCeuta(json: unknown): { zone: string; text: string } | null {
+  const hits: { zone: string; text: string }[] = [];
+  const walk = (node: unknown) => {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (!node || typeof node !== "object") return;
+    const o = node as Node;
+    if (typeof o.nombre === "string" && /ceuta/i.test(o.nombre) && !/aviso/i.test(o.nombre) && typeof o.texto === "string" && o.texto.trim()) {
+      hits.push({ zone: o.nombre, text: o.texto.trim() });
     }
-    return null;
-  }
-  if (!node || typeof node !== "object") return null;
-  const o = node as Node;
-  if (typeof o.nombre === "string" && /ceuta/i.test(o.nombre) && typeof o.texto === "string" && o.texto.trim()) {
-    return { zone: o.nombre, text: o.texto.trim() };
-  }
-  for (const v of Object.values(o)) {
-    const r = findCeuta(v);
-    if (r) return r;
-  }
-  return null;
+    Object.values(o).forEach(walk);
+  };
+  walk(json);
+  const score = (h: { zone: string; text: string }) =>
+    (/algeciras/i.test(h.zone) ? 2 : 0) + (seaStateOf(h.text) || swellOf(h.text) ? 1 : 0);
+  return hits.sort((x, y) => score(y) - score(x))[0] ?? null;
+}
+
+/** Texto de la subzona «De Punta Camarinal a Punta Carnero» (Tarifa), si viene. */
+function findWest(json: unknown): string | null {
+  let found: string | null = null;
+  const walk = (node: unknown) => {
+    if (found) return;
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (!node || typeof node !== "object") return;
+    const o = node as Node;
+    if (typeof o.nombre === "string" && /camarinal a punta carnero/i.test(o.nombre) && typeof o.texto === "string") {
+      found = o.texto;
+      return;
+    }
+    Object.values(o).forEach(walk);
+  };
+  walk(json);
+  return found;
 }
 
 export function parseAemetCoast(json: unknown): CoastNow | null {
   const hit = findCeuta(json);
   if (!hit) return null;
-  return { ...hit, seaState: seaStateOf(hit.text), swell: swellOf(hit.text), source: "AEMET" };
+  const west = findWest(json);
+  return {
+    ...hit,
+    seaState: seaStateOf(hit.text),
+    swell: swellOf(hit.text),
+    swellWest: west ? swellOf(west) : null,
+    source: "AEMET",
+  };
 }
 
 /** ¿El estado de la mar llega a «fuerte marejada» o más? */

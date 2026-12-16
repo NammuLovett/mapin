@@ -26,6 +26,7 @@ export const screenEs = {
   seaLevel: { debil: "Tranquilo", moderado: "Movido", fuerte: "Fuerte" } satisfies Record<SeaLevel, string>,
   strait: "En el Estrecho",
   swell: (r: string) => `Mar de fondo ${r} m`,
+  swellWest: (r: string) => `Hacia Tarifa, mar de fondo de ${r} m`,
   douglas: {
     calma: "Calma",
     rizada: "Rizada",
@@ -92,6 +93,7 @@ export const screenEn: ScreenText = {
   seaLevel: { debil: "Calm", moderado: "Choppy", fuerte: "Rough" },
   strait: "In the Strait",
   swell: (r: string) => `Swell ${r} m`,
+  swellWest: (r: string) => `Towards Tarifa, swell ${r} m`,
   douglas: {
     calma: "Calm",
     rizada: "Rippled",

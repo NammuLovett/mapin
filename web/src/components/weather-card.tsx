@@ -39,7 +39,9 @@ export function WeatherCard({
   const st = screenText[lang];
   const c = sample ? null : coast;
   const storm = stormWarning(w, s, c);
-  const swell = c?.swell ? (c.swell.min === c.swell.max ? `${c.swell.min}` : `${c.swell.min}–${c.swell.max}`) : null;
+  const fmtR = (r: { min: number; max: number } | null | undefined) => (r ? (r.min === r.max ? `${r.min}` : `${r.min}–${r.max}`) : null);
+  const swell = fmtR(c?.swell);
+  const swellWest = swell ? null : fmtR(c?.swellWest);
   const rainy = w.rainProbability >= 50;
   const beach = w.wind ? places.find((p) => p.bestWithWind === w.wind && p.status === "published") : null;
 
@@ -103,10 +105,10 @@ export function WeatherCard({
           )}
         </p>
       )}
-      {c && (c.seaState || swell) && (
+      {c && (c.seaState || swell || swellWest) && (
         <p className="mt-2 rounded-md bg-white px-3 py-2 text-[14px]">
           <span className="text-gris">{st.strait}: </span>
-          <strong>{[c.seaState ? st.douglas[c.seaState] : null, swell ? st.swell(swell) : null].filter(Boolean).join(" · ")}</strong>
+          <strong>{[c.seaState ? st.douglas[c.seaState] : null, swell ? st.swell(swell) : null, swellWest ? st.swellWest(swellWest) : null].filter(Boolean).join(" · ")}</strong>
         </p>
       )}
       {storm && <p className="mt-2 rounded-md bg-aviso/25 px-3 py-2 text-[14px] leading-snug font-bold">{st.storm}</p>}

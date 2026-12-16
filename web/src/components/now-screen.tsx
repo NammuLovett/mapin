@@ -30,7 +30,7 @@ const RELOAD_MS = 6 * 3_600_000;
 // Sin clave de AEMET se enseña un ejemplo marcado como tal, igual que en la tarjeta del mapa.
 const SAMPLE_WEATHER: WeatherNow = { rainProbability: 10, maxTemp: 19, sky: "Poco nuboso", wind: "poniente", windSpeed: 20, source: "AEMET" };
 const SAMPLE_SEA: SeaNow = { beach: "La Ribera - El Chorrillo", wavesAm: "debil", wavesPm: "moderado", waterTemp: 17, uvMax: 3, source: "AEMET" };
-const SAMPLE_COAST: CoastNow = { zone: "Área de Algeciras-Ceuta", text: "", seaState: "marejadilla", swell: { min: 1, max: 1 }, source: "AEMET" };
+const SAMPLE_COAST: CoastNow = { zone: "Área de Algeciras-Ceuta", text: "", seaState: "marejadilla", swell: null, swellWest: { min: 1, max: 2 }, source: "AEMET" };
 
 /** Ejemplos para enseñar en una reunión cómo cambia la pantalla (?ejemplo=lluvia o ?ejemplo=temporal). Siempre rotulados como ejemplo. */
 export type ScreenExample = "lluvia" | "temporal";
@@ -38,7 +38,7 @@ const EXAMPLES: Record<ScreenExample, { weather: WeatherNow; sea: SeaNow; coast:
   lluvia: {
     weather: { rainProbability: 85, maxTemp: 15, sky: "Cubierto con lluvia", wind: "levante", windSpeed: 25, source: "AEMET" },
     sea: { ...SAMPLE_SEA, wavesAm: "moderado", wavesPm: "moderado", uvMax: 1 },
-    coast: { ...SAMPLE_COAST, seaState: "marejada", swell: { min: 1, max: 1 } },
+    coast: { ...SAMPLE_COAST, seaState: "marejada", swell: { min: 1, max: 1 }, swellWest: null },
   },
   temporal: {
     weather: { rainProbability: 30, maxTemp: 16, sky: "Nuboso", wind: "levante", windSpeed: 50, source: "AEMET" },
@@ -262,13 +262,14 @@ const SEA_DOT: Record<SeaLevel, string> = { debil: "bg-exito", moderado: "bg-avi
 
 /** «Marejadilla · Mar de fondo 1 a 2 m» a partir de la predicción costera. */
 function coastLine(t: ScreenText, coast: CoastNow | null, lang: Lang): string[] | null {
-  if (!coast || (!coast.seaState && !coast.swell)) return null;
-  const range = coast.swell
-    ? coast.swell.min === coast.swell.max
-      ? `${coast.swell.min}`
-      : `${coast.swell.min} ${lang === "es" ? "a" : "to"} ${coast.swell.max}`
-    : null;
-  return [coast.seaState ? t.douglas[coast.seaState] : null, range ? t.swell(range) : null].filter((x): x is string => !!x);
+  if (!coast || (!coast.seaState && !coast.swell && !coast.swellWest)) return null;
+  const fmtRange = (r: { min: number; max: number } | null | undefined) =>
+    r ? (r.min === r.max ? `${r.min}` : `${r.min} ${lang === "es" ? "a" : "to"} ${r.max}`) : null;
+  const range = fmtRange(coast.swell);
+  const west = fmtRange(coast.swellWest);
+  return [coast.seaState ? t.douglas[coast.seaState] : null, range ? t.swell(range) : null, !range && west ? t.swellWest(west) : null].filter(
+    (x): x is string => !!x,
+  );
 }
 
 function SeaPanel({ t, sea }: { t: ScreenText; sea: SeaNow | null }) {

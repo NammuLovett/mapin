@@ -123,11 +123,20 @@ describe("predicción costera de AEMET (Estrecho)", () => {
     expect(swellOf("Rizada.")).toBeNull();
   });
   it("encuentra la subzona de Ceuta sea cual sea la forma del JSON", () => {
-    const json = [{ prediccion: { zona: [{ nombre: "Otra", subzona: [{ nombre: "De Punta Carnero a Punta Chullera (área de Algeciras-Ceuta)", texto: text }] }] } }];
+    const json = [{ aviso: { nombre: "Avisos para Andalucía Occidental y Ceuta", texto: "No hay avisos." }, prediccion: { zona: [{ nombre: "Otra", subzona: [{ nombre: "De Punta Carnero a Punta Chullera (área de Algeciras-Ceuta)", texto: text }] }] } }];
     const c = parseAemetCoast(json)!;
+    expect(c.zone).not.toMatch(/Avisos/);
+    expect(c.swellWest).toBeNull();
     expect(c.zone).toMatch(/Ceuta/);
     expect(c.swell).toEqual({ min: 1, max: 2 });
     expect(parseAemetCoast([{ nombre: "Cádiz", texto: "Rizada" }])).toBeNull();
+    const withWest = parseAemetCoast([
+      { nombre: "De Punta Camarinal a Punta Carnero", texto: "W 5. Marejada. Mar de fondo del W de 1 a 2 m." },
+      { nombre: "De Punta Carnero a Punta Chullera (área de Algeciras-Ceuta)", texto: "Variable 1 a 3. Rizada." },
+    ])!;
+    expect(withWest.seaState).toBe("rizada");
+    expect(withWest.swell).toBeNull();
+    expect(withWest.swellWest).toEqual({ min: 1, max: 2 });
   });
   it("avisa de posible temporal con mar de fondo de 2 m o fuerte marejada", () => {
     const base = { zone: "Ceuta", text: "", source: "AEMET" as const };
