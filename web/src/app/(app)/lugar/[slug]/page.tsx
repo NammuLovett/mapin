@@ -56,6 +56,20 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
         {place.photo && <PlacePhoto slug={place.slug} photo={place.photo} />}
         <p className="text-[19px] leading-relaxed"><CatalogT slug={place.slug} field="summary" fallback={place.summary} /></p>
         {place.description && <p className="text-[17px] leading-relaxed text-gris"><CatalogT slug={place.slug} field="description" fallback={place.description} /></p>}
+        {place.more && (
+          <details className="group rounded-xl border border-gris-claro px-5 py-1">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-bold text-marca-texto [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden"><AppT s="place" k="more" /></span>
+              <span className="hidden group-open:inline"><AppT s="place" k="less" /></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div className="flex flex-col gap-3 pt-1 pb-4 text-[17px] leading-relaxed">
+              <CatalogT slug={place.slug} field="more" fallback={place.more} />
+            </div>
+          </details>
+        )}
         {inCollection && (
           <p className="text-[16px]">
             <AppT s="place" k="counts" /> <strong><CatalogT slug={place.slug} field="collection" fallback={inCollection.name} /></strong>.

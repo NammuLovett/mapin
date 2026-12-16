@@ -2,7 +2,7 @@
 
 import { usePassport } from "./passport-provider";
 
-type Field = "summary" | "description" | "tip" | "howTo" | "hood" | "collection";
+type Field = "summary" | "description" | "tip" | "howTo" | "more" | "hood" | "collection";
 
 /**
  * Texto del catálogo en el idioma de la app, para páginas de servidor (la ficha de un sitio).
@@ -21,6 +21,14 @@ export function CatalogT({ slug, field, fallback }: { slug: string; field: Field
       return <>{place.tip?.text ?? fallback}</>;
     case "howTo":
       return <>{place.howTo ?? fallback}</>;
+    case "more":
+      return (
+        <>
+          {(place.more ?? fallback).split(/\n\s*\n/).map((par, i) => (
+            <p key={i}>{par}</p>
+          ))}
+        </>
+      );
     case "hood":
       return <>{catalog.neighborhoods.find((n) => n.slug === place.neighborhood)?.name ?? fallback}</>;
     case "collection":
