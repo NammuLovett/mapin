@@ -1,4 +1,5 @@
 import type { Catalog, Photo, Place, Source } from "@/lib/types";
+import { eventosCeuta, navidad2026 } from "./ceuta-eventos";
 
 /**
  * Catálogo de Ceuta para la demo y para generar supabase/seed.sql.
@@ -80,6 +81,8 @@ const place = (p: Partial<Place> & Pick<Place, "slug" | "name" | "summary">): Pl
   checkInRadius: 80,
   startsAt: null,
   endsAt: null,
+  venue: null,
+  hours: null,
   photo: null,
   howTo: null,
   more: null,
@@ -625,18 +628,7 @@ Es una tradición de miles de años: hay rastro de salazones fenicias y romanas,
     howTo: "Todo pasa alrededor del santuario, en la Plaza de África.",
     sources: [SRC.patrona],
   }),
-  // Evento de ejemplo (inventado para la demo)
-  place({
-    slug: "evento-ejemplo-revellin",
-    kind: "event",
-    name: "Evento de ejemplo: música en el Revellín",
-    neighborhood: "centro",
-    categories: ["evento"],
-    location: { lat: 35.8876, lng: -5.31114 },
-    summary: "Evento ficticio para probar la agenda con check-in.",
-    startsAt: "2026-12-18T18:00:00+01:00",
-    endsAt: "2026-12-20T23:00:00+01:00",
-  }),
+  ...eventosCeuta,
 ];
 
 export const ceuta: Catalog = {
@@ -768,6 +760,7 @@ export const ceuta: Catalog = {
       color: "#EBBC2E",
       places: ["playa-del-sarchal", "playa-la-ribera", "playa-el-chorrillo", "playa-de-benitez", "calamocarro"],
     },
+    navidad2026,
   ],
   levels: [
     {

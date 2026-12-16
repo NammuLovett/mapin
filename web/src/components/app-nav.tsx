@@ -10,6 +10,7 @@ import { useAppLang, useAppText, type AppText } from "@/i18n/app";
 const items = [
   { href: "/mapa", label: (t: AppText) => t.nav.map, icon: "M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" },
   { href: "/cartilla", label: (t: AppText) => t.nav.stamps, icon: "stamp" },
+  { href: "/agenda", label: (t: AppText) => t.nav.agenda, icon: "M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" },
   { href: "/cuenta", label: (t: AppText) => t.nav.account, icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" },
 ];
 
@@ -45,7 +46,7 @@ export function BottomNav() {
       aria-label={t.nav.label}
       className="fixed inset-x-0 bottom-0 z-20 border-t border-gris-claro bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-3 gap-1.5 px-3 py-2">
+      <ul className="mx-auto grid max-w-md grid-cols-4 gap-1 px-3 py-2">
         {items.map((it) => {
           const on = active(it.href);
           return (

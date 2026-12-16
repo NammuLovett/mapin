@@ -51,8 +51,13 @@ export interface Place {
   bestWithWind: WindName | null;
   /** Radio en metros para validar el check-in por GPS. */
   checkInRadius: number;
+  /** Eventos: el sello vale entre startsAt y endsAt (hora de Ceuta). */
   startsAt: string | null;
   endsAt: string | null;
+  /** Eventos: dónde es, con el nombre que usa la gente («Plaza de los Reyes»). */
+  venue: string | null;
+  /** Eventos: horario tal y como lo publica la fuente («17:00 a 21:00»). Sin hora publicada: null. */
+  hours: string | null;
   /** Foto con licencia libre (Wikimedia Commons). El crédito se enseña siempre junto a la foto. */
   photo: Photo | null;
   /** Cómo llegar: indicaciones en texto llano, sin inventar líneas de bus ni horarios. */

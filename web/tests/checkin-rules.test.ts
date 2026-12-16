@@ -25,7 +25,7 @@ describe("validateCheckIn", () => {
     expect(validateCheckIn(murallas, { place: murallas.slug, method: "honor" }).ok).toBe(false);
   });
   it("eventos solo mientras están en curso", () => {
-    const ev = place("evento-ejemplo-revellin")!;
+    const ev = place("mercadillo-navideno-2026")!;
     const req = { place: ev.slug, method: "gps" as const, position: ev.location! };
     expect(validateCheckIn(ev, req, new Date("2026-12-19T12:00:00+01:00")).ok).toBe(true);
     expect(validateCheckIn(ev, req, new Date("2026-12-25T12:00:00+01:00")).ok).toBe(false);

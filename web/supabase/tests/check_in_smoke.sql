@@ -8,7 +8,7 @@ select 'gps far', public.check_in('plaza-de-africa','gps',null,35.90,-5.314);
 select 'gps ok', public.check_in('plaza-de-africa','gps',null,35.8894,-5.3141);
 select 'honor monument', public.check_in('catedral','honor');
 select 'honor custom', public.check_in('te-moruno','honor');
-select 'event not live', public.check_in('evento-ejemplo-revellin','gps',null,35.8879,-5.3188);
+select 'event not live', public.check_in('romeria-san-antonio','gps',null,35.8879,-5.3188);
 select public.check_in('santuario-de-africa','gps',null,35.8897,-5.3133);
 select public.check_in('catedral','gps',null,35.8889,-5.3127);
 select 'complete centro', public.check_in('museo-del-revellin','gps',null,35.8883,-5.3193);
