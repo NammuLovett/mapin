@@ -6,38 +6,29 @@ import type { Campaign, Catalog, CheckIn, Place, ShopUse, ShopUseKind } from "./
  *
  * Reglas (las mismas en la función SQL `use_shop`):
  *  - Solo en comercios (kind "shop") con el sello de la tienda ya conseguido por GPS.
+ *  - Lo confirma la tienda con su PIN (4 a 6 cifras), tecleado por el personal en el móvil del cliente.
+ *    Si el cliente pulsa por error o por probar, sin PIN no pasa nada. Lo comprueba el servidor.
  *  - Hay que estar en la tienda al pulsar (mismo radio que el sello): una captura o el botón pulsado
  *    desde casa no valen.
  *  - Ventaja ("perk"): una vez por persona y comercio.
  *  - Compra ("purchase"): una al día por persona y comercio. Canjear la ventaja cuenta también como compra.
  */
 
-export type ShopUseRejection = "not_shop" | "not_stamped" | "no_position" | "too_far" | "already_used" | "not_offered";
+export type ShopUseRejection =
+  | "not_shop"
+  | "not_stamped"
+  | "no_position"
+  | "too_far"
+  | "already_used"
+  | "not_offered"
+  | "wrong_pin" // PIN de la tienda incorrecto
+  | "locked" // 5 PIN fallidos en 15 minutos
+  | "no_pin" // la tienda aún no tiene PIN: no se puede canjear
+  | "bad_amount"; // falta el importe de la compra o no es válido
 
-/** Ventana del código vivo, en segundos. */
-export const CODE_WINDOW_S = 10;
-
-const ALPHABET = "ACDEFHJKMNPRTUVWXY34679"; // sin 0/O, 1/I/L, 2/Z, 5/S, 8/B: se leen bien en voz alta
-
-/**
- * Código de 4 letras que cambia cada 10 s. Sale del sello del usuario, del comercio y de la hora,
- * así que una captura de pantalla se nota enseguida: el código no coincide con el de ahora y el reloj se para.
- * No es un secreto criptográfico: lo que impide el fraude es que el canje se hace una sola vez y estando allí.
- */
-export function liveCode(seed: string, now: Date): string {
-  const slot = Math.floor(now.getTime() / 1000 / CODE_WINDOW_S);
-  let h = 2166136261;
-  for (const ch of `${seed}|${slot}`) {
-    h ^= ch.charCodeAt(0);
-    h = Math.imul(h, 16777619) >>> 0;
-  }
-  let out = "";
-  for (let i = 0; i < 4; i++) {
-    out += ALPHABET[h % ALPHABET.length];
-    h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0;
-  }
-  return out;
-}
+/** Intentos de PIN fallidos permitidos cada 15 minutos (igual que en la función SQL). */
+export const PIN_MAX_FAILS = 5;
+export const isPinFormat = (pin: string) => /^[0-9]{4,6}$/.test(pin);
 
 /** Fecha local de Ceuta (AAAA-MM-DD) para contar una compra al día. */
 export function ceutaDay(d: Date): string {

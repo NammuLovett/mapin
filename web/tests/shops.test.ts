@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { ceuta } from "@/data/ceuta";
 import { computeProgress } from "@/lib/progress";
 import { pickForNow } from "@/lib/recommend";
-import { campaignProgress, liveCode, nextShopAction, validateShopUse } from "@/lib/shops";
+import { campaignProgress, isPinFormat, nextShopAction, validateShopUse } from "@/lib/shops";
+import { checkCoupon, couponPayload, demoSecretFor, parseEuros, slotOf } from "@/lib/coupon";
 import type { Campaign, CheckIn, Place, ShopUse } from "@/lib/types";
 
 const shop = ceuta.places.find((p) => p.slug === "baharat")!;
@@ -27,12 +28,34 @@ describe("comercio local", () => {
     expect(picks.some((p) => p.place.kind === "shop")).toBe(false);
   });
 
-  it("el código cambia cada 10 s y depende del sello", () => {
-    const a = liveCode("x|baharat", new Date("2026-12-16T12:00:01Z"));
-    expect(a).toMatch(/^[A-Z0-9]{4}$/);
-    expect(liveCode("x|baharat", new Date("2026-12-16T12:00:09Z"))).toBe(a);
-    expect(liveCode("x|baharat", new Date("2026-12-16T12:00:11Z"))).not.toBe(a);
-    expect(liveCode("y|baharat", new Date("2026-12-16T12:00:01Z"))).not.toBe(a);
+  it("el PIN de la tienda son 4 a 6 cifras", () => {
+    expect(isPinFormat("1234")).toBe(true);
+    expect(isPinFormat("123456")).toBe(true);
+    expect(isPinFormat("123")).toBe(false);
+    expect(isPinFormat("12a4")).toBe(false);
+    expect(isPinFormat("")).toBe(false);
+  });
+
+  it("el QR del cupón caduca, va firmado y es de una tienda", async () => {
+    const key = { key: "11111111-2222-3333-4444-555555555555", secret: demoSecretFor("11111111-2222-3333-4444-555555555555") };
+    const t0 = new Date("2026-12-16T12:00:01Z");
+    const qr = await couponPayload(key, "baharat", slotOf(t0));
+    const secretFor = (k: string) => (k === key.key ? key.secret : null);
+    expect(await checkCoupon(qr, "baharat", secretFor, t0)).toMatchObject({ ok: true });
+    expect(await checkCoupon(qr, "baharat", secretFor, new Date("2026-12-16T12:00:25Z"))).toMatchObject({ ok: true });
+    expect(await checkCoupon(qr, "baharat", secretFor, new Date("2026-12-16T12:00:45Z"))).toMatchObject({ reason: "expired" });
+    expect(await checkCoupon(qr, "otra-tienda", secretFor, t0)).toMatchObject({ reason: "wrong_shop" });
+    expect(await checkCoupon(qr.slice(0, -1) + (qr.endsWith("0") ? "1" : "0"), "baharat", secretFor, t0)).toMatchObject({ reason: "bad_signature" });
+    expect(await checkCoupon("hola", "baharat", secretFor, t0)).toMatchObject({ reason: "bad_qr" });
+  });
+
+  it("el importe es obligatorio y se lee en euros", () => {
+    expect(parseEuros("12,50")).toBe(1250);
+    expect(parseEuros("12.5 €")).toBe(1250);
+    expect(parseEuros("0")).toBeNull();
+    expect(parseEuros("")).toBeNull();
+    expect(parseEuros("abc")).toBeNull();
+    expect(parseEuros("99999")).toBeNull();
   });
 
   it("canjear exige el sello y estar en la tienda", () => {
@@ -76,5 +99,19 @@ describe("comercio local", () => {
     const more = [...uses, { place: "moda-1", kind: "purchase" as const, at: "2026-12-12T10:00:00Z" }];
     expect(campaignProgress(c, catalog, more).complete).toBe(true);
     expect(campaignProgress({ ...c, rubros: ["bebe-infancia"] }, catalog, more).done).toBe(0);
+  });
+});
+
+describe("mini web de la tienda", () => {
+  it("resume canjes por día y mes con el importe", async () => {
+    const { summarize } = await import("@/lib/shop-desk");
+    const s = summarize([
+      { at: "2026-12-16T10:00:00Z", kind: "perk", amountCents: 1250 },
+      { at: "2026-12-16T18:00:00Z", kind: "purchase", amountCents: 800 },
+      { at: "2026-11-30T23:30:00Z", kind: "purchase", amountCents: 500 }, // ya es 1-12 en Ceuta
+    ]);
+    expect(s.days[0]).toEqual({ key: "2026-12-16", count: 2, perks: 1, totalCents: 2050 });
+    expect(s.days[1].key).toBe("2026-12-01");
+    expect(s.months).toEqual([{ key: "2026-12", count: 3, perks: 1, totalCents: 2550 }]);
   });
 });

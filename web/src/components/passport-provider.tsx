@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { CheckInRequest } from "@/lib/checkin-rules";
+import type { CouponKey } from "@/lib/coupon";
 import { isDemo } from "@/lib/env";
 import { computeProgress, newlyCompleted, type Progress } from "@/lib/progress";
 import { createDemoStore } from "@/lib/store/demo-store";
@@ -35,6 +36,9 @@ interface PassportContext {
   checkIn(req: CheckInRequest): Promise<CheckInOutcome>;
   /** Ventajas canjeadas y compras confirmadas en comercios. */
   shopUses: ShopUse[];
+  /** Vuelve a leer los canjes (la tienda puede haber escaneado el QR desde su móvil). */
+  reloadShopUses(): void;
+  couponKey(): Promise<CouponKey | null>;
   confirmShopUse(req: ShopUseRequest): Promise<ShopUseOutcome>;
   celebration: Celebration | null;
   dismissCelebration(): void;
@@ -101,6 +105,12 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
     };
   }, [store, attempt]);
 
+  const reloadShopUses = useCallback(() => {
+    store.loadShopUses().then(setShopUses).catch((e) => console.error("[comercio]", e));
+  }, [store]);
+  // Estable: el QR del cupón la pide una vez al montarse.
+  const couponKey = useCallback(() => store.couponKey(), [store]);
+
   const confirmShopUse = useCallback(
     async (req: ShopUseRequest) => {
       const outcome = await store.confirmShopUse(req);
@@ -146,6 +156,8 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
     account,
     checkIn,
     shopUses,
+    reloadShopUses,
+    couponKey,
     confirmShopUse,
     celebration,
     dismissCelebration: () => setCelebration(null),

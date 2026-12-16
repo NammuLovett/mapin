@@ -88,6 +88,8 @@ export interface ShopUse {
   place: string; // slug
   kind: ShopUseKind;
   at: string; // ISO
+  /** Importe de la compra en céntimos, tecleado por la tienda. */
+  amountCents?: number;
 }
 
 /**

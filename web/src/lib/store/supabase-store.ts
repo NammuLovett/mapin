@@ -55,11 +55,17 @@ export function createSupabaseStore(): PassportStore {
         return { ok: false, reason: "error" };
       }
     },
+    async couponKey() {
+      const sb = await getSupabaseBrowser();
+      const { data, error } = await sb.rpc("my_coupon_key");
+      if (error) throw error;
+      return (data as { key: string; secret: string } | null) ?? null;
+    },
     async loadShopUses() {
       const sb = await getSupabaseBrowser();
       const { data: s } = await sb.auth.getSession();
       if (!s.session) return [];
-      const { data, error } = await sb.from("my_shop_uses").select("place, kind, at");
+      const { data, error } = await sb.from("my_shop_uses").select("place, kind, at, amountCents");
       if (error) throw error;
       return (data ?? []) as ShopUse[];
     },
@@ -71,11 +77,13 @@ export function createSupabaseStore(): PassportStore {
           p_kind: req.kind,
           p_lat: req.position?.lat ?? null,
           p_lng: req.position?.lng ?? null,
+          p_pin: req.pin,
+          p_amount_cents: req.amountCents,
         });
         if (error) throw error;
-        const r = data as { ok: boolean; reason?: ShopUseRejection; distance?: number; at?: string };
-        if (!r.ok) return { ok: false, reason: r.reason ?? "error", distance: r.distance };
-        return { ok: true, use: { place: req.place, kind: req.kind, at: r.at ?? new Date().toISOString() } };
+        const r = data as { ok: boolean; reason?: ShopUseRejection; distance?: number; left?: number; at?: string };
+        if (!r.ok) return { ok: false, reason: r.reason ?? "error", distance: r.distance, left: r.left };
+        return { ok: true, use: { place: req.place, kind: req.kind, at: r.at ?? new Date().toISOString(), amountCents: req.amountCents } };
       } catch (err) {
         console.error("[use_shop]", err);
         return { ok: false, reason: "error" };
