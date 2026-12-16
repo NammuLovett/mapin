@@ -51,6 +51,11 @@ export function RoutesCard({
                 className="flex min-h-16 w-full items-center gap-3 rounded-md bg-menta px-3 py-3 text-left text-noche hover:bg-menta/70"
               >
                 <span className="flex-1">
+                  {c.theme && (
+                    <span className="mb-1 inline-block rounded-md bg-white px-2 py-0.5 text-[13px] font-bold text-marca-texto">
+                      {t.route.themes[c.theme]}
+                    </span>
+                  )}
                   <span className="block text-[17px] leading-tight font-bold">
                     {c.name}
                   </span>
@@ -112,6 +117,11 @@ export function RoutePanel({
               walkMinutes(route.meters),
             )}
           </p>
+          {route.collection.intro && (
+            <p className="mt-2 text-[15px] leading-snug text-noche">
+              {route.collection.intro}
+            </p>
+          )}
         </div>
         <button
           type="button"

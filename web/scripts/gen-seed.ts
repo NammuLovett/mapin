@@ -47,7 +47,7 @@ for (const p of ceuta.places) {
 out.push(`insert into public.place_qr_tokens (place_id) select id from public.places where city_id = ${cityId};`);
 
 for (const c of ceuta.collections) {
-  out.push(`insert into public.collections (city_id, slug, name, kind, color) values (${cityId}, ${q(c.slug)}, ${q(c.name)}, ${q(c.kind)}, ${q(c.color)});`);
+  out.push(`insert into public.collections (city_id, slug, name, kind, color, theme, intro) values (${cityId}, ${q(c.slug)}, ${q(c.name)}, ${q(c.kind)}, ${q(c.color)}, ${q(c.theme ?? null)}, ${q(c.intro ?? null)});`);
   c.places.forEach((slug, i) =>
     out.push(
       `insert into public.collection_places (collection_id, place_id, position) select co.id, p.id, ${i} from public.collections co, public.places p where co.city_id = ${cityId} and co.slug = ${q(c.slug)} and p.city_id = ${cityId} and p.slug = ${q(slug)};`,
