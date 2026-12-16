@@ -1,6 +1,6 @@
 # Importar eventos de Ceuta a la agenda
 
-Procedimiento del repaso semanal (tarea programada, lunes por la tarde). El resultado es un PR contra `v2`
+Procedimiento del repaso de la agenda (tarea programada, lunes y viernes por la tarde). El resultado es un PR contra `v2`
 que Nammu revisa y fusiona: **nada entra en la agenda sin ese visto bueno**.
 
 ## Fuentes (por orden)
@@ -14,7 +14,7 @@ que Nammu revisa y fusiona: **nada entra en la agenda sin ese visto bueno**.
 No usar: **PatronBase** (cartelera de Cultura), porque su `robots.txt` prohíbe los robots. Solo con permiso escrito de la Ciudad.
 
 Usar WebSearch y WebFetch (el proxy del entorno bloquea `curl` a estos dominios). Leer como mucho una página por
-fuente y semana, sin bucles ni descargas masivas.
+fuente y repaso, sin bucles ni descargas masivas.
 
 ## Qué entra
 
