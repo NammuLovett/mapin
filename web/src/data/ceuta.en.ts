@@ -8,26 +8,207 @@ export const ceutaEn: CatalogTranslation = {
   places: {
     "murallas-reales": {
       summary: "A fortress with a navigable moat that crosses the city from sea to sea.",
-      description: "Arabs, Portuguese and Spaniards built it over the centuries. The San Felipe moat joins the two bays.",
+      description:
+        "Arabs, Portuguese and Spaniards built it over the centuries. The San Felipe moat joins the two bays and you can paddle it by kayak. Inside there is a permanent show of the painter Mariano Bertuchi and, in summer, open-air concerts.",
       tip: "Go at sunset and look at it from the bridge. Then have a Moroccan mint tea in the centre.",
+      howTo: "3 minutes' walk from Plaza de África and 10 from the ferry terminal.",
+      photoAlt: "The moat of the Royal Walls, with water between the stone walls",
     },
-    "plaza-de-africa": { summary: "Ceuta's main square, between the cathedral and the sanctuary." },
-    "santuario-de-africa": { summary: "The sanctuary of Ceuta's patron saint." },
-    catedral: { summary: "A cathedral built on the site of the old main mosque." },
-    "museo-del-revellin": { summary: "Contemporary art right in the centre. The perfect plan if it rains." },
-    "fortaleza-del-hacho": { summary: "The highest point of the Almina peninsula, with the Strait at your feet." },
-    "ermita-de-san-antonio": { summary: "A hermitage and viewpoint. It fills up in June for the pilgrimage." },
-    "castillo-del-desnarigado": { summary: "A small fort by the sea with a military museum." },
-    "faro-de-punta-almina": { summary: "The lighthouse on the eastern tip. Africa on one side, Europe on the other." },
-    "estacion-maritima": { summary: "Where it all starts if you arrive by ferry." },
-    "parque-maritimo": { summary: "Saltwater pools next to the city walls." },
-    "playa-la-ribera": { summary: "A city beach a short walk from the walls." },
-    "playa-el-chorrillo": { summary: "The big beach on the south side, with a promenade." },
-    "mirador-de-isabel-ii": { summary: "The best photo of all of Ceuta, with Monte Hacho behind." },
-    "playa-de-benitez": { summary: "A quiet beach on the north bay." },
-    calamocarro: { summary: "Pine woods and a cove to get away from the centre." },
-    "te-moruno": { summary: "With fresh mint and nice and sweet. Any place that serves it counts." },
-    campero: { summary: "Ceuta's sandwich. Every neighbourhood has its favourite." },
+    "plaza-de-africa": {
+      summary: "Ceuta's main square, between the cathedral and the sanctuary.",
+      description:
+        "Around it you have the cathedral, the sanctuary of the patron saint, the Assembly Palace (the town hall) and the Military Headquarters. In the middle, the monument to the fallen.",
+      howTo: "It's the centre of everything. 11 minutes' walk from the ferry terminal.",
+      photoAlt: "Street lamp and gardens in Plaza de África with buildings behind",
+    },
+    "santuario-de-africa": {
+      summary: "The sanctuary of Ceuta's patron saint, Our Lady of Africa.",
+      description:
+        "A baroque church with three naves on Plaza de África. Our Lady of Africa is the city's patron saint and people of other faiths visit her too. Her big day is 5 August.",
+      howTo: "On Plaza de África, 11 minutes' walk from the ferry terminal.",
+      photoAlt: "Yellow and white front of the sanctuary of Our Lady of Africa",
+    },
+    catedral: {
+      summary: "A cathedral built on the site of the old main mosque.",
+      description: "Work began in 1686 and it took about 40 years to be consecrated. Saint Daniel, the city's patron, is venerated here.",
+      howTo: "On Plaza de África, next to the sanctuary.",
+      photoAlt: "Front of the Cathedral of the Assumption",
+    },
+    "museo-del-revellin": {
+      summary: "Temporary exhibitions all year round on Paseo del Revellín. The perfect plan if it rains.",
+      description: "It's the home of the Museum of Ceuta. Step outside and you're on the street of tapas and shops.",
+      howTo: "On Paseo del Revellín, 8 minutes' walk from Plaza de África.",
+      photoAlt: "White museum building with arches on the front",
+    },
+    "basilica-tardorromana": {
+      summary: "An underground museum with the remains of a basilica more than 1,500 years old.",
+      description:
+        "The basilica dates from the late 4th or early 5th century. You'll also see an old necropolis, an area where fish was salted, and a walk through the city's history.",
+      howTo: "4 minutes' walk from Plaza de África, towards the Revellín.",
+      photoAlt: "Remains of walls and tombs of the basilica under a roof",
+    },
+    "plaza-de-la-constitucion": {
+      summary: "Locals call it «El Puente». Here you'll find a giant Hercules, the Trujillo building and the Central Market.",
+      description:
+        "The nickname comes from the old Almina Bridge over the dry moat. The Hercules is by Ginés Serrán (2007) and is about 7 metres tall. There's another one on the Poniente pier, by the port.",
+      tip: "Drop into the Central Market next door: the spice stalls smell like Ceuta.",
+      howTo: "6 minutes' walk from Plaza de África, heading towards the Revellín.",
+      photoAlt: "White statues on a promenade with palm trees in Plaza de la Constitución",
+    },
+    "casa-de-los-dragones": {
+      summary: "Dragons on the roof keeping watch over Plaza de los Reyes.",
+      description: "A building designed by José María Cortina Pérez. The dragons on the roof give it its name.",
+      tip: "Look at it from the other side of the square to get the whole dragons in your photo.",
+      howTo: "On Plaza de los Reyes, 12 minutes' walk from Plaza de África.",
+      photoAlt: "Building with black dragons on the corners of the roof",
+    },
+    "banos-arabes": {
+      summary: "A 12th-13th century hammam with its cold, warm and hot rooms.",
+      description:
+        "They're on Plaza de la Paz. You can make out the entrance courtyard, the three bathing rooms and the service area, with the oven, the boiler and the woodshed.",
+      tip: "Opening hours are short: check them before you go.",
+      howTo: "On Plaza de la Paz, 15 minutes' walk from Plaza de África.",
+      photoAlt: "Vaulted room of the baths with brick arches",
+    },
+    "sinagoga-bet-el": {
+      summary: "Ceuta's synagogue, on Calle Sargento Coriat. Visits by appointment.",
+      description: "Built in 1971 by joining three smaller synagogues. Its big celebration is Hanukkah, eight days in December.",
+      tip: "It's a place of worship: if you want to see inside, book first.",
+      howTo: "Calle Sargento Coriat, 15 minutes' walk from Plaza de África.",
+      photoAlt: "Light-coloured front of the synagogue on a corner",
+    },
+    "templo-hindu": {
+      summary: "A Rajasthani-style temple with a wooden interior, on Calle Echegaray.",
+      description:
+        "It was built in 2007. At Diwali, the festival of light (October or November), the centre lights up. Holi and a procession for Ganesha that ends in the sea are celebrated too.",
+      tip: "It's a place of worship: go in quietly and ask before taking photos.",
+      howTo: "Calle Echegaray, 16 minutes' walk from Plaza de África.",
+      photoAlt: "Pink front of the Hindu temple with a green gate",
+    },
+    "fortaleza-del-hacho": {
+      summary: "The highest point of the Almina peninsula, with the Strait at your feet.",
+      description: "From Monte Hacho you get views over all of Ceuta and the Strait of Gibraltar.",
+      howTo: "At the top of Monte Hacho, about 2.5 km from Plaza de África. Go up by car or taxi, or walk if you like hills.",
+      photoAlt: "The fortress on the green top of Monte Hacho",
+    },
+    "ermita-de-san-antonio": {
+      summary: "A hermitage and viewpoint. Every 13 June it fills up for the pilgrimage.",
+      description:
+        "From the esplanade you can see the whole city. On 13 June, a local holiday, there's a mass, a procession through the pine woods and blessed bread rolls for everyone.",
+      howTo: "On Monte Hacho, about 2.4 km from Plaza de África. Best by car or taxi.",
+      photoAlt: "The white San Antonio hermitage among pine trees",
+    },
+    "castillo-del-desnarigado": {
+      summary: "A 17th-century castle by the sea, with a military museum and views of the south bay.",
+      description: "Inside there are rooms about the Engineers, Cavalry and Artillery.",
+      howTo: "On the eastern tip of Monte Hacho, about 3 km from Plaza de África. Best by car or taxi.",
+      photoAlt: "Monte Hacho coastline with the castle and lighthouse in the distance",
+    },
+    "faro-de-punta-almina": {
+      summary: "The lighthouse on the eastern tip. Africa on one side, Europe on the other.",
+      howTo: "On the eastern tip of Monte Hacho, about 3.5 km from Plaza de África. Best by car or taxi.",
+      photoAlt: "White Punta Almina lighthouse among the bushes",
+    },
+    "playa-del-sarchal": {
+      summary: "A pebble cove at the foot of Monte Hacho, on the south bay.",
+      howTo: "Down the south side of Monte Hacho, about 25 minutes' walk from Plaza de África.",
+      photoAlt: "Rocky cove with blue water seen from above",
+    },
+    "estacion-maritima": {
+      summary: "Where it all starts if you arrive by ferry.",
+      description: "Arriving by sea, you're greeted by the Hercules on the Poniente pier, by Ginés Serrán, pushing the pillars apart.",
+      howTo: "Plaza de África is 11 minutes' walk away: follow the coast east.",
+      photoAlt: "Avenue with palm trees by the port and the Hercules sculpture",
+    },
+    "parque-maritimo": {
+      summary: "Saltwater pools next to the city walls.",
+      description: "Designed by César Manrique: seawater pools, palm trees, waterfalls and sun loungers facing the Mediterranean.",
+      howTo: "12 minutes' walk from Plaza de África, on the north bay side.",
+      photoAlt: "Pools and palm trees of the Parque Marítimo by the sea",
+    },
+    "playa-la-ribera": {
+      summary: "A city beach a short walk from the walls.",
+      howTo: "3 minutes' walk from Plaza de África, down towards the south bay.",
+      photoAlt: "La Ribera beach with the walls and the cathedral behind",
+    },
+    "playa-el-chorrillo": {
+      summary: "The big beach on the south side, with a promenade.",
+      howTo: "11 minutes' walk from Plaza de África, following the south bay west.",
+      photoAlt: "El Chorrillo beach at sunset with the hill behind",
+    },
+    "mezquita-muley-el-mehdi": {
+      summary: "The oldest mosque in the city (1940), on Avenida de África.",
+      description: "It was renovated a few years ago and its courtyard can be seen from the street.",
+      tip: "It's a place of prayer: look at it from outside, respectfully, especially at prayer time.",
+      howTo: "Avenida de África, next to El Chorrillo beach. 13 minutes' walk from Plaza de África.",
+      photoAlt: "White and green minaret of the mosque",
+    },
+    "murallas-merinies": {
+      summary: "About 500 metres of medieval wall and the Fez Gate between two towers.",
+      description:
+        "The Marinids built them in the Middle Ages. Of the original 1,500 metres, only the west side is left. Listed as a heritage site since 1985.",
+      howTo: "23 minutes' walk west of Plaza de África. From the ferry terminal, about 18.",
+      photoAlt: "Rammed-earth wall with square towers",
+    },
+    "mirador-de-isabel-ii": {
+      summary: "The best photo of all of Ceuta, with Monte Hacho behind.",
+      howTo: "About 4 km from the centre, up in the hills. Best by car or taxi.",
+      photoAlt: "Panorama of Ceuta between two bays with Monte Hacho in the background",
+    },
+    "playa-de-benitez": {
+      summary: "A quiet beach on the north bay.",
+      howTo: "25 minutes' walk from the ferry terminal, following the coast west.",
+      photoAlt: "Benítez beach with ships in the Strait",
+    },
+    calamocarro: {
+      summary: "Pine woods and a cove to get away from the centre.",
+      howTo: "About 4 km from the centre along the north coast road. Best by car or taxi.",
+      photoAlt: "Calamocarro cove with turquoise water and the hill behind",
+    },
+    "benzu-mujer-muerta": {
+      summary: "From here, Mount Musa draws the profile of a woman lying down: the Dead Woman.",
+      description: "Benzú is the westernmost neighbourhood of Ceuta, with views of the Strait and cafés serving mint tea.",
+      tip: "Come at sunset: the Dead Woman's silhouette stands out against the light.",
+      howTo: "About 6 km from the centre along the north coast road. Best by car or taxi.",
+      photoAlt: "Mountains forming the silhouette of the Dead Woman above the sea",
+    },
+    "te-moruno": {
+      summary: "With fresh mint and nice and sweet. Any place that serves it counts.",
+      description: "In the cafés of Hadú and Benzú it's the norm. Sometimes it comes with Arabic pastries.",
+      photoAlt: "Glass of mint tea on a café terrace by the port",
+    },
+    campero: {
+      summary: "Ceuta's sandwich. The classic is chicken hearts with Moorish marinade and aioli.",
+      description: "An icon of Ceuta's street food. Every neighbourhood has its favourite.",
+      photoAlt: "Chicken heart sandwich with sauce",
+    },
+    pinchitos: {
+      summary: "One of Ceuta's prides. Almost every bar serves them.",
+      description: "Spiced marinated meat, beef, chicken or lamb, on a skewer, on a stick or loose.",
+      photoAlt: "Plate of freshly made Moorish skewers",
+    },
+    "batido-de-aguacate": {
+      summary: "Avocado and banana, nice and thick. The perfect end to any day in Ceuta.",
+      description: "Some versions add nuts and amlou, an almond spread. Some people call it zah zah.",
+      photoAlt: "Glass of green avocado shake topped with nuts",
+    },
+    salazones: {
+      summary: "Roe, bonito loins and flying fish dried in the open air, the way it's done on this side of the Strait.",
+      photoAlt: "Split fish hanging in the sun on a drying rack",
+    },
+    "trenzas-de-agustina": {
+      summary: "Fried dough braids soaked in honey and topped with nuts. Ceuta's sweet.",
+      description: "Made with flour, egg, oil, citrus peel and anise, sometimes with custard.",
+    },
+    "romeria-san-antonio": {
+      summary: "A day out on Monte Hacho: mass, a procession through the pine woods and blessed bread rolls.",
+      description: "Every 13 June, a local holiday. Everything is free. Bring water, sun cream and comfy shoes.",
+      howTo: "Pilgrims meet at the entrance of San Amaro park and walk up to the hermitage.",
+    },
+    "fiestas-patrona": {
+      summary: "The patron saint goes out into the streets: flower offering on 4 August and procession on the 5th.",
+      howTo: "It all happens around the sanctuary, on Plaza de África.",
+    },
     "evento-ejemplo-revellin": { summary: "A made-up event to test the agenda with check-in." },
   },
   neighborhoods: { centro: "Centre", "puerto": "Port and La Ribera", "campo-exterior": "Outer area" },
@@ -49,6 +230,10 @@ export const ceutaEn: CatalogTranslation = {
     "barrio-campo-exterior": "Outer area",
     "sabores-de-ceuta": "Flavours of Ceuta",
     "ruta-expres-48h": "48-hour express route",
+    "ruta-paseo-centro": "A stroll through the centre",
+    "cuatro-culturas": "The four cultures",
+    "ruta-museos": "Museum route",
+    "ruta-playas": "Beach route",
   },
   levels: {
     1: { name: "Tourist", rule: "Your first stamp", unlocks: "See the map, check in and save places to visit" },

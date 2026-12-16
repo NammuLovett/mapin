@@ -12,7 +12,7 @@ const { city } = ceuta;
 const cityId = `(select id from public.cities where slug = ${q(city.slug)})`;
 const out: string[] = [
   "-- Generado por scripts/gen-seed.ts a partir de src/data/ceuta.ts. No editar a mano.",
-  "-- Coordenadas aproximadas: revisar sobre el terreno antes del piloto.",
+  "-- Coordenadas de Wikimedia Commons/Wikidata: revisar sobre el terreno antes del piloto.",
   "begin;",
   "set local search_path = public, extensions;",
   `insert into public.cities (slug, name, center_lng, center_lat, zoom, aemet_municipio) values (${q(city.slug)}, ${q(city.name)}, ${city.center[0]}, ${city.center[1]}, ${city.zoom}, ${q(city.aemetMunicipio)});`,
@@ -30,10 +30,11 @@ for (const p of ceuta.places) {
     : "null";
   const loc = p.location ? `st_setsrid(st_makepoint(${p.location.lng}, ${p.location.lat}), 4326)::geography` : "null";
   out.push(
-    `insert into public.places (city_id, neighborhood_id, slug, kind, status, name, summary, description, tip_text, tip_author, location, indoor, best_with_wind, check_in_radius, starts_at, ends_at) values (` +
+    `insert into public.places (city_id, neighborhood_id, slug, kind, status, name, summary, description, tip_text, tip_author, location, indoor, best_with_wind, check_in_radius, starts_at, ends_at, photo, how_to, sources) values (` +
       [
         cityId, hood, q(p.slug), q(p.kind), q(p.status), q(p.name), q(p.summary), q(p.description),
         q(p.tip?.text), q(p.tip?.author), loc, p.indoor, q(p.bestWithWind), p.checkInRadius, q(p.startsAt), q(p.endsAt),
+        p.photo ? `${q(JSON.stringify(p.photo))}::jsonb` : "null", q(p.howTo), `${q(JSON.stringify(p.sources))}::jsonb`,
       ].join(", ") +
       ");",
   );

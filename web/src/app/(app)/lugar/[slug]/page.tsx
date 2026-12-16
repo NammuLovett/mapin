@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckInButton } from "@/components/check-in-button";
+import { PlacePhoto } from "@/components/place-photo";
+import { PlaceViewCounter } from "@/components/place-view-counter";
 import { AppT } from "@/i18n/app-t";
 import { CatalogT, CategoryT } from "@/components/catalog-t";
 import { getCatalog, placeBySlug } from "@/lib/catalog";
@@ -27,6 +29,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
 
   return (
     <main className="flex flex-col lg:mx-auto lg:w-full lg:max-w-5xl lg:px-10 lg:py-10">
+      <PlaceViewCounter slug={place.slug} />
       <header className="relative bg-menta px-5 pt-4 pb-8 text-noche lg:rounded-2xl lg:px-10 lg:pb-10">
         <Link
           href={`/mapa?lugar=${place.slug}`}
@@ -50,6 +53,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
 
       <div className="flex flex-col gap-5 px-5 pt-6 lg:grid lg:grid-cols-[1fr_340px] lg:items-start lg:gap-10 lg:px-0 lg:pt-8">
         <div className="flex flex-col gap-5">
+        {place.photo && <PlacePhoto slug={place.slug} photo={place.photo} />}
         <p className="text-[19px] leading-relaxed"><CatalogT slug={place.slug} field="summary" fallback={place.summary} /></p>
         {place.description && <p className="text-[17px] leading-relaxed text-gris"><CatalogT slug={place.slug} field="description" fallback={place.description} /></p>}
         {inCollection && (
@@ -65,6 +69,26 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
             <p className="text-[19px] leading-snug italic">«<CatalogT slug={place.slug} field="tip" fallback={place.tip.text} />»</p>
             <p className="mt-2 text-[14px] font-semibold">{place.tip.author}</p>
           </aside>
+        )}
+        {place.howTo && (
+          <section>
+            <h2 className="mb-1 text-[17px] font-bold"><AppT s="place" k="howTo" /></h2>
+            <p className="text-[17px] leading-relaxed"><CatalogT slug={place.slug} field="howTo" fallback={place.howTo} /></p>
+          </section>
+        )}
+        {(place.sources ?? []).length > 0 && (
+          <section className="border-t border-gris-claro pt-4">
+            <h2 className="mb-1.5 text-[14px] font-bold text-gris"><AppT s="place" k="sources" /></h2>
+            <ul className="flex flex-col gap-1 text-[14px] text-gris">
+              {place.sources.map((src) => (
+                <li key={src.url}>
+                  <a href={src.url} target="_blank" rel="noreferrer" className="underline">
+                    {src.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
         </div>
         <div className="flex flex-col gap-2.5 lg:sticky lg:top-10 lg:rounded-2xl lg:bg-white lg:p-6 lg:shadow-[0_12px_40px_-24px_rgb(41_50_65/0.5)]">

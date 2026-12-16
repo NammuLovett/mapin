@@ -125,7 +125,7 @@ export const es = {
     privacyLink: "la política de privacidad",
     consentLegend: "Opcional",
     consentLabel:
-      "Acepto que Mapin analice mi uso (qué sitios visito y cuándo) para mejorar la app y elaborar estadísticas para destinos. Puedo retirarlo cuando quiera.",
+      "Acepto que Mapin use mi actividad (qué sitios sello, cuándo y mis gustos) para mejorar la app y hacer estadísticas anónimas de turismo, que puede vender o ceder a ayuntamientos y oficinas de turismo. Nunca con mi identidad. Puedo retirarlo cuando quiera.",
     consentHelp: "Si no lo marcas, todo funciona igual.",
     continueWithout: "Seguir sin cuenta",
   },
@@ -134,7 +134,7 @@ export const es = {
     lead: "Los sellos y tu progreso funcionan siempre. Esto es solo para el análisis de uso.",
     profilingLabel: "Análisis de mi uso",
     profilingHelp:
-      "Qué sitios visitas y cuándo, para mejorar Mapin y hacer estadísticas agregadas para destinos. Nunca se vende tu identidad.",
+      "Qué sitios sellas, cuándo y tus gustos, para mejorar Mapin y hacer estadísticas anónimas de turismo que pueden venderse o cederse a instituciones públicas. Solo grupos de 10 personas o más; nunca tu identidad.",
     on: "Activado",
     off: "Desactivado",
     save: "Guardar",
@@ -150,7 +150,7 @@ export const es = {
   },
   privacy: {
     title: "Política de privacidad",
-    updated: "Última actualización: 12 de diciembre de 2026",
+    updated: "Última actualización: 15 de diciembre de 2026",
     sections: [
       {
         title: "Quién es el responsable",
@@ -162,14 +162,16 @@ export const es = {
           "Sellos y progreso: qué sitios has sellado y cuándo. Hacen falta para que la app funcione (ejecución del servicio que pides).",
           "Correo electrónico, solo si creas una cuenta: para que entres y para avisos de la cuenta.",
           "Ubicación: solo en el momento en que pulsas «¡Estoy aquí!», para comprobar que estás en el sitio. No la guardamos de forma continua ni la seguimos en segundo plano.",
-          "Análisis de uso, solo si lo aceptas aparte: patrones de visita para mejorar Mapin y elaborar estadísticas agregadas y anónimas para destinos turísticos. Puedes retirarlo cuando quieras sin perder nada.",
+          "Gustos (playas, museos…) y rutas que empiezas y terminas: para recomendarte sitios y guardar tu progreso (ejecución del servicio).",
+          "Análisis de uso, solo si lo aceptas aparte («Ayuda a tu ciudad»): tu actividad se suma a la de mucha gente para hacer estadísticas anónimas de turismo (qué sitios y barrios se visitan, en qué meses y franjas del día, de dónde viene la gente). Con él activado puedes decirnos, si quieres, si vives aquí o estás de visita, de dónde vienes y tu franja de edad. Puedes retirarlo cuando quieras sin perder nada, y esos datos de perfil se borran en el acto.",
+          "Fichas vistas: contamos cuántas veces se abre la ficha de cada sitio, sin guardar quién la abre.",
         ],
       },
       {
         title: "Con quién se comparten",
         body: [
           "Con los proveedores que alojan Mapin (Supabase para la base de datos y Vercel para la web), como encargados del tratamiento.",
-          "Los destinos solo reciben datos agregados y anónimos, nunca tu identidad.",
+          "Las estadísticas del análisis de uso pueden venderse o cederse a ayuntamientos, oficinas de turismo y otras instituciones públicas. Solo llevan totales de grupos de 10 personas o más, sin nombre, correo ni horas exactas, y solo de quien lo ha aceptado. Nunca vendemos ni cedemos datos de una persona.",
         ],
       },
       {
@@ -183,6 +185,8 @@ export const es = {
         body: [
           "Puedes acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte y llevártelos. Puedes borrar tu cuenta y todos tus datos desde esta misma página, más abajo.",
           "Puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+          "En «Mi cuenta» puedes descargar todo lo que guardamos de ti y borrar tu cuenta con todos tus datos.",
+          "Las cuentas sin correo que no se usan en 12 meses se borran solas.",
           "Mapin es para mayores de 14 años.",
         ],
       },

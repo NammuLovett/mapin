@@ -1,4 +1,5 @@
 import { distanceMeters } from "./geo";
+import { inGroup, type CategoryGroup } from "./categories";
 import type { Place } from "./types";
 import type { WeatherNow } from "./weather";
 
@@ -13,6 +14,7 @@ export interface PickTexts {
   rain: string;
   heat: string;
   wind: (wind: string) => string;
+  like: (group: CategoryGroup) => string;
 }
 
 export const PICK_TEXTS_ES: PickTexts = {
@@ -20,6 +22,7 @@ export const PICK_TEXTS_ES: PickTexts = {
   rain: "Hoy llueve: plan a cubierto.",
   heat: "Hace calor: plan a la sombra.",
   wind: (w) => `Con ${w}, esta es la playa buena.`,
+  like: () => "Te gusta este tipo de sitio.",
 };
 
 /**
@@ -34,21 +37,44 @@ export function pickForNow(opts: {
   /** Sin `now` no se proponen eventos (no se sabe si están en curso). */
   now?: Date;
   limit?: number;
+  /** Tipos de sitio que la persona ha marcado como favoritos: suben en la lista. */
+  likes?: CategoryGroup[];
   /** Frases del motivo, en el idioma de la app. */
   texts?: PickTexts;
 }): Pick[] {
-  const { places, visited, weather, position, now, limit = 3, texts = PICK_TEXTS_ES } = opts;
-  const badWeather = !!weather && (weather.rainProbability >= 50 || (weather.maxTemp ?? 0) >= 32);
+  const {
+    places,
+    visited,
+    weather,
+    position,
+    now,
+    limit = 3,
+    texts = PICK_TEXTS_ES,
+    likes = [],
+  } = opts;
+  const badWeather =
+    !!weather &&
+    (weather.rainProbability >= 50 || (weather.maxTemp ?? 0) >= 32);
 
   const scored = places
-    .filter((p) => p.status === "published" && p.location && !visited.has(p.slug))
+    .filter(
+      (p) => p.status === "published" && p.location && !visited.has(p.slug),
+    )
     .filter((p) => p.kind !== "event" || (now !== undefined && isLive(p, now)))
     .map((place) => {
-      const distance = position && place.location ? distanceMeters(position, place.location) : null;
+      const distance =
+        position && place.location
+          ? distanceMeters(position, place.location)
+          : null;
       let score = 0;
       let reason = place.summary;
 
       if (distance !== null) score -= distance / 500; // −1 punto cada 500 m
+      const liked = likes.find((g) => inGroup(place, g));
+      if (liked) {
+        score += 1.5;
+        reason = texts.like(liked);
+      }
       if (place.kind === "event") {
         score += 3;
         reason = texts.event;
@@ -75,7 +101,9 @@ export function pickForNow(opts: {
     })
     .sort((a, b) => b.score - a.score);
 
-  return scored.slice(0, limit).map(({ place, reason, distance }) => ({ place, reason, distance }));
+  return scored
+    .slice(0, limit)
+    .map(({ place, reason, distance }) => ({ place, reason, distance }));
 }
 
 export function isLive(p: Place, now: Date): boolean {

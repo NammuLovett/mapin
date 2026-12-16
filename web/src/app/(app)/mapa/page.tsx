@@ -14,7 +14,7 @@ async function MapaContent({ searchParams }: { searchParams: PageProps<"/mapa">[
   const sp = await searchParams;
   const catalog = await getCatalog("ceuta");
   const weather = await getWeather(catalog.city.aemetMunicipio);
-  return <MapScreen weather={weather} initialPlace={one(sp.lugar)} initialHood={one(sp.barrio)} />;
+  return <MapScreen weather={weather} initialPlace={one(sp.lugar)} initialHood={one(sp.barrio)} initialRoute={one(sp.ruta)} />;
 }
 
 export default function MapaPage(props: PageProps<"/mapa">) {

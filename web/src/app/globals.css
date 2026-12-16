@@ -120,6 +120,7 @@ a {
   border-radius: 9999px;
   border: 3px solid var(--color-marca);
   background: #fff;
+  color: var(--color-noche);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -201,3 +202,17 @@ h3 {
 .trazo { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trazo 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards; animation-delay: var(--d, 0.6s); }
 @keyframes trazo { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .trazo { animation: none; stroke-dashoffset: 0; } }
+
+/* Modo ruta: el pin lleva el número de parada. */
+.mapin-marker[data-stop]:not([data-stop=""]) {
+  color: var(--color-noche);
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1;
+}
+.mapin-cluster[data-stops="true"] {
+  width: auto;
+  min-width: 38px;
+  padding: 0 8px;
+  font-size: 14px;
+}

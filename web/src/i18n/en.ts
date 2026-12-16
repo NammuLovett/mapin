@@ -123,7 +123,7 @@ export const en: Dictionary = {
     privacyLink: "the privacy policy",
     consentLegend: "Optional",
     consentLabel:
-      "I agree that Mapin may analyse my activity (which places I visit and when) to improve the app and produce statistics for destinations. I can withdraw this at any time.",
+      "I agree that Mapin may use my activity (which places I stamp, when, and what I like) to improve the app and make anonymous tourism statistics, which it may sell or give to city councils and tourist offices. Never with my identity. I can withdraw this at any time.",
     consentHelp: "If you leave it unticked, everything works the same.",
     continueWithout: "Continue without an account",
   },
@@ -132,7 +132,7 @@ export const en: Dictionary = {
     lead: "Stamps and progress always work. This is only about activity analysis.",
     profilingLabel: "Analyse my activity",
     profilingHelp:
-      "Which places you visit and when, to improve Mapin and build aggregated statistics for destinations. Your identity is never sold.",
+      "Which places you stamp, when, and what you like, to improve Mapin and make anonymous tourism statistics that may be sold or given to public bodies. Only groups of 10 people or more; never your identity.",
     on: "On",
     off: "Off",
     save: "Save",
@@ -148,7 +148,7 @@ export const en: Dictionary = {
   },
   privacy: {
     title: "Privacy policy",
-    updated: "Last updated: 12 December 2026",
+    updated: "Last updated: 15 December 2026",
     sections: [
       {
         title: "Who is responsible",
@@ -160,14 +160,16 @@ export const en: Dictionary = {
           "Stamps and progress: which places you stamped and when. Needed for the app to work (performance of the service you request).",
           "Email, only if you create an account: to sign you in and for account notices.",
           "Location: only at the moment you tap “I'm here!”, to check you are at the place. We don't store it continuously or track you in the background.",
-          "Activity analysis, only if you accept it separately: visit patterns to improve Mapin and to build aggregated, anonymous statistics for tourism destinations. You can withdraw it at any time without losing anything.",
+          "Likes (beaches, museums…) and routes you start and finish: to recommend places and keep your progress (performance of the service).",
+          "Activity analysis, only if you accept it separately (“Help your city”): your activity is added to that of many people to make anonymous tourism statistics (which places and neighbourhoods are visited, in which months and times of day, where people come from). With it on you may, if you want, tell us whether you live here or are visiting, where you're from and your age band. You can withdraw it at any time without losing anything, and those profile answers are deleted at once.",
+          "Card views: we count how many times each place's card is opened, without storing who opened it.",
         ],
       },
       {
         title: "Who we share it with",
         body: [
           "The providers that host Mapin (Supabase for the database and Vercel for the website), as processors.",
-          "Destinations only receive aggregated, anonymous data, never your identity.",
+          "Activity statistics may be sold or given to city councils, tourist offices and other public bodies. They only contain totals for groups of 10 people or more, with no name, email or exact times, and only from people who accepted. We never sell or share data about an individual.",
         ],
       },
       {
@@ -181,6 +183,8 @@ export const en: Dictionary = {
         body: [
           "You can access, correct, delete, restrict, object to and take away your data. You can delete your account and all your data further down this page.",
           "You can complain to the Spanish Data Protection Agency (aepd.es).",
+          "In “My account” you can download everything we keep about you and delete your account with all your data.",
+          "Accounts without an email that go unused for 12 months are deleted automatically.",
           "Mapin is for people aged 14 and over.",
         ],
       },

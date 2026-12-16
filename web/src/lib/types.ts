@@ -53,6 +53,29 @@ export interface Place {
   checkInRadius: number;
   startsAt: string | null;
   endsAt: string | null;
+  /** Foto con licencia libre (Wikimedia Commons). El crédito se enseña siempre junto a la foto. */
+  photo: Photo | null;
+  /** Cómo llegar: indicaciones en texto llano, sin inventar líneas de bus ni horarios. */
+  howTo: string | null;
+  /** De dónde sale cada dato del texto. */
+  sources: Source[];
+}
+
+export interface Photo {
+  /** Ruta en /public, p. ej. /img/lugares/banos-arabes.webp */
+  src: string;
+  alt: string;
+  author: string;
+  /** Nombre corto de la licencia: «CC BY-SA 4.0». */
+  license: string;
+  licenseUrl: string;
+  /** Página del archivo original en Commons. */
+  sourceUrl: string;
+}
+
+export interface Source {
+  label: string;
+  url: string;
 }
 
 export type CollectionKind = "neighborhood" | "theme" | "express" | "season";

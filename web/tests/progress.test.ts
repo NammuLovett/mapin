@@ -43,7 +43,10 @@ describe("computeProgress", () => {
       .slice(0, 3)
       .flatMap((c) => c.places);
     const reto = ceuta.collections.find((c) => c.kind !== "neighborhood")!.places;
-    const soloBarrios = computeProgress(ceuta, ci(...barrios), new Date("2026-12-01"));
+    // Con el catálogo actual, tres barrios ya completan alguna ruta o tema, así que
+    // para probar «sin reto» quitamos los retos del catálogo.
+    const sinRetos = { ...ceuta, collections: ceuta.collections.filter((c) => c.kind === "neighborhood") };
+    const soloBarrios = computeProgress(sinRetos, ci(...barrios), new Date("2026-12-01"));
     expect(soloBarrios.completedNeighborhoods).toBe(3);
     expect(soloBarrios.level.name).toBe("Explorador"); // falta el reto
     const p = computeProgress(ceuta, ci(...barrios, ...reto), new Date("2026-12-01"));
