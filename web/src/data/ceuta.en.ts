@@ -13,6 +13,7 @@ export const ceutaEn: CatalogTranslation = {
       tip: "Go at sunset and look at it from the bridge. Then have a Moroccan mint tea in the centre.",
       howTo: "3 minutes' walk from Plaza de África and 10 from the ferry terminal.",
       photoAlt: "The moat of the Royal Walls, with water between the stone walls",
+      more: "The oldest part dates from the year 962, though there were defences here since at least the 5th century. The Portuguese, who took Ceuta in 1415, started the walls you see today around 1540.\n\nAt either end there are two big bastions: La Coraza and La Bandera. The moat is filled with seawater, which is why you can sail it. The walls held out in the long siege that began in 1694 and wasn't lifted until 1720.\n\nThey have been a listed heritage site since 1985 and in 2007 were shortlisted for the 12 Treasures of Spain.",
     },
     "plaza-de-africa": {
       summary: "Ceuta's main square, between the cathedral and the sanctuary.",
@@ -20,6 +21,7 @@ export const ceutaEn: CatalogTranslation = {
         "Around it you have the cathedral, the sanctuary of the patron saint, the Assembly Palace (the town hall) and the Military Headquarters. In the middle, the monument to the fallen.",
       howTo: "It's the centre of everything. 11 minutes' walk from the ferry terminal.",
       photoAlt: "Street lamp and gardens in Plaza de África with buildings behind",
+      more: "The monolith in the middle remembers the Spanish soldiers who died in the African War (1859-1860). It's made of stone, neo-Gothic, 13 metres tall, and was unveiled on 4 May 1895. Underneath there's a crypt with the remains of some of those soldiers, but it can't be visited.",
     },
     "santuario-de-africa": {
       summary: "The sanctuary of Ceuta's patron saint, Our Lady of Africa.",
@@ -27,12 +29,14 @@ export const ceutaEn: CatalogTranslation = {
         "A baroque church with three naves on Plaza de África. Our Lady of Africa is the city's patron saint and people of other faiths visit her too. Her big day is 5 August.",
       howTo: "On Plaza de África, 11 minutes' walk from the ferry terminal.",
       photoAlt: "Yellow and white front of the sanctuary of Our Lady of Africa",
+      more: "The image of the Virgin arrived in Ceuta in 1418. It was sent by Prince Henry the Navigator of Portugal, with a letter: «I send you an image of the Virgin Mary, very dear to me».\n\nIn 1425 a small chapel was built to keep it. Today's sanctuary came out of the mid-18th-century works. Tradition gives her the titles of «Perpetual Mayor» and «Governor» of the city.",
     },
     catedral: {
       summary: "A cathedral built on the site of the old main mosque.",
       description: "Work began in 1686 and it took about 40 years to be consecrated. Saint Daniel, the city's patron, is venerated here.",
       howTo: "On Plaza de África, next to the sanctuary.",
       photoAlt: "Front of the Cathedral of the Assumption",
+      more: "Before the cathedral there was an Eastern Roman church here, and then the Great Mosque, enlarged several times. After the Portuguese conquest of 1415 the mosque became a church. By the late 17th century it was in ruins and a new one was built.\n\nIt was designed by Juan de Ochoa and mixes Baroque, Neoclassical and Renaissance. Inside there's a Baroque altarpiece, frescoes by Miguel Bernardini and a 15th-century Virgin brought from Portugal. The cathedral museum is next door.",
     },
     "museo-del-revellin": {
       summary: "Temporary exhibitions all year round on Paseo del Revellín. The perfect plan if it rains.",
@@ -46,6 +50,7 @@ export const ceutaEn: CatalogTranslation = {
         "The basilica dates from the late 4th or early 5th century. You'll also see an old necropolis, an area where fish was salted, and a walk through the city's history.",
       howTo: "4 minutes' walk from Plaza de África, towards the Revellín.",
       photoAlt: "Remains of walls and tombs of the basilica under a roof",
+      more: "The basilica had a single rectangular hall and two side aisles. The museum walks through Ceuta's history from prehistory to the Islamic period.\n\nOne room explains the fish-salting factories, the area's first business in Roman times. Another, the necropolis, shows a Roman sarcophagus and several tombs.",
     },
     "plaza-de-la-constitucion": {
       summary: "Locals call it «El Puente». Here you'll find a giant Hercules, the Trujillo building and the Central Market.",
@@ -61,6 +66,7 @@ export const ceutaEn: CatalogTranslation = {
       tip: "Look at it from the other side of the square to get the whole dragons in your photo.",
       howTo: "On Plaza de los Reyes, 12 minutes' walk from Plaza de África.",
       photoAlt: "Building with black dragons on the corners of the roof",
+      more: "Work started in 1897 and finished in 1905. Its architect, José María Cortina Pérez from Valencia, built it in an eclectic style.\n\nThe original dragons were taken down in 1925 and lost. The four you see now went up in November 2006 and were designed by Antonio Romero Vallejo.",
     },
     "banos-arabes": {
       summary: "A 12th-13th century hammam with its cold, warm and hot rooms.",
@@ -90,6 +96,7 @@ export const ceutaEn: CatalogTranslation = {
       description: "From Monte Hacho you get views over all of Ceuta and the Strait of Gibraltar.",
       howTo: "At the top of Monte Hacho, about 2.5 km from Plaza de África. Go up by car or taxi, or walk if you like hills.",
       photoAlt: "The fortress on the green top of Monte Hacho",
+      more: "Monte Hacho is 204 metres high. Some say it's one of the Pillars of Hercules, the African one, facing the Rock of Gibraltar. The other candidate is Jebel Musa, in Morocco.\n\nThe fortress was started by the Byzantines and extended by Arabs, Portuguese and Spaniards. Today the army uses it, so you see it from outside.",
     },
     "ermita-de-san-antonio": {
       summary: "A hermitage and viewpoint. Every 13 June it fills up for the pilgrimage.",
@@ -97,17 +104,20 @@ export const ceutaEn: CatalogTranslation = {
         "From the esplanade you can see the whole city. On 13 June, a local holiday, there's a mass, a procession through the pine woods and blessed bread rolls for everyone.",
       howTo: "On Monte Hacho, about 2.4 km from Plaza de África. Best by car or taxi.",
       photoAlt: "The white San Antonio hermitage among pine trees",
+      more: "The Portuguese built it in the 17th century. In the 1960s it was renovated and almost completely rebuilt.",
     },
     "castillo-del-desnarigado": {
       summary: "A 17th-century castle by the sea, with a military museum and views of the south bay.",
       description: "Inside there are rooms about the Engineers, Cavalry and Artillery.",
       howTo: "On the eastern tip of Monte Hacho, about 3 km from Plaza de África. Best by car or taxi.",
       photoAlt: "Monte Hacho coastline with the castle and lighthouse in the distance",
+      more: "The name comes from a Berber pirate called «the Noseless», who sailed these coasts around 1417. They say he had no nose, though nobody really knows why.\n\nToday's castle is from the 19th century, built on a 17th-century fort. It was restored in 1984 and is now the Military History Museum, with six rooms.",
     },
     "faro-de-punta-almina": {
       summary: "The lighthouse on the eastern tip. Africa on one side, Europe on the other.",
       howTo: "On the eastern tip of Monte Hacho, about 3.5 km from Plaza de África. Best by car or taxi.",
       photoAlt: "White Punta Almina lighthouse among the bushes",
+      more: "The tower was built in 1851 and the lighthouse was first lit on 1 December 1855. It's 16 metres tall, but because it sits high on the hill its light shines from about 148 metres above the sea and reaches 22 nautical miles.\n\nIt cost 462,000 reales, partly paid by the Dukes of Montpensier, who pushed for it.",
     },
     "playa-del-sarchal": {
       summary: "A pebble cove at the foot of Monte Hacho, on the south bay.",
@@ -119,12 +129,14 @@ export const ceutaEn: CatalogTranslation = {
       description: "Arriving by sea, you're greeted by the Hercules on the Poniente pier, by Ginés Serrán, pushing the pillars apart.",
       howTo: "Plaza de África is 11 minutes' walk away: follow the coast east.",
       photoAlt: "Avenue with palm trees by the port and the Hercules sculpture",
+      more: "Ceuta's name comes from the Latin «Septem Fratres», the seven brothers, after the seven hills around the city. It became Septem, then Sebta and finally Ceuta.\n\nPeople from Ceuta are nicknamed caballas, like the fish (mackerel). And look at the city flag: it's the same as Lisbon's, a reminder of the Portuguese centuries.",
     },
     "parque-maritimo": {
       summary: "Saltwater pools next to the city walls.",
       description: "Designed by César Manrique: seawater pools, palm trees, waterfalls and sun loungers facing the Mediterranean.",
       howTo: "12 minutes' walk from Plaza de África, on the north bay side.",
       photoAlt: "Pools and palm trees of the Parque Marítimo by the sea",
+      more: "It covers about 56,000 square metres and has three saltwater lakes filtered straight from the sea. In summer you can swim in them.\n\nIn the middle there's a building that imitates the Royal Walls and the San Felipe moat, with a casino, a restaurant and a nightclub. It opened in 1995, almost three years after César Manrique died, and there's an exhibition about him inside.",
     },
     "playa-la-ribera": {
       summary: "A city beach a short walk from the walls.",
@@ -171,6 +183,7 @@ export const ceutaEn: CatalogTranslation = {
       tip: "Come at sunset: the Dead Woman's silhouette stands out against the light.",
       howTo: "About 6 km from the centre along the north coast road. Best by car or taxi.",
       photoAlt: "Mountains forming the silhouette of the Dead Woman above the sea",
+      more: "The mountain that draws the silhouette is Jebel Musa, in Morocco. It's 842 metres high and about 22 km from Ceuta. Seen from Benzú it looks like a woman lying on her back: hence the name.\n\nLegend says Hercules split a mountain in two: one half is the Rock of Gibraltar, the other is Jebel Musa. In spring and autumn lots of birds cross the Strait here, like raptors, cranes and storks.",
     },
     "te-moruno": {
       summary: "With fresh mint and nice and sweet. Any place that serves it counts.",

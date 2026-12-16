@@ -57,6 +57,8 @@ export interface Place {
   photo: Photo | null;
   /** Cómo llegar: indicaciones en texto llano, sin inventar líneas de bus ni horarios. */
   howTo: string | null;
+  /** «Ver más»: historia, curiosidades y consejos. Párrafos separados por una línea en blanco. */
+  more: string | null;
   /** De dónde sale cada dato del texto. */
   sources: Source[];
 }
