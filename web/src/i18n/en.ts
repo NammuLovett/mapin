@@ -123,7 +123,7 @@ export const en: Dictionary = {
     privacyLink: "the privacy policy",
     consentLegend: "Optional",
     consentLabel:
-      "I agree that Mapin may use my activity (which places I stamp, when, and what I like) to improve the app and make anonymous tourism statistics, which it may sell or give to city councils and tourist offices. Never with my identity. I can withdraw this at any time.",
+      "I want to help my city: Mapin may use my visits anonymously to improve the app and make tourism statistics it shares with city councils and tourist offices. They never know who I am and I can turn it off any time.",
     consentHelp: "If you leave it unticked, everything works the same.",
     continueWithout: "Continue without an account",
   },
@@ -132,7 +132,7 @@ export const en: Dictionary = {
     lead: "Stamps and progress always work. This is only about activity analysis.",
     profilingLabel: "Analyse my activity",
     profilingHelp:
-      "Which places you stamp, when, and what you like, to improve Mapin and make anonymous tourism statistics that may be sold or given to public bodies. Only groups of 10 people or more; never your identity.",
+      "Your visits, anonymously, to improve Mapin and make tourism statistics we share with city councils and tourist offices. Only groups of 10 people or more; they never know who you are.",
     on: "On",
     off: "Off",
     save: "Save",
@@ -148,7 +148,7 @@ export const en: Dictionary = {
   },
   privacy: {
     title: "Privacy policy",
-    updated: "Last updated: 15 December 2026",
+    updated: "Last updated: 16 December 2026",
     sections: [
       {
         title: "Who is responsible",
@@ -169,7 +169,7 @@ export const en: Dictionary = {
         title: "Who we share it with",
         body: [
           "The providers that host Mapin (Supabase for the database and Vercel for the website), as processors.",
-          "Activity statistics may be sold or given to city councils, tourist offices and other public bodies. They only contain totals for groups of 10 people or more, with no name, email or exact times, and only from people who accepted. We never sell or share data about an individual.",
+          "Activity statistics are shared with city councils, tourist offices and other public bodies, which may pay Mapin for preparing them. They only contain totals for groups of 10 people or more, with no name, email or exact times, and only from people who accepted. We never sell or share data about an individual.",
         ],
       },
       {
