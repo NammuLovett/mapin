@@ -6,13 +6,15 @@ import { Stamp, StampSlot } from "./stamp";
 import { RegularsSection, SeriesSection, TimelineSection } from "./chronology";
 import { shortName } from "@/lib/stamp-name";
 import { useAppText } from "@/i18n/app";
+import { isRoute } from "@/lib/route";
 
 export function Cartilla() {
   const { catalog, progress, visited } = usePassport();
   const t = useAppText();
   const levels = [...catalog.levels].sort((a, b) => a.rank - b.rank);
   const hoods = progress.collections.filter((c) => c.collection.kind === "neighborhood");
-  const retos = progress.collections.filter((c) => c.collection.kind !== "neighborhood");
+  const routes = progress.collections.filter((c) => isRoute(c.collection));
+  const retos = progress.collections.filter((c) => c.collection.kind !== "neighborhood" && !isRoute(c.collection));
   const hoodsDone = hoods.filter((h) => h.complete).length;
   const pct = progress.totalStamps ? Math.round((progress.stamps / progress.totalStamps) * 100) : 0;
 
@@ -69,6 +71,7 @@ export function Cartilla() {
 
         <div className="flex flex-col">
           <Group title={t.stamps.hoods} lead={t.stamps.hoodsLead} items={hoods} />
+          {routes.length > 0 && <Group title={t.stamps.routes} lead={t.stamps.routesLead} items={routes} medal />}
           {retos.length > 0 && <Group title={t.stamps.challenges} lead={t.stamps.challengesLead} items={retos} />}
           <SeriesSection />
           <RegularsSection />
@@ -78,7 +81,18 @@ export function Cartilla() {
     </main>
   );
 
-  function Group({ title, lead, items }: { title: string; lead: string; items: typeof progress.collections }) {
+  function Group({
+    title,
+    lead,
+    items,
+    medal = false,
+  }: {
+    title: string;
+    lead: string;
+    items: typeof progress.collections;
+    /** Rutas: sello especial al completarla. */
+    medal?: boolean;
+  }) {
     return (
       <section className="px-5 pt-6 lg:px-0 lg:pt-0 lg:pb-8" aria-label={title}>
         <h2 className="text-[26px] font-black text-noche">{title}</h2>
@@ -90,8 +104,19 @@ export function Cartilla() {
               aria-labelledby={`col-${collection.slug}`}
               className="border-b border-gris-claro py-6 last:border-0 lg:mt-4 lg:rounded-2xl lg:border-0 lg:bg-white lg:px-6 lg:shadow-[0_12px_40px_-24px_rgb(41_50_65/0.5)]"
             >
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 id={`col-${collection.slug}`} className="text-[21px] leading-tight font-extrabold text-noche">
+              <div className={`flex justify-between gap-3 ${medal ? "items-center" : "items-baseline"}`}>
+                {medal &&
+                  (complete ? (
+                    <Stamp
+                      ring={t.stamps.routeRing}
+                      center={collection.name.replace(/^Ruta (de (la |las |los )?)?/i, "").replace(/ route$/i, "")}
+                      seed={"ruta-" + collection.slug}
+                      className="w-20 shrink-0"
+                    />
+                  ) : (
+                    <StampSlot label="" className="w-20 shrink-0" />
+                  ))}
+                <h3 id={`col-${collection.slug}`} className="flex-1 text-[21px] leading-tight font-extrabold text-noche">
                   {collection.name}
                 </h3>
                 <span

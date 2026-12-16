@@ -53,3 +53,10 @@ coche o taxi»: no se nombran líneas de autobús porque no se han podido confir
 - El Hércules de la Plaza de la Constitución: El Faro habló de estudiar su traslado al puerto deportivo.
 - Ideas para más adelante: Puerta Califal (solo visitas guiadas), Museo de la Legión, Mercado Central como
   sitio propio, Mezquita de Sidi Embarek, Diwali y Janucá como eventos, kayak por el foso.
+
+## Rutas temáticas (16-12-2026)
+
+- **Ruta de la historia**: sitios ya documentados arriba, ordenados para ir andando del oeste al este.
+- **Ruta de las leyendas**: Hércules separando los continentes (Turespaña, Ceuta cultura y mar); Atlas y las columnas Calpe y Abyla ([El Faro de Ceuta, 2023](https://elfarodeceuta.es/leyendas-miticas-arabes-ceuta/)); Calipso convertida en piedra en la Mujer Muerta ([El Faro de Ceuta, 2019](https://elfarodeceuta.es/bucear-isla-ogigia)); el pirata Desnarigado y los dragones perdidos en 1925 (fuentes en sus fichas).
+- **Fantasmas**: no he encontrado historias de fantasmas de Ceuta en fuentes fiables. Hay un free tour de «misterios y leyendas» (Civitatis) que pasa por la Casa de los Dragones, un antiguo templo masón y un hospital abandonado, pero no cuenta las historias. Pendiente: recogerlas de gente de Ceuta.
+- **Vuelta al Hacho** (deporte): «darle la vuelta al Hacho» es costumbre local ([El Faro de Ceuta, 2022](https://elfarodeceuta.es/darle-vuelta-monte-hacho/)). Paradas = sitios del catálogo; la distancia la calcula la app (línea recta + 30 %). Pendiente: senderos de García Aldave con track GPS de una fuente oficial.

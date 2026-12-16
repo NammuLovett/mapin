@@ -98,7 +98,13 @@ export interface Collection {
   kind: CollectionKind;
   color: string;
   places: string[]; // slugs
+  /** Solo rutas: tema para la etiqueta de la tarjeta (historia, leyendas…). */
+  theme?: RouteTheme | null;
+  /** Solo rutas: de qué va, en una o dos frases. */
+  intro?: string | null;
 }
+
+export type RouteTheme = "clasica" | "historia" | "leyendas" | "museos" | "playas" | "deporte";
 
 export interface Level {
   rank: number;
