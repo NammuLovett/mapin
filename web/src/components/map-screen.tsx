@@ -16,6 +16,8 @@ import { pickForNow } from "@/lib/recommend";
 import { useLocalFlag } from "@/lib/use-local-flag";
 import { useAppLang, useAppText } from "@/i18n/app";
 import type { WeatherNow } from "@/lib/weather";
+import type { SeaNow } from "@/lib/sea";
+import type { CoastNow } from "@/lib/coast";
 import { WeatherCard } from "./weather-card";
 import { CheckInButton } from "./check-in-button";
 import { PlaceVisits } from "./place-visits";
@@ -70,11 +72,16 @@ function useAfterLoad() {
  */
 export function MapScreen({
   weather,
+  sea = null,
+  coast = null,
   initialPlace = null,
   initialHood = null,
   initialRoute = null,
 }: {
   weather: WeatherNow | null;
+  /** Estado del mar de la playa de referencia (AEMET playas). */
+  sea?: SeaNow | null;
+  coast?: CoastNow | null;
   /** `?lugar=` y `?barrio=` leídos en el servidor, para que el panel llegue ya pintado en el HTML. */
   initialPlace?: string | null;
   initialHood?: string | null;
@@ -323,6 +330,8 @@ export function MapScreen({
           {!place && !route && (
             <WeatherCard
               weather={weather}
+              sea={sea}
+              coast={coast}
               places={catalog.places}
               city={catalog.city.name}
             />

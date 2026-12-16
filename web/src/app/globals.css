@@ -216,3 +216,13 @@ h3 {
   padding: 0 8px;
   font-size: 14px;
 }
+
+/* «Ahora en Ceuta» (pantalla): cada diapositiva entra con un fundido; también con movimiento reducido. */
+@keyframes now-fade {
+  from {
+    opacity: 0;
+  }
+}
+.now-fade {
+  animation: now-fade 600ms var(--ease-out);
+}
