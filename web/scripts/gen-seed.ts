@@ -30,10 +30,10 @@ for (const p of ceuta.places) {
     : "null";
   const loc = p.location ? `st_setsrid(st_makepoint(${p.location.lng}, ${p.location.lat}), 4326)::geography` : "null";
   out.push(
-    `insert into public.places (city_id, neighborhood_id, slug, kind, status, name, summary, description, tip_text, tip_author, location, indoor, best_with_wind, check_in_radius, starts_at, ends_at, photo, how_to, sources) values (` +
+    `insert into public.places (city_id, neighborhood_id, slug, kind, status, name, summary, description, tip_text, tip_author, location, indoor, best_with_wind, check_in_radius, starts_at, ends_at, venue, hours, photo, how_to, sources) values (` +
       [
         cityId, hood, q(p.slug), q(p.kind), q(p.status), q(p.name), q(p.summary), q(p.description),
-        q(p.tip?.text), q(p.tip?.author), loc, p.indoor, q(p.bestWithWind), p.checkInRadius, q(p.startsAt), q(p.endsAt),
+        q(p.tip?.text), q(p.tip?.author), loc, p.indoor, q(p.bestWithWind), p.checkInRadius, q(p.startsAt), q(p.endsAt), q(p.venue), q(p.hours),
         p.photo ? `${q(JSON.stringify(p.photo))}::jsonb` : "null", q(p.howTo), `${q(JSON.stringify(p.sources))}::jsonb`,
       ].join(", ") +
       ");",

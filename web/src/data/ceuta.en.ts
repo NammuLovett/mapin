@@ -1,4 +1,5 @@
 import type { CatalogTranslation } from "@/lib/catalog-i18n";
+import { eventosCeutaEn } from "./ceuta-eventos";
 
 /**
  * Textos en inglés del catálogo de Ceuta. Los nombres propios (Murallas Reales, Monte Hacho…) no se traducen.
@@ -209,7 +210,7 @@ export const ceutaEn: CatalogTranslation = {
       summary: "The patron saint goes out into the streets: flower offering on 4 August and procession on the 5th.",
       howTo: "It all happens around the sanctuary, on Plaza de África.",
     },
-    "evento-ejemplo-revellin": { summary: "A made-up event to test the agenda with check-in." },
+    ...eventosCeutaEn,
   },
   neighborhoods: { centro: "Centre", "puerto": "Port and La Ribera", "campo-exterior": "Outer area" },
   categories: {
@@ -234,6 +235,7 @@ export const ceutaEn: CatalogTranslation = {
     "cuatro-culturas": "The four cultures",
     "ruta-museos": "Museum route",
     "ruta-playas": "Beach route",
+    "navidad-2026": "Christmas in Ceuta 2026",
   },
   levels: {
     1: { name: "Tourist", rule: "Your first stamp", unlocks: "See the map, check in and save places to visit" },

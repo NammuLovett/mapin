@@ -10,7 +10,7 @@ import type { Locale } from "./config";
  * Los nombres y descripciones de los sitios vienen del catálogo y de momento están en español.
  */
 const es = {
-  nav: { label: "Principal", map: "Mapa", stamps: "Mis sellos", account: "Cuenta", home: "Mapin, ir a la portada", skip: "Saltar al contenido", lang: "English", langLabel: "Cambiar a inglés" },
+  nav: { label: "Principal", map: "Mapa", stamps: "Mis sellos", account: "Cuenta", agenda: "Agenda", home: "Mapin, ir a la portada", skip: "Saltar al contenido", lang: "English", langLabel: "Cambiar a inglés" },
   level: { youAre: "Eres", stamps: "sellos", next: "Siguiente:", stampsSr: "sellos, ver mis sellos" },
   map: {
     title: "Mapa de",
@@ -183,6 +183,26 @@ const es = {
     source: "Fuente: AEMET",
     sample: "Datos de ejemplo: falta conectar AEMET. Fuente: AEMET",
   },
+  events: {
+    weekTitle: (city: string) => `Esta semana en ${city}`,
+    weekLead: "Los eventos solo se sellan mientras duran y estando allí.",
+    live: "En marcha",
+    until: (d: string) => `hasta el ${d}`,
+    all: "Ver toda la agenda",
+    none: "Esta semana no tenemos nada apuntado. Mira la agenda completa.",
+    agendaTitle: (city: string) => `Agenda de ${city}`,
+    agendaLead: "Ferias, conciertos y fiestas mientras duran. Si vas, te llevas su sello.",
+    empty: "No hay eventos apuntados ahora mismo.",
+    where: "Dónde",
+    when: "Cuándo",
+    hours: "Hora",
+    eventStamp: "Sello de evento",
+    eventStampLead: "Solo se puede sellar mientras está en marcha, estando allí.",
+    notLiveYet: "Aún no ha empezado: vuelve ese día para sellarlo.",
+    over: "Este evento ya terminó.",
+    source: "Fuente",
+    seeOnMap: "Ver en el mapa",
+  },
   reasons: {
     event: "Hoy hay evento aquí.",
     rain: "Hoy llueve: plan a cubierto.",
@@ -196,7 +216,7 @@ const es = {
 export type AppText = typeof es;
 
 const en: AppText = {
-  nav: { label: "Main", map: "Map", stamps: "My stamps", account: "Account", home: "Mapin, go to the home page", skip: "Skip to content", lang: "Español", langLabel: "Switch to Spanish" },
+  nav: { label: "Main", map: "Map", stamps: "My stamps", account: "Account", agenda: "What's on", home: "Mapin, go to the home page", skip: "Skip to content", lang: "Español", langLabel: "Switch to Spanish" },
   level: { youAre: "You are", stamps: "stamps", next: "Next:", stampsSr: "stamps, see my stamps" },
   map: {
     title: "Map of",
@@ -368,6 +388,26 @@ const en: AppText = {
     beach: (w) => `With the ${w} wind, today's beach:`,
     source: "Source: AEMET",
     sample: "Sample data: AEMET isn't connected yet. Source: AEMET",
+  },
+  events: {
+    weekTitle: (city: string) => `This week in ${city}`,
+    weekLead: "Events can only be stamped while they're on and you're there.",
+    live: "On now",
+    until: (d: string) => `until ${d}`,
+    all: "See the full agenda",
+    none: "Nothing on our list this week. Check the full agenda.",
+    agendaTitle: (city: string) => `What's on in ${city}`,
+    agendaLead: "Fairs, concerts and festivities while they last. Go and you get their stamp.",
+    empty: "No events on our list right now.",
+    where: "Where",
+    when: "When",
+    hours: "Time",
+    eventStamp: "Event stamp",
+    eventStampLead: "You can only stamp it while it's on, and you're there.",
+    notLiveYet: "It hasn't started yet: come back on the day to stamp it.",
+    over: "This event is over.",
+    source: "Source",
+    seeOnMap: "See on the map",
   },
   reasons: {
     event: "There's an event here today.",

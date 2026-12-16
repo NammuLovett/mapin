@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckInButton } from "@/components/check-in-button";
+import { EventFacts } from "@/components/events-week";
 import { PlacePhoto } from "@/components/place-photo";
 import { PlaceViewCounter } from "@/components/place-view-counter";
 import { AppT } from "@/i18n/app-t";
@@ -55,6 +56,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
         <div className="flex flex-col gap-5">
         {place.photo && <PlacePhoto slug={place.slug} photo={place.photo} />}
         <p className="text-[19px] leading-relaxed"><CatalogT slug={place.slug} field="summary" fallback={place.summary} /></p>
+        <EventFacts place={place} />
         {place.description && <p className="text-[17px] leading-relaxed text-gris"><CatalogT slug={place.slug} field="description" fallback={place.description} /></p>}
         {inCollection && (
           <p className="text-[16px]">

@@ -16,7 +16,7 @@ describe("computeProgress", () => {
   });
 
   it("no cuenta eventos como sellos de la cartilla", () => {
-    const p = computeProgress(ceuta, ci("evento-ejemplo-revellin"));
+    const p = computeProgress(ceuta, ci("mercadillo-navideno-2026"));
     expect(p.stamps).toBe(0);
   });
 

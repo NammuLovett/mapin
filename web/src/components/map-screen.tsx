@@ -21,6 +21,8 @@ import { CheckInButton } from "./check-in-button";
 import { usePassport } from "./passport-provider";
 import { RoutePanel, RoutesCard } from "./route-panel";
 import { buildRoute, isRoute } from "@/lib/route";
+import { eventState } from "@/lib/agenda";
+import { EventFacts, EventsWeek } from "./events-week";
 
 function MapLoading() {
   const t = useAppText();
@@ -140,10 +142,13 @@ export function MapScreen({
         (p) =>
           p.location &&
           p.status === "published" &&
+          // Los eventos salen en el mapa mientras duran y la semana antes; sin reloj (HTML estático), no.
+          (p.kind !== "event" ||
+            (!!now && ["live", "soon"].includes(eventState(p, now)))) &&
           (!filterCol || filterCol.places.includes(p.slug)) &&
           (!group || routeCol || inGroup(p, group)),
       ),
-    [catalog, filterCol, group, routeCol],
+    [catalog, filterCol, group, routeCol, now],
   );
   const place = catalog.places.find((p) => p.slug === selected) ?? null;
   const placeHood = place
@@ -401,7 +406,8 @@ export function MapScreen({
                   </svg>
                 </button>
               </div>
-              {!visited.has(place.slug) && place.kind !== "custom" && (
+              <EventFacts place={place} />
+              {!visited.has(place.slug) && place.kind !== "custom" && place.kind !== "event" && (
                 <p className="rounded-md bg-menta px-3 py-2 text-[14px] leading-snug text-noche">
                   {t.map.howToStamp}
                 </p>
@@ -422,6 +428,15 @@ export function MapScreen({
             />
           ) : (
             <>
+              {!hoodCol && !group && (
+                <EventsWeek
+                  places={catalog.places}
+                  city={catalog.city.name}
+                  now={now}
+                  visited={visited}
+                  onSelect={select}
+                />
+              )}
               {!hoodCol && (
                 <RoutesCard
                   routes={routes}
@@ -493,7 +508,10 @@ export function MapScreen({
                         : catalog.places
                             .filter(
                               (p) =>
-                                p.status === "published" && inGroup(p, group!),
+                                p.status === "published" &&
+                                inGroup(p, group!) &&
+                                (p.kind !== "event" ||
+                                  (!!now && eventState(p, now) !== "past")),
                             )
                             .map((p) => p.slug)
                       )

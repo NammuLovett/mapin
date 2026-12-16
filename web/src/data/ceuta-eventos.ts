@@ -1,0 +1,290 @@
+import type { CatalogTranslation } from "@/lib/catalog-i18n";
+import type { Collection, Place, Source } from "@/lib/types";
+
+/**
+ * Agenda de Ceuta: eventos con fecha. Cada uno está «en marcha» entre startsAt y endsAt (hora de Ceuta)
+ * y solo entonces se puede sellar, estando allí por GPS.
+ *
+ * Programa de Navidad 2026/2027 tal y como lo publicaron El Faro de Ceuta y Ceuta TV el 27-11-2026
+ * (consultado el 16-12-2026). Reglas:
+ *  - Solo se copian fechas, horas y lugares que vienen en la fuente. Sin hora de fin publicada, el evento
+ *    se da por activo hasta las 23:59 de ese día y se enseña solo la hora de inicio.
+ *  - Si las dos fuentes no coinciden en el sitio (charanga del 21, música clásica del 22), el acto se deja fuera.
+ *  - Coordenadas de categorías y fotos de Wikimedia Commons y de OpenStreetMap (Mapcarta). La plaza
+ *    Nelson Mandela es la plaza del Revellín (El Faro de Ceuta), junto al museo.
+ */
+
+const SRC = {
+  faro: {
+    label: "El Faro de Ceuta: guía de la Navidad 2026/2027",
+    url: "https://elfarodeceuta.es/actualidad/guia-navidad-ceuta-2026-2027-actos-horas-lugares/",
+  },
+  ceutatv: {
+    label: "Ceuta TV: agenda de Navidad 2026",
+    url: "https://www.ceutatv.com/sociedad/agenda-navidad-2026-ceuta-fechas-horarios-todo-que-puedes-perder/20261127101504262266.html",
+  },
+  alumbrado: {
+    label: "Ceuta TV: el alumbrado se inaugura el 20 de noviembre",
+    url: "https://www.ceutatv.com/sociedad/alumbrado-navideno-inaugurara-viernes-paseo-revellin/20261117134930261041.html",
+  },
+  tenors: {
+    label: "Teleceuta: The Maravillosos Tenors, 27 de diciembre",
+    url: "https://teleceuta.com/the-maravillosos-tenors-actuan-en-el-teatro-auditorio-del-revellin-el-27-de-diciembre/",
+  },
+  mundoArte: {
+    label: "Teleceuta: concierto navideño de Mundo ARTE",
+    url: "https://teleceuta.com/mundo-arte-llevara-a-cabo-su-concierto-navideno-el-19-de-diciembre/",
+  },
+} satisfies Record<string, Source>;
+
+const NAVIDAD = [SRC.faro, SRC.ceutatv];
+
+/** Sitios donde pasan las cosas. */
+const V = {
+  revellinPaseo: { venue: "Paseo del Revellín", location: { lat: 35.887808, lng: -5.311732 } },
+  mandela: { venue: "Plaza Nelson Mandela (plaza del Revellín)", location: { lat: 35.88742, lng: -5.31093 } },
+  espana: { venue: "Plaza de España", location: { lat: 35.886825, lng: -5.310001 } },
+  auditorio: { venue: "Teatro Auditorio del Revellín", location: { lat: 35.887596, lng: -5.311143 } },
+  sanFrancisco: { venue: "Iglesia de San Francisco", location: { lat: 35.886944, lng: -5.308889 } },
+  africa: { venue: "Plaza de África", location: { lat: 35.888455, lng: -5.316678 } },
+  juanCarlos: { venue: "Parque Juan Carlos I", location: { lat: 35.891205, lng: -5.305213 } },
+  reyes: { venue: "Plaza de los Reyes", location: { lat: 35.887385, lng: -5.308299 } },
+  palmeras: { venue: "Paseo de las Palmeras", location: { lat: 35.888819, lng: -5.31483 } },
+};
+
+const ev = (
+  p: Partial<Place> & Pick<Place, "slug" | "name" | "summary" | "startsAt" | "endsAt" | "venue" | "location">,
+): Place => ({
+  kind: "event",
+  status: "published",
+  neighborhood: "centro",
+  categories: ["evento"],
+  description: "",
+  tip: null,
+  indoor: false,
+  bestWithWind: null,
+  checkInRadius: 120,
+  hours: null,
+  photo: null,
+  howTo: null,
+  sources: NAVIDAD,
+  ...p,
+});
+
+export const eventosCeuta: Place[] = [
+  ev({
+    slug: "alumbrado-navidad-2026",
+    name: "Alumbrado de Navidad",
+    ...V.revellinPaseo,
+    summary: "Las luces de Navidad, del Paseo del Revellín a la plaza de los Reyes. Este año también en Hadú.",
+    description:
+      "Se encendieron el viernes 20 de noviembre. La Ciudad no ha publicado cuándo se apagan: aquí lo dejamos activo hasta Reyes.",
+    startsAt: "2026-11-20T20:30:00+01:00",
+    endsAt: "2027-01-06T23:59:00+01:00",
+    checkInRadius: 200,
+    sources: [SRC.alumbrado],
+  }),
+  ev({
+    slug: "mercadillo-navideno-2026",
+    name: "Mercadillo navideño",
+    ...V.mandela,
+    summary: "Puestos de Navidad en la plaza del Revellín, del 11 al 20 de diciembre.",
+    description: "Abre todas las tardes de 17:00 a 21:00.",
+    startsAt: "2026-12-11T17:00:00+01:00",
+    endsAt: "2026-12-20T21:00:00+01:00",
+    hours: "17:00–21:00",
+  }),
+  ev({
+    slug: "zambomba-jovenes-2026",
+    name: "Zambomba joven",
+    ...V.mandela,
+    summary: "Zambomba con gente joven en la plaza del Revellín.",
+    description: "El Faro la llama «de jóvenes flamencos» y Ceuta TV «de jóvenes gitanos»: es la misma, el 16 a las 20:00.",
+    startsAt: "2026-12-16T20:00:00+01:00",
+    endsAt: "2026-12-16T23:59:00+01:00",
+    hours: "20:00",
+  }),
+  ev({
+    slug: "zambomba-rociera-2026",
+    name: "Zambomba rociera",
+    ...V.espana,
+    summary: "Villancicos con aire rociero en la plaza de España.",
+    startsAt: "2026-12-17T20:00:00+01:00",
+    endsAt: "2026-12-17T23:59:00+01:00",
+    hours: "20:00",
+  }),
+  ev({
+    slug: "concierto-banda-ciudad-2026",
+    name: "Concierto de Navidad de la Banda Ciudad de Ceuta",
+    ...V.espana,
+    summary: "La banda de la ciudad toca la Navidad en la calle.",
+    startsAt: "2026-12-18T20:00:00+01:00",
+    endsAt: "2026-12-18T23:59:00+01:00",
+    hours: "20:00",
+  }),
+  ev({
+    slug: "pista-de-hielo-2026",
+    name: "Pista de hielo",
+    ...V.juanCarlos,
+    summary: "Patinar sobre hielo en Ceuta, del 18 de diciembre al 10 de enero.",
+    description: "El programa no da el horario de la pista.",
+    startsAt: "2026-12-18T00:00:00+01:00",
+    endsAt: "2027-01-10T23:59:00+01:00",
+    checkInRadius: 150,
+  }),
+  ev({
+    slug: "concierto-mundo-arte-2026",
+    name: "Concierto de Navidad de Mundo ARTE",
+    ...V.auditorio,
+    summary: "Niños y jóvenes de Mundo ARTE en el teatro del Revellín. Entrada: 3 €.",
+    startsAt: "2026-12-19T18:00:00+01:00",
+    endsAt: "2026-12-19T23:59:00+01:00",
+    hours: "18:00",
+    indoor: true,
+    sources: [SRC.mundoArte],
+  }),
+  ev({
+    slug: "concierto-san-francisco-2026",
+    name: "Concierto de Navidad en San Francisco",
+    ...V.sanFrancisco,
+    summary: "Concierto navideño dentro de la iglesia, con dos pases.",
+    startsAt: "2026-12-19T18:30:00+01:00",
+    endsAt: "2026-12-19T23:59:00+01:00",
+    hours: "18:30 · 21:00",
+    indoor: true,
+  }),
+  ev({
+    slug: "belen-viviente-2026",
+    name: "Belén viviente",
+    ...V.africa,
+    summary: "El belén en persona, en la plaza de África.",
+    startsAt: "2026-12-19T18:30:00+01:00",
+    endsAt: "2026-12-19T21:00:00+01:00",
+    hours: "18:30–21:00",
+  }),
+  ev({
+    slug: "drones-navidad-2026",
+    name: "Espectáculo de drones navideños",
+    ...V.juanCarlos,
+    summary: "Figuras de luz en el cielo, hechas con drones.",
+    startsAt: "2026-12-20T21:00:00+01:00",
+    endsAt: "2026-12-20T23:59:00+01:00",
+    hours: "21:00",
+    checkInRadius: 250,
+  }),
+  ev({
+    slug: "casa-santa-claus-2026",
+    name: "Casa de Santa Claus",
+    ...V.reyes,
+    summary: "Para los más pequeños: Santa Claus recibe en la plaza de los Reyes, del 21 al 23.",
+    startsAt: "2026-12-21T18:00:00+01:00",
+    endsAt: "2026-12-23T21:00:00+01:00",
+    hours: "18:00–21:00",
+  }),
+  ev({
+    slug: "musica-clasica-navidad-2026",
+    name: "Música de Navidad clásica",
+    ...V.reyes,
+    summary: "Villancicos de los de siempre, en clásico, en la plaza de los Reyes.",
+    startsAt: "2026-12-23T20:00:00+01:00",
+    endsAt: "2026-12-23T23:59:00+01:00",
+    hours: "20:00",
+  }),
+  ev({
+    slug: "maravillosos-tenors-2026",
+    name: "The Maravillosos Tenors",
+    ...V.auditorio,
+    summary: "Cuatro voces entre la lírica y el pop cantan villancicos. Entrada: 10 €.",
+    startsAt: "2026-12-27T19:30:00+01:00",
+    endsAt: "2026-12-27T23:59:00+01:00",
+    hours: "19:30",
+    indoor: true,
+    sources: [SRC.tenors],
+  }),
+  ev({
+    slug: "concierto-ano-nuevo-2027",
+    name: "Concierto de Año Nuevo",
+    ...V.auditorio,
+    summary: "El concierto navideño de la Asociación Amigos de la Música.",
+    startsAt: "2027-01-02T19:30:00+01:00",
+    endsAt: "2027-01-02T23:59:00+01:00",
+    hours: "19:30",
+    indoor: true,
+  }),
+  ev({
+    slug: "heraldo-real-2027",
+    name: "Heraldo Real",
+    ...V.reyes,
+    summary: "El mensajero de los Reyes va de la plaza de los Reyes a la plaza de África.",
+    howTo: "Sale de la plaza de los Reyes y llega a la plaza de África.",
+    startsAt: "2027-01-03T19:00:00+01:00",
+    endsAt: "2027-01-03T23:59:00+01:00",
+    hours: "19:00",
+    checkInRadius: 400,
+  }),
+  ev({
+    slug: "cabalgata-reyes-2027",
+    name: "Cabalgata de Reyes",
+    ...V.palmeras,
+    venue: "De la Maestranza al Paseo de las Palmeras",
+    summary: "La gran cabalgata: sale de la Maestranza y acaba en el Paseo de las Palmeras.",
+    description: "El sello se consigue cerca del final del recorrido, en el Paseo de las Palmeras.",
+    startsAt: "2027-01-05T19:00:00+01:00",
+    endsAt: "2027-01-05T23:59:00+01:00",
+    hours: "19:00",
+    checkInRadius: 400,
+  }),
+];
+
+/** Colección de temporada: cuenta como reto, igual que las temáticas y las rutas. */
+export const navidad2026: Collection = {
+  slug: "navidad-2026",
+  name: "Navidad en Ceuta 2026",
+  kind: "season",
+  color: "#ED3A3A",
+  places: [
+    "alumbrado-navidad-2026",
+    "mercadillo-navideno-2026",
+    "pista-de-hielo-2026",
+    "belen-viviente-2026",
+    "cabalgata-reyes-2027",
+  ],
+};
+
+export const eventosCeutaEn: CatalogTranslation["places"] = {
+  "alumbrado-navidad-2026": {
+    summary: "The Christmas lights, from Paseo del Revellín to Plaza de los Reyes. Hadú has its own this year.",
+    description:
+      "They were switched on on Friday 20 November. The city hasn't said when they go off: we keep them live here until Three Kings Day.",
+  },
+  "mercadillo-navideno-2026": {
+    summary: "Christmas stalls on the Revellín square, 11 to 20 December.",
+    description: "Open every afternoon from 17:00 to 21:00.",
+  },
+  "zambomba-jovenes-2026": {
+    summary: "A zambomba (Christmas carols with friction drums) by young people on the Revellín square.",
+    description: "Local papers call it two slightly different names, but it's the same one: the 16th at 20:00.",
+  },
+  "zambomba-rociera-2026": { summary: "Christmas carols with a rociero (Andalusian pilgrimage) feel on Plaza de España." },
+  "concierto-banda-ciudad-2026": { summary: "The city band plays Christmas music in the street." },
+  "pista-de-hielo-2026": {
+    summary: "Ice skating in Ceuta, 18 December to 10 January.",
+    description: "The programme doesn't give the rink's opening hours.",
+  },
+  "concierto-mundo-arte-2026": { summary: "Kids and teenagers from Mundo ARTE at the Revellín theatre. Tickets: €3." },
+  "concierto-san-francisco-2026": { summary: "A Christmas concert inside the church, two sessions." },
+  "belen-viviente-2026": { summary: "A living nativity scene on Plaza de África." },
+  "drones-navidad-2026": { summary: "Light figures in the sky, drawn by drones." },
+  "casa-santa-claus-2026": { summary: "For the little ones: Santa Claus is in Plaza de los Reyes, 21 to 23 December." },
+  "musica-clasica-navidad-2026": { summary: "The classic carols, played classical, on Plaza de los Reyes." },
+  "maravillosos-tenors-2026": { summary: "Four voices between opera and pop sing Christmas carols. Tickets: €10." },
+  "concierto-ano-nuevo-2027": { summary: "The Christmas concert of the Friends of Music association." },
+  "heraldo-real-2027": {
+    summary: "The Three Kings' herald walks from Plaza de los Reyes to Plaza de África.",
+    howTo: "Starts on Plaza de los Reyes and ends on Plaza de África.",
+  },
+  "cabalgata-reyes-2027": {
+    summary: "The big Three Kings parade: from the Maestranza to Paseo de las Palmeras.",
+    description: "You get the stamp near the end of the route, on Paseo de las Palmeras.",
+  },
+};
