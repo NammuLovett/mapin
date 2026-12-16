@@ -32,5 +32,11 @@ entrega en `report_exports`. Devuelve JSON con:
 Garantías: solo personas con consentimiento; ninguna casilla con menos de k personas (k ≥ 10, no se puede
 bajar); sin horas exactas ni identificadores; cada dimensión del perfil por separado (no se cruzan edad × país).
 
+## Cobrar por los informes
+Nammu (16-12-2026) eligió mencionarlo ya, de forma suave: «Más información» y la política dicen que las
+instituciones pueden pagar a Mapin por preparar los informes. Así no hay que volver a pedir el permiso si se
+empieza a cobrar. Si cambia el uso (otros destinatarios, datos de una persona), actualizar la política,
+subir `policyVersion` y avisar antes.
+
 ## Pendiente
 Decisiones de Nammu y revisión legal: ver el documento de diseño enlazado en el PR.
