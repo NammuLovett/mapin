@@ -58,6 +58,11 @@ export interface Place {
   venue: string | null;
   /** Eventos: horario tal y como lo publica la fuente («17:00 a 21:00»). Sin hora publicada: null. */
   hours: string | null;
+  /**
+   * Eventos que se repiten cada año: cada edición es un sitio con su propio sello
+   * (romeria-san-antonio-2027) y todas comparten serie (romeria-san-antonio).
+   */
+  series?: string | null;
   /** Foto con licencia libre (Wikimedia Commons). El crédito se enseña siempre junto a la foto. */
   photo: Photo | null;
   /** Cómo llegar: indicaciones en texto llano, sin inventar líneas de bus ni horarios. */
@@ -121,6 +126,12 @@ export interface LevelRequirement {
 export interface CheckIn {
   place: string; // slug
   method: CheckInMethod;
+  at: string; // ISO
+}
+
+/** Una vuelta a un sitio ya sellado (o la primera). Como mucho una por sitio y día en Ceuta. */
+export interface Visit {
+  place: string; // slug
   at: string; // ISO
 }
 

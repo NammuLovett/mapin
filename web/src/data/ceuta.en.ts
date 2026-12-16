@@ -230,12 +230,12 @@ export const ceutaEn: CatalogTranslation = {
       summary: "Fried dough braids soaked in honey and topped with nuts. Ceuta's sweet.",
       description: "Made with flour, egg, oil, citrus peel and anise, sometimes with custard.",
     },
-    "romeria-san-antonio": {
+    "romeria-san-antonio-2027": {
       summary: "A day out on Monte Hacho: mass, a procession through the pine woods and blessed bread rolls.",
       description: "Every 13 June, a local holiday. Everything is free. Bring water, sun cream and comfy shoes.",
       howTo: "Pilgrims meet at the entrance of San Amaro park and walk up to the hermitage.",
     },
-    "fiestas-patrona": {
+    "fiestas-patrona-2027": {
       summary: "The patron saint goes out into the streets: flower offering on 4 August and procession on the 5th.",
       howTo: "It all happens around the sanctuary, on Plaza de África.",
     },
