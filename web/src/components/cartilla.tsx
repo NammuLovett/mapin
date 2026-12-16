@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePassport } from "./passport-provider";
 import { Stamp, StampSlot } from "./stamp";
+import { RegularsSection, SeriesSection, TimelineSection } from "./chronology";
 import { shortName } from "@/lib/stamp-name";
 import { useAppText } from "@/i18n/app";
 
@@ -69,6 +70,9 @@ export function Cartilla() {
         <div className="flex flex-col">
           <Group title={t.stamps.hoods} lead={t.stamps.hoodsLead} items={hoods} />
           {retos.length > 0 && <Group title={t.stamps.challenges} lead={t.stamps.challengesLead} items={retos} />}
+          <SeriesSection />
+          <RegularsSection />
+          <TimelineSection />
         </div>
       </div>
     </main>

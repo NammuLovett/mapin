@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckInButton } from "@/components/check-in-button";
+import { PlaceVisits } from "@/components/place-visits";
 import { EventFacts } from "@/components/events-week";
 import { PlacePhoto } from "@/components/place-photo";
 import { PlaceViewCounter } from "@/components/place-view-counter";
@@ -109,6 +110,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
         </div>
         <div className="flex flex-col gap-2.5 lg:sticky lg:top-10 lg:rounded-2xl lg:bg-white lg:p-6 lg:shadow-[0_12px_40px_-24px_rgb(41_50_65/0.5)]">
           <CheckInButton place={place} />
+          <PlaceVisits place={place} />
           {place.location && (
             <a
               className="btn-outline"

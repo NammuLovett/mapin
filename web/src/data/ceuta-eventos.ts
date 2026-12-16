@@ -65,6 +65,7 @@ const ev = (
   bestWithWind: null,
   checkInRadius: 120,
   hours: null,
+  series: null,
   photo: null,
   howTo: null,
   more: null,
@@ -75,6 +76,7 @@ const ev = (
 export const eventosCeuta: Place[] = [
   ev({
     slug: "alumbrado-navidad-2026",
+    series: "alumbrado-navidad",
     name: "Alumbrado de Navidad",
     ...V.revellinPaseo,
     summary: "Las luces de Navidad, del Paseo del Revellín a la plaza de los Reyes. Este año también en Hadú.",
@@ -214,6 +216,7 @@ export const eventosCeuta: Place[] = [
   }),
   ev({
     slug: "heraldo-real-2027",
+    series: "heraldo-real",
     name: "Heraldo Real",
     ...V.reyes,
     summary: "El mensajero de los Reyes va de la plaza de los Reyes a la plaza de África.",
@@ -225,6 +228,7 @@ export const eventosCeuta: Place[] = [
   }),
   ev({
     slug: "cabalgata-reyes-2027",
+    series: "cabalgata-reyes",
     name: "Cabalgata de Reyes",
     ...V.palmeras,
     venue: "De la Maestranza al Paseo de las Palmeras",

@@ -18,6 +18,7 @@ import { useAppLang, useAppText } from "@/i18n/app";
 import type { WeatherNow } from "@/lib/weather";
 import { WeatherCard } from "./weather-card";
 import { CheckInButton } from "./check-in-button";
+import { PlaceVisits } from "./place-visits";
 import { usePassport } from "./passport-provider";
 import { RoutePanel, RoutesCard } from "./route-panel";
 import { buildRoute, isRoute } from "@/lib/route";
@@ -412,6 +413,7 @@ export function MapScreen({
                   {t.map.howToStamp}
                 </p>
               )}
+              <PlaceVisits place={place} />
               <div className="flex flex-col gap-2.5">
                 <CheckInButton place={place} />
                 <Link href={`/lugar/${place.slug}`} className="btn-outline">

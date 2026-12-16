@@ -8,7 +8,7 @@ import { createDemoStore } from "@/lib/store/demo-store";
 import { createSupabaseStore } from "@/lib/store/supabase-store";
 import { getSupabaseBrowser } from "@/lib/supabase-browser";
 import type { CheckInOutcome, PassportStore } from "@/lib/store/types";
-import type { Catalog, CheckIn, Collection, Level } from "@/lib/types";
+import type { Catalog, CheckIn, Collection, Level, Visit } from "@/lib/types";
 import { localizeCatalog, type CatalogTranslation } from "@/lib/catalog-i18n";
 import { ceutaEn } from "@/data/ceuta.en";
 import { useAppLang } from "@/i18n/app";
@@ -23,6 +23,8 @@ export type Celebration = {
 interface PassportContext {
   catalog: Catalog;
   checkIns: CheckIn[];
+  /** Cada vuelta a un sitio sellado (la primera incluida). Una por sitio y día como mucho. */
+  visits: Visit[];
   visited: Set<string>;
   progress: Progress;
   ready: boolean;
@@ -50,6 +52,7 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
   const [lang] = useAppLang();
   const catalog = useMemo(() => localizeCatalog(source, TRANSLATIONS[source.city.slug]?.[lang] ?? null), [source, lang]);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [visits, setVisits] = useState<Visit[]>([]);
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -80,7 +83,8 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
       .load()
       .then((c) => {
         if (!alive) return;
-        setCheckIns(c);
+        setCheckIns(c.checkIns);
+        setVisits(c.visits);
         setLoadError(false);
       })
       .catch((e) => {
@@ -99,6 +103,9 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
   const checkIn = useCallback(
     async (req: CheckInRequest) => {
       const outcome = await store.checkIn(req);
+      if (outcome.ok && outcome.visitAdded) {
+        setVisits((v) => [...v, { place: req.place, at: new Date().toISOString() }]);
+      }
       if (outcome.ok && !outcome.alreadyHad) {
         const before = checkIns;
         const after = [...before, outcome.checkIn];
@@ -120,6 +127,7 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
   const value: PassportContext = {
     catalog,
     checkIns,
+    visits,
     visited,
     progress,
     ready,
