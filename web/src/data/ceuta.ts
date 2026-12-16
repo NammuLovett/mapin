@@ -59,6 +59,12 @@ const SRC = {
   faroDesnarigado: { label: "El Faro de Ceuta: el pirata Desnarigado", url: "https://elfarodeceuta.es/el-pirata-desnarigado-historia-amurallada" },
   debateVirgen: { label: "El Debate: la Virgen de África, patrona desde 1418", url: "https://www.eldebate.com/religion/20260805/virgen-africa-acogen-hoy-ceuties-procesion-madre-patrona-ceuta-desde-1418_446301.html" },
   patrona: { label: "El Debate: actos en honor a la Virgen de África (2026)", url: "https://www.eldebate.com/religion/20260804/gobierno-ceuta-confirma-mantiene-hoy-manana-actos-honor-nuestra-senora-africa_446628.html" },
+  wikiMuseo: { label: "Wikipedia: Museum of Ceuta", url: "https://en.wikipedia.org/wiki/Museum_of_Ceuta" },
+  lpMirador: { label: "Lonely Planet: Mirador de Isabel II", url: "https://www.lonelyplanet.com/points-of-interest/mirador-de-isabel-ii/1622003" },
+  baleariaPlayas: { label: "Baleària: Ceuta, playas entre dos mares", url: "https://www.balearia.com/es/blog/ceuta-playas-entre-dos-mares" },
+  faroBandera: { label: "El Faro de Ceuta: El Chorrillo y La Ribera renuevan la bandera azul (2017)", url: "https://elfarodeceuta.es/chorrillo-la-ribera-renuevan-bandera-azul-once-anos-seguidos/" },
+  wikiCalamocarro: { label: "Wikipedia: Playa Calamocarro", url: "https://en.wikipedia.org/wiki/Playa_Calamocarro" },
+  faroCampero: { label: "El Faro de Ceuta: los corazones de pollo del campero (2025)", url: "https://elfarodeceuta.es/viscera-bocadillo-triunfa-corazones-pollo-campero/" },
 } satisfies Record<string, Source>;
 
 const place = (p: Partial<Place> & Pick<Place, "slug" | "name" | "summary">): Place => ({
@@ -169,7 +175,10 @@ La diseñó Juan de Ochoa y mezcla barroco, neoclásico y renacimiento. Dentro h
     indoor: true,
     howTo: "En el Paseo del Revellín, a 8 minutos andando de la Plaza de África.",
     photo: commons("/img/lugares/museo-del-revellin.webp", "Museo del Revellín.jpg", "Marek", "CC BY 3.0", "Edificio blanco del museo con arcos en la fachada"),
-    sources: [SRC.balearia, SRC.spainCultura],
+    more: `El edificio es de 1900 y fue un pabellón militar del cuartel del Revellín. Se reformó en 1989, el mismo año en que lo declararon Bien de Interés Cultural. El museo se mudó aquí en 1994, cuando se le quedó pequeña su sede anterior.
+
+El Museo de Ceuta abrió el 13 de octubre de 1971 como Sala Municipal de Arqueología. Hoy aquí hay exposiciones temporales. La colección permanente, de la prehistoria a la Edad Media, está en la Basílica Tardorromana.`,
+    sources: [SRC.balearia, SRC.spainCultura, SRC.wikiMuseo],
   }),
   place({
     slug: "basilica-tardorromana",
@@ -231,6 +240,9 @@ Los dragones originales se quitaron en 1925 y se perdieron. Los cuatro que ves a
     indoor: true,
     howTo: "En la Plaza de la Paz, a 15 minutos andando de la Plaza de África.",
     photo: commons("/img/lugares/banos-arabes.webp", "Interior de los Baños Árabes de Ceuta.jpg", "Marek", "CC BY 3.0", "Sala abovedada de los baños con arcos de ladrillo"),
+    more: `En su época los llamaban hammam. Servían para lavarse, pero también para purificarse antes de rezar y para charlar con los vecinos: eran un sitio de encuentro y de ocio.
+
+El baño se hacía por orden: de la sala fría a la templada y de ahí a la caliente, la más compleja de las tres.`,
     sources: [SRC.spainBanos, SRC.trendencias],
   }),
   place({
@@ -244,6 +256,9 @@ Los dragones originales se quitaron en 1925 y se perdieron. Los cuatro que ves a
     tip: equipo("Es un lugar de culto: si quieres verla por dentro, pide cita antes."),
     howTo: "Calle Sargento Coriat, a 15 minutos andando de la Plaza de África.",
     photo: commons("/img/lugares/sinagoga-bet-el.webp", "Sinagoga de Bet El.jpg", "Marek", "CC BY 3.0", "Fachada clara de la sinagoga en una esquina"),
+    more: `En la sala de oración están el arca, donde se guardan los rollos de la Torá, y la bimá, desde donde se lee. Hombres y mujeres rezan por separado.
+
+Janucá empieza encendiendo una januquiá de nueve brazos junto a representantes de las cuatro culturas. Después hay buñuelos con chocolate caliente y latkes, unas tortitas de patata. Apellidos como Alfón, Bentolila, Chocrón, Gabizón o Benhamú siguen siendo comunes en Ceuta.`,
     sources: [SRC.repsolReligiones],
   }),
   place({
@@ -258,6 +273,11 @@ Los dragones originales se quitaron en 1925 y se perdieron. Los cuatro que ves a
     tip: equipo("Es un lugar de culto: entra en silencio y pregunta antes de hacer fotos."),
     howTo: "Calle Echegaray, a 16 minutos andando de la Plaza de África.",
     photo: commons("/img/lugares/templo-hindu.webp", "Templo hindú de Ceuta.jpg", "sksachin", "CC BY 2.0", "Fachada rosada del templo hindú con puerta de rejas verdes"),
+    more: `La fachada es de granito rosa tallado en Málaga. Dentro hay figuras de Ganesha y Durga talladas en mármol.
+
+Los primeros hindúes, de la región del Sind, llegaron a finales del siglo XIX desde Gibraltar y Tánger. Muchos más vinieron en 1947, tras la independencia de la India. En 2019 vivían en Ceuta unos 700, de unos 30.000 en toda España.
+
+En la procesión por el nacimiento de Ganesha, la comitiva para en el Santuario de la Virgen de África y en la hornacina del Cristo del Puente. Al final sale en barco para dejar en el mar una figura de barro del dios.`,
     sources: [SRC.repsolReligiones],
   }),
   // Monte Hacho
@@ -378,6 +398,10 @@ En medio hay un edificio que imita las Murallas Reales y el foso de San Felipe, 
     bestWithWind: "poniente",
     howTo: "A 3 minutos andando de la Plaza de África, bajando hacia la bahía sur.",
     photo: commons("/img/playa-ribera.webp", "Playa de la Ribera, Murallas Reales y catedral de Ceuta.jpg", "Jaro Varga", "CC BY-SA 3.0", "Playa de La Ribera con las murallas y la catedral detrás"),
+    more: `Es de arena fina, muy urbana y suele estar llena. Está en la bahía sur, la del Mediterráneo, donde el agua suele estar más tranquila y templada que en la bahía norte.
+
+En 2017 renovó la bandera azul por undécimo año seguido. Es el distintivo que premia la calidad del agua, los servicios y la seguridad de una playa.`,
+    sources: [SRC.baleariaPlayas, SRC.faroBandera],
   }),
   place({
     slug: "playa-el-chorrillo",
@@ -389,6 +413,10 @@ En medio hay un edificio que imita las Murallas Reales y el foso de San Felipe, 
     bestWithWind: "levante",
     howTo: "A 11 minutos andando de la Plaza de África, siguiendo la bahía sur hacia el oeste.",
     photo: commons("/img/lugares/playa-el-chorrillo.webp", "Playa del Chorrillo, Ceuta, al atardecer.jpg", "Mario Sánchez Bueno", "CC BY-SA 2.0", "Playa del Chorrillo al atardecer con el monte al fondo"),
+    more: `Mide unos 1.300 metros. Está en la bahía sur, con el agua tranquila y templada.
+
+Igual que La Ribera, en 2017 renovó la bandera azul por undécimo año seguido. Es el distintivo que premia la calidad del agua, los servicios y la seguridad de una playa.`,
+    sources: [SRC.baleariaPlayas, SRC.faroBandera],
   }),
   place({
     slug: "mezquita-muley-el-mehdi",
@@ -401,7 +429,10 @@ En medio hay un edificio que imita las Murallas Reales y el foso de San Felipe, 
     tip: equipo("Es un lugar de oración: mírala desde fuera con respeto, sobre todo a la hora del rezo."),
     howTo: "Avenida de África, junto a la playa de El Chorrillo. A 13 minutos andando de la Plaza de África.",
     photo: commons("/img/lugares/mezquita-muley-el-mehdi.webp", "Mezquita Muley El Mehdi, Ceuta.jpg", "Mario Sánchez Bueno", "CC BY-SA 2.0", "Alminar blanco y verde de la mezquita"),
-    sources: [SRC.repsolReligiones],
+    more: `Casi la mitad de la gente de Ceuta es musulmana. Según la Guía Repsol, en la ciudad hay 42 mezquitas.
+
+Al acabar el Ramadán se celebra el Aid el Seguir, con un gran desayuno en familia y visitas a los vecinos. Unos 70 días después llega el Aid el Kebir, la fiesta del cordero, que en Ceuta es festivo.`,
+    sources: [SRC.repsolReligiones, SRC.repsolMusulmana],
   }),
   // Campo exterior
   place({
@@ -415,6 +446,9 @@ En medio hay un edificio que imita las Murallas Reales y el foso de San Felipe, 
       "Las levantaron los meriníes en la Edad Media. De los 1.500 metros que tenía solo queda el lado oeste. Es Bien de Interés Cultural desde 1985.",
     howTo: "A 23 minutos andando de la Plaza de África, hacia el oeste. Desde la Estación Marítima, unos 18.",
     photo: commons("/img/lugares/murallas-merinies.webp", "Murallas meriníes de Ceuta.jpg", "carlos corzo", "CC BY-SA 3.0", "Lienzo de muralla de tapial con torres cuadradas"),
+    more: `Se atribuyen al sultán meriní Abu Said Uthman II. Servían de ciudadela y de refugio para las tropas que tenían que pasar la noche fuera de la ciudad medieval.
+
+La Puerta de Fez queda entre dos torres gemelas, y a lo largo de la muralla hay varios bastiones.`,
     sources: [SRC.wikiMerinies],
   }),
   place({
@@ -432,6 +466,10 @@ En medio hay un edificio que imita las Murallas Reales y el foso de San Felipe, 
       "CC BY-SA 2.0",
       "Panorámica de Ceuta entre dos bahías con el Monte Hacho al fondo",
     ),
+    more: `Desde aquí se ven la ciudad entera y el Estrecho, donde se juntan el Atlántico y el Mediterráneo. Se sube por la carretera de García Aldave, la N-354.
+
+Los fines de semana mucha gente de Ceuta viene a comer al campo. Y el 1 de noviembre es el Día de la Mochila: el día de salir al monte con la comida a cuestas.`,
+    sources: [SRC.lpMirador],
   }),
   place({
     slug: "playa-de-benitez",
@@ -442,6 +480,10 @@ En medio hay un edificio que imita las Murallas Reales y el foso de San Felipe, 
     summary: "Playa tranquila en la bahía norte.",
     howTo: "A 25 minutos andando de la Estación Marítima, siguiendo la costa hacia el oeste.",
     photo: commons("/img/lugares/playa-de-benitez.webp", "Playa de Benítez y el Estrecho.jpg", "Xemenendura", "CC BY-SA 4.0", "Playa de Benítez con barcos en el Estrecho"),
+    more: `Tiene arena mezclada con grava y cantos rodados. Es una playa de barrio, muy de la gente de Ceuta.
+
+En la bahía norte el agua suele estar más fría y con más oleaje que en la sur.`,
+    sources: [SRC.baleariaPlayas],
   }),
   place({
     slug: "calamocarro",
@@ -452,6 +494,10 @@ En medio hay un edificio que imita las Murallas Reales y el foso de San Felipe, 
     summary: "Pinar y cala para escaparse del centro.",
     howTo: "A unos 4 km del centro por la carretera de la costa norte. Mejor en coche o taxi.",
     photo: commons("/img/lugares/calamocarro.webp", "Calamocarro desde el este.jpg", "Xemenendura", "CC BY-SA 4.0", "La cala de Calamocarro con el agua turquesa y el monte detrás"),
+    more: `La playa mide unos 650 metros de largo y unos 15 de ancho. La zona está protegida como ZEPA, una zona especial de protección para las aves.
+
+Esta costa es buena para ver la puesta de sol. Un poco más allá, en Benzú, hay cafetines para tomarse un té moruno junto al mar.`,
+    sources: [SRC.wikiCalamocarro, SRC.baleariaPlayas],
   }),
   place({
     slug: "benzu-mujer-muerta",
@@ -481,6 +527,9 @@ Según la leyenda, Hércules partió una montaña en dos: una mitad es el Peñó
     description: "En los cafetines de Hadú y Benzú es lo normal. A veces llega acompañado de dulces árabes.",
     checkInRadius: 0,
     photo: commons("/img/lugares/te-moruno.webp", "Té moruno en el puerto de Ceuta.JPG", "Thunderbolt u2", "CC BY-SA 4.0", "Vaso de té moruno con hierbabuena en una terraza del puerto"),
+    more: `Es té verde con hierbabuena fresca y azúcar, y por aquí se toma bastante dulce. En algunos sitios lo preparan sobre carbón, en una tetera de cobre.
+
+A veces lo sirven varias veces de la misma tetera: el primer vaso sale más amargo y los siguientes, más dulces. Va bien con dulces como los cuernos de gacela, de almendra con agua de azahar y canela, o las chebakías, parecidas a los pestiños.`,
     sources: [SRC.repsolMusulmana, SRC.spainCultura],
   }),
   place({
@@ -492,7 +541,10 @@ Según la leyenda, Hércules partió una montaña en dos: una mitad es el Peñó
     description: "Es un icono de la comida popular ceutí. Cada barrio tiene su favorito.",
     checkInRadius: 0,
     photo: commons("/img/lugares/campero.webp", "Bocadillo de corazones.jpg", "Thunderbolt u2", "CC BY-SA 4.0", "Bocadillo de corazones de pollo con salsa"),
-    sources: [SRC.spainCultura],
+    more: `La estrella son los corazones de pollo: pequeños, carnosos y con un sabor intenso. Se maceran con ajo, perejil o especias, se hacen a la plancha y van al pan con queso fundido o huevo.
+
+En Málaga también hay campero, pero allí suele llevar pollo empanado, jamón york o huevo. El de corazones es el de Ceuta.`,
+    sources: [SRC.spainCultura, SRC.faroCampero],
   }),
   place({
     slug: "pinchitos",
@@ -503,7 +555,10 @@ Según la leyenda, Hércules partió una montaña en dos: una mitad es el Peñó
     description: "Carne adobada con especias, de ternera, pollo o cordero, en barra, en palillo o sueltos.",
     checkInRadius: 0,
     photo: commons("/img/lugares/pinchitos.webp", "Pinchos Morunos Ceuta.jpg", "Thunderbolt u2", "CC BY-SA 3.0", "Plato con pinchitos morunos recién hechos"),
-    sources: [SRC.faroPinchos],
+    more: `El adobo lleva cebolla, limón y especias como la cúrcuma. Para que cojan bien el sabor, la carne se corta en dados y se deja reposar en el adobo.
+
+También los hay de corazón de pollo. Cada sitio guarda su mezcla de especias, pero suele llevar jengibre, ras el hanut, orégano, tomillo y laurel, entre otras.`,
+    sources: [SRC.faroPinchos, SRC.repsolMusulmana],
   }),
   place({
     slug: "batido-de-aguacate",
@@ -514,6 +569,9 @@ Según la leyenda, Hércules partió una montaña en dos: una mitad es el Peñó
     description: "Hay versiones con frutos secos y amlou, una crema de almendra. Algunos lo llaman zah zah.",
     checkInRadius: 0,
     photo: commons("/img/lugares/batido-aguacate.webp", "Sa sa batido.jpeg", "Xemenendura", "CC BY-SA 3.0", "Vaso de batido verde de aguacate con frutos secos por encima"),
+    more: `La versión grande, el zah zah, lleva aguacate, plátano, pera, kiwi u otra fruta, almendra molida y cacahuete. Abajo va un flan de huevo y arriba, amlou: almendra picada con aceite de argán y miel.
+
+Hay quien le añade sirope de fresa o de caramelo.`,
     sources: [SRC.spainCultura, SRC.repsolMusulmana],
   }),
   place({
@@ -524,7 +582,10 @@ Según la leyenda, Hércules partió una montaña en dos: una mitad es el Peñó
     summary: "Huevas, lomos de bonito y volaores secados al aire, como se hace a este lado del Estrecho.",
     checkInRadius: 0,
     photo: commons("/img/lugares/salazones.webp", "Secadero de pescado en Ceuta.JPG", "Thunderbolt u2", "CC BY-SA 4.0", "Pescados abiertos colgados al sol en un secadero"),
-    sources: [SRC.faroVolaeras],
+    more: `Se secan al aire libre, colgados en las volaeras de la Almadraba, una forma de hacerlo propia de este lado del Estrecho. Cada pieza de bonito se protege con una red.
+
+Es una tradición de miles de años: hay rastro de salazones fenicias y romanas, y en el museo de la Basílica Tardorromana puedes ver dónde se hacían. A principios del siglo XX daban trabajo a hasta 2.000 personas en Ceuta. Hay quien los llama «el jamón del mar».`,
+    sources: [SRC.faroVolaeras, SRC.spainBasilica],
   }),
   place({
     slug: "trenzas-de-agustina",

@@ -43,6 +43,7 @@ export const ceutaEn: CatalogTranslation = {
       description: "It's the home of the Museum of Ceuta. Step outside and you're on the street of tapas and shops.",
       howTo: "On Paseo del Revellín, 8 minutes' walk from Plaza de África.",
       photoAlt: "White museum building with arches on the front",
+      more: "The building dates from 1900 and was a military pavilion of the Revellín barracks. It was renovated in 1989, the same year it became a listed heritage site. The museum moved in in 1994, when its old home got too small.\n\nThe Museum of Ceuta opened on 13 October 1971 as the Municipal Archaeology Room. Today this building holds temporary shows. The permanent collection, from prehistory to the Middle Ages, is at the Late Roman Basilica.",
     },
     "basilica-tardorromana": {
       summary: "An underground museum with the remains of a basilica more than 1,500 years old.",
@@ -75,6 +76,7 @@ export const ceutaEn: CatalogTranslation = {
       tip: "Opening hours are short: check them before you go.",
       howTo: "On Plaza de la Paz, 15 minutes' walk from Plaza de África.",
       photoAlt: "Vaulted room of the baths with brick arches",
+      more: "Back then they were called a hammam. People came to wash, but also to purify themselves before prayer and to chat with the neighbours: it was a place to meet and relax.\n\nThe bath went in order: from the cold room to the warm one and then to the hot one, the most complex of the three.",
     },
     "sinagoga-bet-el": {
       summary: "Ceuta's synagogue, on Calle Sargento Coriat. Visits by appointment.",
@@ -82,6 +84,7 @@ export const ceutaEn: CatalogTranslation = {
       tip: "It's a place of worship: if you want to see inside, book first.",
       howTo: "Calle Sargento Coriat, 15 minutes' walk from Plaza de África.",
       photoAlt: "Light-coloured front of the synagogue on a corner",
+      more: "The prayer hall holds the ark, where the Torah scrolls are kept, and the bimah, where they are read from. Men and women pray separately.\n\nHanukkah starts by lighting a nine-branch hanukkiah together with representatives of the four cultures. Then come doughnuts with hot chocolate and latkes, small potato pancakes. Surnames like Alfón, Bentolila, Chocrón, Gabizón or Benhamú are still common in Ceuta.",
     },
     "templo-hindu": {
       summary: "A Rajasthani-style temple with a wooden interior, on Calle Echegaray.",
@@ -90,6 +93,7 @@ export const ceutaEn: CatalogTranslation = {
       tip: "It's a place of worship: go in quietly and ask before taking photos.",
       howTo: "Calle Echegaray, 16 minutes' walk from Plaza de África.",
       photoAlt: "Pink front of the Hindu temple with a green gate",
+      more: "The front is pink granite carved in Málaga. Inside there are marble figures of Ganesha and Durga.\n\nThe first Hindus, from the Sindh region, arrived in the late 19th century from Gibraltar and Tangier. Many more came in 1947, after Indian independence. In 2019 about 700 lived in Ceuta, out of some 30,000 in all of Spain.\n\nIn the procession for Ganesha's birth, the group stops at the sanctuary of Our Lady of Africa and at the Cristo del Puente shrine. At the end it goes out by boat to leave a clay figure of the god in the sea.",
     },
     "fortaleza-del-hacho": {
       summary: "The highest point of the Almina peninsula, with the Strait at your feet.",
@@ -142,11 +146,13 @@ export const ceutaEn: CatalogTranslation = {
       summary: "A city beach a short walk from the walls.",
       howTo: "3 minutes' walk from Plaza de África, down towards the south bay.",
       photoAlt: "La Ribera beach with the walls and the cathedral behind",
+      more: "Fine sand, very urban and usually busy. It's on the south bay, the Mediterranean one, where the water tends to be calmer and warmer than on the north bay.\n\nIn 2017 it renewed its Blue Flag for the eleventh year in a row. That's the award for water quality, services and safety on a beach.",
     },
     "playa-el-chorrillo": {
       summary: "The big beach on the south side, with a promenade.",
       howTo: "11 minutes' walk from Plaza de África, following the south bay west.",
       photoAlt: "El Chorrillo beach at sunset with the hill behind",
+      more: "It's about 1,300 metres long. It's on the south bay, with calm, warm water.\n\nLike La Ribera, in 2017 it renewed its Blue Flag for the eleventh year in a row. That's the award for water quality, services and safety on a beach.",
     },
     "mezquita-muley-el-mehdi": {
       summary: "The oldest mosque in the city (1940), on Avenida de África.",
@@ -154,6 +160,7 @@ export const ceutaEn: CatalogTranslation = {
       tip: "It's a place of prayer: look at it from outside, respectfully, especially at prayer time.",
       howTo: "Avenida de África, next to El Chorrillo beach. 13 minutes' walk from Plaza de África.",
       photoAlt: "White and green minaret of the mosque",
+      more: "Almost half of Ceuta's people are Muslim. According to Guía Repsol, the city has 42 mosques.\n\nWhen Ramadan ends comes Eid al-Fitr, with a big family breakfast and visits to the neighbours. About 70 days later comes Eid al-Adha, the feast of the lamb, which is a public holiday in Ceuta.",
     },
     "murallas-merinies": {
       summary: "About 500 metres of medieval wall and the Fez Gate between two towers.",
@@ -161,21 +168,25 @@ export const ceutaEn: CatalogTranslation = {
         "The Marinids built them in the Middle Ages. Of the original 1,500 metres, only the west side is left. Listed as a heritage site since 1985.",
       howTo: "23 minutes' walk west of Plaza de África. From the ferry terminal, about 18.",
       photoAlt: "Rammed-earth wall with square towers",
+      more: "They are credited to the Marinid sultan Abu Said Uthman II. They worked as a citadel and as shelter for troops who had to spend the night outside the medieval city.\n\nThe Fez Gate sits between two twin towers, and there are several bastions along the wall.",
     },
     "mirador-de-isabel-ii": {
       summary: "The best photo of all of Ceuta, with Monte Hacho behind.",
       howTo: "About 4 km from the centre, up in the hills. Best by car or taxi.",
       photoAlt: "Panorama of Ceuta between two bays with Monte Hacho in the background",
+      more: "From here you see the whole city and the Strait, where the Atlantic meets the Mediterranean. You drive up the García Aldave road, the N-354.\n\nAt weekends lots of Ceuta people come up for a picnic. And 1 November is the Día de la Mochila, «backpack day»: the day to head into the hills with lunch on your back.",
     },
     "playa-de-benitez": {
       summary: "A quiet beach on the north bay.",
       howTo: "25 minutes' walk from the ferry terminal, following the coast west.",
       photoAlt: "Benítez beach with ships in the Strait",
+      more: "Sand mixed with gravel and pebbles. It's a neighbourhood beach, much loved by Ceuta locals.\n\nOn the north bay the water tends to be colder and choppier than on the south bay.",
     },
     calamocarro: {
       summary: "Pine woods and a cove to get away from the centre.",
       howTo: "About 4 km from the centre along the north coast road. Best by car or taxi.",
       photoAlt: "Calamocarro cove with turquoise water and the hill behind",
+      more: "The beach is about 650 metres long and 15 wide. The area is protected as a special protection area for birds (ZEPA).\n\nThis coast is good for sunsets. A bit further on, in Benzú, there are small cafés for a Moroccan mint tea by the sea.",
     },
     "benzu-mujer-muerta": {
       summary: "From here, Mount Musa draws the profile of a woman lying down: the Dead Woman.",
@@ -189,25 +200,30 @@ export const ceutaEn: CatalogTranslation = {
       summary: "With fresh mint and nice and sweet. Any place that serves it counts.",
       description: "In the cafés of Hadú and Benzú it's the norm. Sometimes it comes with Arabic pastries.",
       photoAlt: "Glass of mint tea on a café terrace by the port",
+      more: "Green tea with fresh mint and sugar, and around here it's drunk quite sweet. Some places brew it over charcoal in a copper teapot.\n\nSometimes it's poured several times from the same pot: the first glass is more bitter and the next ones sweeter. It goes well with pastries like gazelle horns, made of almond with orange-blossom water and cinnamon, or chebakia, a honeyed fritter.",
     },
     campero: {
       summary: "Ceuta's sandwich. The classic is chicken hearts with Moorish marinade and aioli.",
       description: "An icon of Ceuta's street food. Every neighbourhood has its favourite.",
       photoAlt: "Chicken heart sandwich with sauce",
+      more: "The star is chicken hearts: small, meaty and full of flavour. They're marinated with garlic, parsley or spices, griddled and put in the bread with melted cheese or egg.\n\nMálaga has a campero too, but there it usually has breaded chicken, ham or egg. The one with hearts is Ceuta's.",
     },
     pinchitos: {
       summary: "One of Ceuta's prides. Almost every bar serves them.",
       description: "Spiced marinated meat, beef, chicken or lamb, on a skewer, on a stick or loose.",
       photoAlt: "Plate of freshly made Moorish skewers",
+      more: "The marinade has onion, lemon and spices like turmeric. To soak up the flavour, the meat is cut into cubes and left to rest in it.\n\nThere are chicken-heart ones too. Every place keeps its own spice mix, but it usually has ginger, ras el hanout, oregano, thyme and bay leaf, among others.",
     },
     "batido-de-aguacate": {
       summary: "Avocado and banana, nice and thick. The perfect end to any day in Ceuta.",
       description: "Some versions add nuts and amlou, an almond spread. Some people call it zah zah.",
       photoAlt: "Glass of green avocado shake topped with nuts",
+      more: "The big version, the zah zah, has avocado, banana, pear, kiwi or other fruit, ground almonds and peanuts. There's an egg flan at the bottom and amlou on top: chopped almonds with argan oil and honey.\n\nSome people add strawberry or caramel syrup.",
     },
     salazones: {
       summary: "Roe, bonito loins and flying fish dried in the open air, the way it's done on this side of the Strait.",
       photoAlt: "Split fish hanging in the sun on a drying rack",
+      more: "They're dried in the open air, hung on the «volaeras» of the Almadraba, a way of doing it typical of this side of the Strait. Each piece of bonito is protected with a net.\n\nIt's a tradition thousands of years old: there are traces of Phoenician and Roman salting, and at the Late Roman Basilica museum you can see where it was done. In the early 20th century it employed up to 2,000 people in Ceuta. Some call it «the ham of the sea».",
     },
     "trenzas-de-agustina": {
       summary: "Fried dough braids soaked in honey and topped with nuts. Ceuta's sweet.",
