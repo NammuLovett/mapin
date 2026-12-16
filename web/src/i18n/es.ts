@@ -125,7 +125,7 @@ export const es = {
     privacyLink: "la política de privacidad",
     consentLegend: "Opcional",
     consentLabel:
-      "Acepto que Mapin use mi actividad (qué sitios sello, cuándo y mis gustos) para mejorar la app y hacer estadísticas anónimas de turismo, que puede vender o ceder a ayuntamientos y oficinas de turismo. Nunca con mi identidad. Puedo retirarlo cuando quiera.",
+      "Quiero ayudar a mi ciudad: Mapin puede usar mis visitas de forma anónima para mejorar la app y hacer estadísticas de turismo que comparte con ayuntamientos y oficinas de turismo. Nunca saben quién soy y puedo quitarlo cuando quiera.",
     consentHelp: "Si no lo marcas, todo funciona igual.",
     continueWithout: "Seguir sin cuenta",
   },
@@ -134,7 +134,7 @@ export const es = {
     lead: "Los sellos y tu progreso funcionan siempre. Esto es solo para el análisis de uso.",
     profilingLabel: "Análisis de mi uso",
     profilingHelp:
-      "Qué sitios sellas, cuándo y tus gustos, para mejorar Mapin y hacer estadísticas anónimas de turismo que pueden venderse o cederse a instituciones públicas. Solo grupos de 10 personas o más; nunca tu identidad.",
+      "Tus visitas, de forma anónima, para mejorar Mapin y hacer estadísticas de turismo que compartimos con ayuntamientos y oficinas de turismo. Solo grupos de 10 personas o más; nunca saben quién eres.",
     on: "Activado",
     off: "Desactivado",
     save: "Guardar",
@@ -150,7 +150,7 @@ export const es = {
   },
   privacy: {
     title: "Política de privacidad",
-    updated: "Última actualización: 15 de diciembre de 2026",
+    updated: "Última actualización: 16 de diciembre de 2026",
     sections: [
       {
         title: "Quién es el responsable",
@@ -171,7 +171,7 @@ export const es = {
         title: "Con quién se comparten",
         body: [
           "Con los proveedores que alojan Mapin (Supabase para la base de datos y Vercel para la web), como encargados del tratamiento.",
-          "Las estadísticas del análisis de uso pueden venderse o cederse a ayuntamientos, oficinas de turismo y otras instituciones públicas. Solo llevan totales de grupos de 10 personas o más, sin nombre, correo ni horas exactas, y solo de quien lo ha aceptado. Nunca vendemos ni cedemos datos de una persona.",
+          "Las estadísticas del análisis de uso se comparten con ayuntamientos, oficinas de turismo y otras instituciones públicas, que pueden pagar a Mapin por prepararlas. Solo llevan totales de grupos de 10 personas o más, sin nombre, correo ni horas exactas, y solo de quien lo ha aceptado. Nunca vendemos ni cedemos datos de una persona.",
         ],
       },
       {
