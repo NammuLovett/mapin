@@ -7,6 +7,15 @@ import { eventosCeutaEn } from "./ceuta-eventos";
  */
 export const ceutaEn: CatalogTranslation = {
   places: {
+    baharat: {
+      summary: "Family shop selling coffee, tea and spices by weight in the centre.",
+      description:
+        "It opened in January 2021. Its name means \"spice mix\" in Arabic and it stocks about 50 of them, plus 25 teas, 6 coffees, 19 honeys, nuts and flours. Everything is sold loose, by weight.",
+      howTo: "In the centre, at the end of Calle Real. [PENDING: confirm address and opening hours with the shop]",
+      more: "It's a family business. They used to have a warehouse in the Tarajal industrial estate, which closed when the border closed, and they took the plunge with a shop in the centre.\n\nThe spices come from Kif-Kif, in Melilla, which has been grinding them since 1905. The décor has old brass and copper mortars and wicker baskets, and they are working to get rid of plastic packaging.",
+      perk: "10% off your purchase",
+      perkConditions: "[PENDING: confirm with the shop]",
+    },
     "murallas-reales": {
       summary: "A fortress with a navigable moat that crosses the city from sea to sea.",
       description:
@@ -253,6 +262,15 @@ export const ceutaEn: CatalogTranslation = {
     llegada: "Arrival",
     sabores: "Flavours",
     evento: "Event",
+    comercio: "Local shop",
+    "cafe-te": "Coffee and tea",
+    alimentacion: "Food",
+    "bebe-infancia": "Baby and kids",
+    moda: "Fashion",
+    hogar: "Home",
+    "salud-belleza": "Health and beauty",
+    "libros-ocio": "Books and leisure",
+    restauracion: "Bars and restaurants",
   },
   collectionIntros: {
     "ruta-vuelta-al-hacho": "What Ceuta people call «darle la vuelta al Hacho», going round the Hacho: walking or running, with the sea always beside you and a climb to the lighthouse and the fortress. There are hills: bring water.",

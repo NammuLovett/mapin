@@ -1,7 +1,8 @@
 import { rejectionText, type CheckInRejection, type CheckInRequest } from "../checkin-rules";
 import { getSupabaseBrowser } from "../supabase-browser";
-import type { CheckIn, Visit } from "../types";
-import type { CheckInOutcome, PassportStore } from "./types";
+import type { ShopUseRejection } from "../shops";
+import type { CheckIn, ShopUse, Visit } from "../types";
+import type { CheckInOutcome, PassportStore, ShopUseOutcome, ShopUseRequest } from "./types";
 
 /**
  * Cartilla en Supabase. El primer check-in crea una sesión anónima
@@ -67,6 +68,40 @@ export function createSupabaseStore(): PassportStore {
         };
       } catch (err) {
         console.error("[check_in]", err);
+        return { ok: false, reason: "error" };
+      }
+    },
+    async couponKey() {
+      const sb = await getSupabaseBrowser();
+      const { data, error } = await sb.rpc("my_coupon_key");
+      if (error) throw error;
+      return (data as { key: string; secret: string } | null) ?? null;
+    },
+    async loadShopUses() {
+      const sb = await getSupabaseBrowser();
+      const { data: s } = await sb.auth.getSession();
+      if (!s.session) return [];
+      const { data, error } = await sb.from("my_shop_uses").select("place, kind, at, amountCents");
+      if (error) throw error;
+      return (data ?? []) as ShopUse[];
+    },
+    async confirmShopUse(req: ShopUseRequest): Promise<ShopUseOutcome> {
+      try {
+        const sb = await getSupabaseBrowser();
+        const { data, error } = await sb.rpc("use_shop", {
+          p_place: req.place,
+          p_kind: req.kind,
+          p_lat: req.position?.lat ?? null,
+          p_lng: req.position?.lng ?? null,
+          p_pin: req.pin,
+          p_amount_cents: req.amountCents,
+        });
+        if (error) throw error;
+        const r = data as { ok: boolean; reason?: ShopUseRejection; distance?: number; left?: number; at?: string };
+        if (!r.ok) return { ok: false, reason: r.reason ?? "error", distance: r.distance, left: r.left };
+        return { ok: true, use: { place: req.place, kind: req.kind, at: r.at ?? new Date().toISOString(), amountCents: req.amountCents } };
+      } catch (err) {
+        console.error("[use_shop]", err);
         return { ok: false, reason: "error" };
       }
     },

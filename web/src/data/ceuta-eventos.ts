@@ -70,6 +70,7 @@ const ev = (
   howTo: null,
   more: null,
   sources: NAVIDAD,
+  shop: null,
   ...p,
 });
 
