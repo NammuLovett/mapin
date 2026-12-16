@@ -7,8 +7,8 @@ import { computeProgress, newlyCompleted, type Progress } from "@/lib/progress";
 import { createDemoStore } from "@/lib/store/demo-store";
 import { createSupabaseStore } from "@/lib/store/supabase-store";
 import { getSupabaseBrowser } from "@/lib/supabase-browser";
-import type { CheckInOutcome, PassportStore } from "@/lib/store/types";
-import type { Catalog, CheckIn, Collection, Level } from "@/lib/types";
+import type { CheckInOutcome, PassportStore, ShopUseOutcome, ShopUseRequest } from "@/lib/store/types";
+import type { Catalog, CheckIn, Collection, Level, ShopUse } from "@/lib/types";
 import { localizeCatalog, type CatalogTranslation } from "@/lib/catalog-i18n";
 import { ceutaEn } from "@/data/ceuta.en";
 import { useAppLang } from "@/i18n/app";
@@ -33,6 +33,9 @@ interface PassportContext {
   /** "anonymous": sellos solo en este móvil; "email": cuenta real. */
   account: "none" | "anonymous" | "email";
   checkIn(req: CheckInRequest): Promise<CheckInOutcome>;
+  /** Ventajas canjeadas y compras confirmadas en comercios. */
+  shopUses: ShopUse[];
+  confirmShopUse(req: ShopUseRequest): Promise<ShopUseOutcome>;
   celebration: Celebration | null;
   dismissCelebration(): void;
 }
@@ -50,6 +53,7 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
   const [lang] = useAppLang();
   const catalog = useMemo(() => localizeCatalog(source, TRANSLATIONS[source.city.slug]?.[lang] ?? null), [source, lang]);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [shopUses, setShopUses] = useState<ShopUse[]>([]);
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -88,10 +92,23 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
         if (alive) setLoadError(true);
       })
       .finally(() => alive && setReady(true));
+    store
+      .loadShopUses()
+      .then((u) => alive && setShopUses(u))
+      .catch((e) => console.error("[comercio]", e));
     return () => {
       alive = false;
     };
   }, [store, attempt]);
+
+  const confirmShopUse = useCallback(
+    async (req: ShopUseRequest) => {
+      const outcome = await store.confirmShopUse(req);
+      if (outcome.ok) setShopUses((u) => [...u, outcome.use]);
+      return outcome;
+    },
+    [store],
+  );
 
   const progress = useMemo(() => computeProgress(catalog, checkIns), [catalog, checkIns]);
   const visited = useMemo(() => new Set(checkIns.map((c) => c.place)), [checkIns]);
@@ -128,6 +145,8 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
     demo: isDemo,
     account,
     checkIn,
+    shopUses,
+    confirmShopUse,
     celebration,
     dismissCelebration: () => setCelebration(null),
   };

@@ -12,7 +12,28 @@ export const CATEGORY_GROUPS = [
   { slug: "vistas", categories: ["vistas", "naturaleza"] },
   { slug: "sabores", categories: ["sabores"] },
   { slug: "eventos", categories: ["evento"] },
+  // Capa aparte: los comercios solo salen en el mapa con este filtro puesto.
+  { slug: "comercio", categories: ["comercio"] },
 ] as const;
+
+/**
+ * Rubros de comercio: sirven para «¿dónde gasto el bono en…?». Un comercio lleva "comercio" y uno o más rubros.
+ * El filtro solo enseña los rubros que tienen algún comercio publicado.
+ */
+export const RUBROS = [
+  "cafe-te",
+  "alimentacion",
+  "bebe-infancia",
+  "moda",
+  "hogar",
+  "salud-belleza",
+  "libros-ocio",
+  "restauracion",
+] as const;
+
+export type Rubro = (typeof RUBROS)[number];
+
+export const isRubro = (c: string): c is Rubro => (RUBROS as readonly string[]).includes(c);
 
 export type CategoryGroup = (typeof CATEGORY_GROUPS)[number]["slug"];
 
@@ -53,6 +74,8 @@ export const GROUP_ICON: Record<CategoryGroup | "otro", string> = {
   vistas: '<path d="m3 19 6-10 4 6 2-3 6 7z"/>',
   // Vaso de té
   sabores: '<path d="M6 8h12l-1.5 11h-9zM9 4c0 1 1 1 1 2M13 4c0 1 1 1 1 2"/>',
+  // Bolsa de la compra
+  comercio: '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
   // Calendario
   eventos:
     '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',

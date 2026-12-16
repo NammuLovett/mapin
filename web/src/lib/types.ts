@@ -5,7 +5,8 @@ export type PlaceKind =
   | "fixed" // Lugar fijo: monumento, mirador. Curado por el equipo o el destino.
   | "community" // Local propuesto por la comunidad (3 recomendaciones de Vecinos).
   | "event" // Evento con fecha de inicio y fin.
-  | "custom"; // Costumbre: "Tómate un té moruno". Sin ubicación fija.
+  | "custom" // Costumbre: "Tómate un té moruno". Sin ubicación fija.
+  | "shop"; // Comercio local adherido. Sale por méritos, nadie paga por salir; no cuenta para niveles ni barrios.
 
 export type PlaceStatus = "pending" | "review" | "published" | "stale" | "archived";
 
@@ -66,6 +67,45 @@ export interface Place {
   more: string | null;
   /** De dónde sale cada dato del texto. */
   sources: Source[];
+  /** Solo comercios (kind "shop"): ventaja para quien sella y si la tienda confirma compras. */
+  shop: ShopInfo | null;
+}
+
+/** Qué ofrece un comercio adherido. La ventaja la pone la tienda; Mapin no cobra por salir. */
+export interface ShopInfo {
+  /** Ventaja tras sellar, p. ej. «10 % en tu compra». null si la tienda no ofrece nada. */
+  perk: { text: string; conditions: string | null } | null;
+  /** true: el personal puede confirmar compras (cuentan para campañas tipo «compra en 5 comercios»). */
+  purchases: boolean;
+  /** false mientras la tienda no haya confirmado por escrito la ventaja y los datos. */
+  confirmed: boolean;
+}
+
+/** Uso de un comercio confirmado por el personal en el móvil del cliente. */
+export type ShopUseKind = "perk" | "purchase";
+
+export interface ShopUse {
+  place: string; // slug
+  kind: ShopUseKind;
+  at: string; // ISO
+}
+
+/**
+ * Campaña de comercio (p. ej. de la Cámara de Comercio): «compra en 5 comercios distintos y entras en el sorteo».
+ * Va aparte de las colecciones para no tocar los niveles.
+ */
+export interface Campaign {
+  slug: string;
+  name: string;
+  /** Quién la organiza, tal cual se enseña: «Cámara de Comercio de Ceuta». */
+  organizer: string;
+  startsAt: string;
+  endsAt: string;
+  /** Comercios distintos con compra confirmada que hacen falta. */
+  distinctShops: number;
+  /** Solo cuentan comercios de estos rubros (categorías). Vacío: todos los adheridos. */
+  rubros: string[];
+  prize: string;
 }
 
 export interface Photo {
@@ -131,4 +171,6 @@ export interface Catalog {
   places: Place[];
   collections: Collection[];
   levels: Level[];
+  /** Campañas de comercio. Opcional: una ciudad puede no tener ninguna. */
+  campaigns?: Campaign[];
 }

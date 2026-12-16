@@ -1,7 +1,8 @@
 import { rejectionText, type CheckInRejection, type CheckInRequest } from "../checkin-rules";
 import { getSupabaseBrowser } from "../supabase-browser";
-import type { CheckIn } from "../types";
-import type { CheckInOutcome, PassportStore } from "./types";
+import type { ShopUseRejection } from "../shops";
+import type { CheckIn, ShopUse } from "../types";
+import type { CheckInOutcome, PassportStore, ShopUseOutcome, ShopUseRequest } from "./types";
 
 /**
  * Cartilla en Supabase. El primer check-in crea una sesión anónima
@@ -51,6 +52,32 @@ export function createSupabaseStore(): PassportStore {
         };
       } catch (err) {
         console.error("[check_in]", err);
+        return { ok: false, reason: "error" };
+      }
+    },
+    async loadShopUses() {
+      const sb = await getSupabaseBrowser();
+      const { data: s } = await sb.auth.getSession();
+      if (!s.session) return [];
+      const { data, error } = await sb.from("my_shop_uses").select("place, kind, at");
+      if (error) throw error;
+      return (data ?? []) as ShopUse[];
+    },
+    async confirmShopUse(req: ShopUseRequest): Promise<ShopUseOutcome> {
+      try {
+        const sb = await getSupabaseBrowser();
+        const { data, error } = await sb.rpc("use_shop", {
+          p_place: req.place,
+          p_kind: req.kind,
+          p_lat: req.position?.lat ?? null,
+          p_lng: req.position?.lng ?? null,
+        });
+        if (error) throw error;
+        const r = data as { ok: boolean; reason?: ShopUseRejection; distance?: number; at?: string };
+        if (!r.ok) return { ok: false, reason: r.reason ?? "error", distance: r.distance };
+        return { ok: true, use: { place: req.place, kind: req.kind, at: r.at ?? new Date().toISOString() } };
+      } catch (err) {
+        console.error("[use_shop]", err);
         return { ok: false, reason: "error" };
       }
     },

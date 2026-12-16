@@ -2,7 +2,7 @@ import type { Catalog } from "./types";
 
 /** Traducción parcial de un catálogo: lo que falte se queda en español. */
 export interface CatalogTranslation {
-  places: Record<string, { summary?: string; description?: string; tip?: string; howTo?: string; more?: string; photoAlt?: string }>;
+  places: Record<string, { summary?: string; description?: string; tip?: string; howTo?: string; more?: string; photoAlt?: string; perk?: string; perkConditions?: string }>;
   neighborhoods: Record<string, string>;
   categories: Record<string, string>;
   collections: Record<string, string>;
@@ -25,6 +25,10 @@ export function localizeCatalog(catalog: Catalog, tr: CatalogTranslation | null)
         howTo: x.howTo ?? p.howTo,
         more: x.more ?? p.more,
         photo: p.photo && x.photoAlt ? { ...p.photo, alt: x.photoAlt } : p.photo,
+        shop:
+          p.shop?.perk && (x.perk || x.perkConditions)
+            ? { ...p.shop, perk: { text: x.perk ?? p.shop.perk.text, conditions: x.perkConditions ?? p.shop.perk.conditions } }
+            : p.shop,
       };
     }),
     neighborhoods: catalog.neighborhoods.map((n) => ({ ...n, name: tr.neighborhoods[n.slug] ?? n.name })),
