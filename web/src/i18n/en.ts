@@ -169,7 +169,7 @@ export const en: Dictionary = {
         title: "Who we share it with",
         body: [
           "The providers that host Mapin (Supabase for the database and Vercel for the website), as processors.",
-          "Activity statistics are shared with city councils, tourist offices and other public bodies, which may pay Mapin for preparing them. They only contain totals for groups of 10 people or more, with no name, email or exact times, and only from people who accepted. We never sell or share data about an individual.",
+          "Activity statistics are shared with city councils, tourist offices and other public bodies. They only contain totals for groups of 10 people or more, with no name, email or exact times, and only from people who accepted. We never sell or share data about an individual.",
         ],
       },
       {

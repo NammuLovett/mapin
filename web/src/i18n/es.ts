@@ -171,7 +171,7 @@ export const es = {
         title: "Con quién se comparten",
         body: [
           "Con los proveedores que alojan Mapin (Supabase para la base de datos y Vercel para la web), como encargados del tratamiento.",
-          "Las estadísticas del análisis de uso se comparten con ayuntamientos, oficinas de turismo y otras instituciones públicas, que pueden pagar a Mapin por prepararlas. Solo llevan totales de grupos de 10 personas o más, sin nombre, correo ni horas exactas, y solo de quien lo ha aceptado. Nunca vendemos ni cedemos datos de una persona.",
+          "Las estadísticas del análisis de uso se comparten con ayuntamientos, oficinas de turismo y otras instituciones públicas. Solo llevan totales de grupos de 10 personas o más, sin nombre, correo ni horas exactas, y solo de quien lo ha aceptado. Nunca vendemos ni cedemos datos de una persona.",
         ],
       },
       {

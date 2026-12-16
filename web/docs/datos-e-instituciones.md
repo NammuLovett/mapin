@@ -32,5 +32,10 @@ entrega en `report_exports`. Devuelve JSON con:
 Garantías: solo personas con consentimiento; ninguna casilla con menos de k personas (k ≥ 10, no se puede
 bajar); sin horas exactas ni identificadores; cada dimensión del perfil por separado (no se cruzan edad × país).
 
+## Cobrar por los informes
+Aún no está decidido (Nammu, 16-12-2026). Los textos solo dicen que las estadísticas anónimas se comparten
+con ayuntamientos y oficinas de turismo. Si Mapin empieza a cobrar por ellas: actualizar la política de
+privacidad y el texto del consentimiento, subir `policyVersion` y avisar a los usuarios antes de la primera venta.
+
 ## Pendiente
 Decisiones de Nammu y revisión legal: ver el documento de diseño enlazado en el PR.

@@ -126,7 +126,7 @@ const es = {
     moreInfo: "Más información",
     moreInfoItems: [
       "Qué usamos: los sitios que sellas (con el mes y la franja del día, sin horas exactas), tus gustos y, si nos lo dices, de dónde vienes y tu edad.",
-      "Quién recibe las estadísticas: ayuntamientos, oficinas de turismo y otras instituciones públicas. Mapin puede cobrarles por preparar estos informes; así la app sigue siendo gratis para ti.",
+      "Quién recibe las estadísticas: ayuntamientos, oficinas de turismo y otras instituciones públicas. Solo reciben totales, para mejorar la ciudad.",
       "Lo que nunca reciben: tu nombre, tu correo ni nada que permita reconocerte.",
       "Si lo quitas, dejas de contar desde ese momento y se borran tu origen y tu edad.",
     ],
@@ -319,7 +319,7 @@ const en: AppText = {
     moreInfo: "More information",
     moreInfoItems: [
       "What we use: the places you stamp (with the month and time of day, never exact times), what you like and, if you tell us, where you're from and your age.",
-      "Who gets the statistics: city councils, tourist offices and other public bodies. Mapin may charge them for preparing these reports; that's how the app stays free for you.",
+      "Who gets the statistics: city councils, tourist offices and other public bodies. They only get totals, to improve the city.",
       "What they never get: your name, your email or anything that could identify you.",
       "If you turn it off, you stop counting from that moment and your origin and age are deleted.",
     ],
