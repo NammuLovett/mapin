@@ -69,6 +69,8 @@ const SRC = {
   puebloBaharat: { label: "El Pueblo de Ceuta: Baharat, una experiencia a granel (2021)", url: "https://www.elpueblodeceuta.es/art/55207/baharat-una-experiencia-a-granel-para-los-cinco-sentidos" },
   buscaBaharat: { label: "BuscaCeuta: Baharat", url: "https://www.buscaceuta.net/baharat" },
   faroCampero: { label: "El Faro de Ceuta: los corazones de pollo del campero (2025)", url: "https://elfarodeceuta.es/viscera-bocadillo-triunfa-corazones-pollo-campero/" },
+  faroLeyendas: { label: "El Faro de Ceuta: leyendas míticas y árabes de Ceuta (2023)", url: "https://elfarodeceuta.es/leyendas-miticas-arabes-ceuta/" },
+  faroOgigia: { label: "El Faro de Ceuta: Bucear en la isla de Ogigia (2019)", url: "https://elfarodeceuta.es/bucear-isla-ogigia" },
 } satisfies Record<string, Source>;
 
 const place = (p: Partial<Place> & Pick<Place, "slug" | "name" | "summary">): Place => ({
@@ -86,6 +88,7 @@ const place = (p: Partial<Place> & Pick<Place, "slug" | "name" | "summary">): Pl
   endsAt: null,
   venue: null,
   hours: null,
+  series: null,
   photo: null,
   howTo: null,
   more: null,
@@ -300,8 +303,10 @@ En la procesión por el nacimiento de Ganesha, la comitiva para en el Santuario 
     photo: commons("/img/lugares/fortaleza-del-hacho.webp", "Fortaleza de Monte Hacho, en Ceuta.jpg", "Esteban Romero", "CC BY-SA 2.0", "La fortaleza en la cima verde del Monte Hacho"),
     more: `El Monte Hacho mide 204 metros. Hay quien dice que es una de las Columnas de Hércules, la del lado africano, frente al Peñón de Gibraltar. La otra candidata es el Yebel Musa, en Marruecos.
 
-La fortaleza la empezaron los bizantinos y la ampliaron árabes, portugueses y españoles. Hoy la ocupa el Ejército, así que se ve desde fuera.`,
-    sources: [SRC.spainCultura, SRC.wikiHacho],
+La fortaleza la empezaron los bizantinos y la ampliaron árabes, portugueses y españoles. Hoy la ocupa el Ejército, así que se ve desde fuera.
+
+Los antiguos lo llamaban Abyla. Otra leyenda cuenta que el titán Atlas separó Europa y África apoyándose en dos columnas: Calpe, que es Gibraltar, y Abyla.`,
+    sources: [SRC.spainCultura, SRC.wikiHacho, SRC.faroLeyendas],
   }),
   place({
     slug: "ermita-de-san-antonio",
@@ -521,8 +526,10 @@ Esta costa es buena para ver la puesta de sol. Un poco más allá, en Benzú, ha
     photo: commons("/img/lugares/benzu-mujer-muerta.webp", 'La "mujer muerta" en su extensión.jpg', "Hansi_2010", "CC BY-SA 3.0", "Montañas que forman la silueta de la Mujer Muerta sobre el mar"),
     more: `El monte que forma la silueta es el Yebel Musa, en Marruecos. Mide 842 metros y está a unos 22 km de Ceuta. Visto desde Benzú parece una mujer tumbada boca arriba: de ahí el nombre.
 
-Según la leyenda, Hércules partió una montaña en dos: una mitad es el Peñón de Gibraltar y la otra, el Yebel Musa. En primavera y otoño pasan por aquí muchas aves que cruzan el Estrecho, como rapaces, grullas y cigüeñas.`,
-    sources: [SRC.repsolMusulmana, SRC.wikiMusa],
+Según la leyenda, Hércules partió una montaña en dos: una mitad es el Peñón de Gibraltar y la otra, el Yebel Musa. En primavera y otoño pasan por aquí muchas aves que cruzan el Estrecho, como rapaces, grullas y cigüeñas.
+
+Hay otra leyenda, la de la Odisea: la ninfa Calipso se quedó esperando a Ulises y acabó convertida en piedra. Esa sería la mujer tumbada que ves.`,
+    sources: [SRC.repsolMusulmana, SRC.wikiMusa, SRC.faroOgigia],
   }),
   // Costumbres ("Haz como un local")
   place({
@@ -606,7 +613,8 @@ Es una tradición de miles de años: hay rastro de salazones fenicias y romanas,
   }),
   // Eventos que se repiten cada año
   place({
-    slug: "romeria-san-antonio",
+    slug: "romeria-san-antonio-2027",
+    series: "romeria-san-antonio",
     kind: "event",
     name: "Romería de San Antonio",
     neighborhood: "monte-hacho",
@@ -620,7 +628,8 @@ Es una tradición de miles de años: hay rastro de salazones fenicias y romanas,
     sources: [SRC.romeria],
   }),
   place({
-    slug: "fiestas-patrona",
+    slug: "fiestas-patrona-2027",
+    series: "fiestas-patrona",
     kind: "event",
     name: "Fiestas de la Virgen de África",
     neighborhood: "centro",
@@ -759,6 +768,7 @@ export const ceuta: Catalog = {
       slug: "ruta-expres-48h",
       name: "Ruta Exprés 48 h",
       kind: "express",
+      theme: "clasica",
       color: "#293241",
       places: [
         "estacion-maritima",
@@ -775,6 +785,7 @@ export const ceuta: Catalog = {
       slug: "ruta-paseo-centro",
       name: "Paseo por el centro",
       kind: "express",
+      theme: "clasica",
       color: "#00AC8D",
       places: [
         "estacion-maritima",
@@ -792,6 +803,7 @@ export const ceuta: Catalog = {
       slug: "ruta-museos",
       name: "Ruta de los museos",
       kind: "express",
+      theme: "museos",
       color: "#2F80ED",
       places: ["basilica-tardorromana", "museo-del-revellin", "banos-arabes", "castillo-del-desnarigado"],
     },
@@ -799,8 +811,60 @@ export const ceuta: Catalog = {
       slug: "ruta-playas",
       name: "Ruta de las playas",
       kind: "express",
+      theme: "playas",
       color: "#EBBC2E",
       places: ["playa-del-sarchal", "playa-la-ribera", "playa-el-chorrillo", "playa-de-benitez", "calamocarro"],
+    },
+    {
+      slug: "ruta-historia",
+      name: "Ruta de la historia",
+      kind: "express",
+      theme: "historia",
+      intro: "De la muralla de los meriníes a los dragones de 1905: romanos, árabes, portugueses y españoles en un paseo.",
+      color: "#293241",
+      places: [
+        "murallas-merinies",
+        "murallas-reales",
+        "catedral",
+        "santuario-de-africa",
+        "plaza-de-africa",
+        "basilica-tardorromana",
+        "casa-de-los-dragones",
+        "banos-arabes",
+      ],
+    },
+    {
+      slug: "ruta-leyendas",
+      name: "Ruta de las leyendas",
+      kind: "express",
+      theme: "leyendas",
+      intro: "Hércules, Atlas, Calipso, un pirata sin nariz y unos dragones que desaparecieron. La última parada, Benzú, mejor en coche.",
+      color: "#7B4BB7",
+      places: [
+        "plaza-de-la-constitucion",
+        "santuario-de-africa",
+        "casa-de-los-dragones",
+        "fortaleza-del-hacho",
+        "castillo-del-desnarigado",
+        "benzu-mujer-muerta",
+      ],
+    },
+    {
+      slug: "ruta-vuelta-al-hacho",
+      name: "Vuelta al Hacho",
+      kind: "express",
+      theme: "deporte",
+      intro: "Lo que en Ceuta llaman «darle la vuelta al Hacho»: andando o corriendo, con el mar siempre al lado y subida al faro y la fortaleza. Hay cuestas: lleva agua.",
+      color: "#33B469",
+      places: [
+        "plaza-de-africa",
+        "playa-del-sarchal",
+        "castillo-del-desnarigado",
+        "faro-de-punta-almina",
+        "fortaleza-del-hacho",
+        "ermita-de-san-antonio",
+        "parque-maritimo",
+      ],
     },
     navidad2026,
   ],

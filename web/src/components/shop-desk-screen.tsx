@@ -261,7 +261,7 @@ export function ShopDeskScreen({ shops }: { shops: Place[] }) {
                 <li key={d.key} className="rounded-xl bg-white px-4 py-3">
                   <details>
                     <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-                      <span className="font-bold capitalize">{dayLabel(d.key)}</span>
+                      <span className="font-bold first-letter:uppercase">{dayLabel(d.key)}</span>
                       <span className="text-right tabular-nums">
                         <strong>{money(d.totalCents)}</strong>
                         <span className="block text-[14px] text-gris">{t.count(d.count)}</span>
@@ -291,7 +291,7 @@ export function ShopDeskScreen({ shops }: { shops: Place[] }) {
             <ul className="flex flex-col gap-2">
               {months.map((m) => (
                 <li key={m.key} className="flex items-center justify-between rounded-xl bg-white px-4 py-3">
-                  <span className="font-bold capitalize">{monthLabel(m.key)}</span>
+                  <span className="font-bold first-letter:uppercase">{monthLabel(m.key)}</span>
                   <span className="text-right tabular-nums">
                     <strong>{money(m.totalCents)}</strong>
                     <span className="block text-[14px] text-gris">{t.count(m.count)}</span>

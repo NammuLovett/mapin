@@ -110,7 +110,7 @@ export const ceutaEn: CatalogTranslation = {
       description: "From Monte Hacho you get views over all of Ceuta and the Strait of Gibraltar.",
       howTo: "At the top of Monte Hacho, about 2.5 km from Plaza de África. Go up by car or taxi, or walk if you like hills.",
       photoAlt: "The fortress on the green top of Monte Hacho",
-      more: "Monte Hacho is 204 metres high. Some say it's one of the Pillars of Hercules, the African one, facing the Rock of Gibraltar. The other candidate is Jebel Musa, in Morocco.\n\nThe fortress was started by the Byzantines and extended by Arabs, Portuguese and Spaniards. Today the army uses it, so you see it from outside.",
+      more: "Monte Hacho is 204 metres high. Some say it's one of the Pillars of Hercules, the African one, facing the Rock of Gibraltar. The other candidate is Jebel Musa, in Morocco.\n\nThe fortress was started by the Byzantines and extended by Arabs, Portuguese and Spaniards. Today the army uses it, so you see it from outside.\n\nIn ancient times it was called Abyla. Another legend says the titan Atlas pulled Europe and Africa apart, leaning on two columns: Calpe, which is Gibraltar, and Abyla.",
     },
     "ermita-de-san-antonio": {
       summary: "A hermitage and viewpoint. Every 13 June it fills up for the pilgrimage.",
@@ -204,7 +204,7 @@ export const ceutaEn: CatalogTranslation = {
       tip: "Come at sunset: the Dead Woman's silhouette stands out against the light.",
       howTo: "About 6 km from the centre along the north coast road. Best by car or taxi.",
       photoAlt: "Mountains forming the silhouette of the Dead Woman above the sea",
-      more: "The mountain that draws the silhouette is Jebel Musa, in Morocco. It's 842 metres high and about 22 km from Ceuta. Seen from Benzú it looks like a woman lying on her back: hence the name.\n\nLegend says Hercules split a mountain in two: one half is the Rock of Gibraltar, the other is Jebel Musa. In spring and autumn lots of birds cross the Strait here, like raptors, cranes and storks.",
+      more: "The mountain that draws the silhouette is Jebel Musa, in Morocco. It's 842 metres high and about 22 km from Ceuta. Seen from Benzú it looks like a woman lying on her back: hence the name.\n\nLegend says Hercules split a mountain in two: one half is the Rock of Gibraltar, the other is Jebel Musa. In spring and autumn lots of birds cross the Strait here, like raptors, cranes and storks.\n\nThere's another legend, from the Odyssey: the nymph Calypso waited for Ulysses and was turned to stone. She would be the woman lying down that you see.",
     },
     "te-moruno": {
       summary: "With fresh mint and nice and sweet. Any place that serves it counts.",
@@ -239,12 +239,12 @@ export const ceutaEn: CatalogTranslation = {
       summary: "Fried dough braids soaked in honey and topped with nuts. Ceuta's sweet.",
       description: "Made with flour, egg, oil, citrus peel and anise, sometimes with custard.",
     },
-    "romeria-san-antonio": {
+    "romeria-san-antonio-2027": {
       summary: "A day out on Monte Hacho: mass, a procession through the pine woods and blessed bread rolls.",
       description: "Every 13 June, a local holiday. Everything is free. Bring water, sun cream and comfy shoes.",
       howTo: "Pilgrims meet at the entrance of San Amaro park and walk up to the hermitage.",
     },
-    "fiestas-patrona": {
+    "fiestas-patrona-2027": {
       summary: "The patron saint goes out into the streets: flower offering on 4 August and procession on the 5th.",
       howTo: "It all happens around the sanctuary, on Plaza de África.",
     },
@@ -272,6 +272,11 @@ export const ceutaEn: CatalogTranslation = {
     "libros-ocio": "Books and leisure",
     restauracion: "Bars and restaurants",
   },
+  collectionIntros: {
+    "ruta-vuelta-al-hacho": "What Ceuta people call «darle la vuelta al Hacho», going round the Hacho: walking or running, with the sea always beside you and a climb to the lighthouse and the fortress. There are hills: bring water.",
+    "ruta-historia": "From the Marinid wall to the 1905 dragons: Romans, Arabs, Portuguese and Spaniards in one walk.",
+    "ruta-leyendas": "Hercules, Atlas, Calypso, a pirate with no nose and some dragons that vanished. The last stop, Benzú, is best by car.",
+  },
   collections: {
     "barrio-centro": "Centre",
     "barrio-puerto": "Port and La Ribera",
@@ -282,6 +287,9 @@ export const ceutaEn: CatalogTranslation = {
     "cuatro-culturas": "The four cultures",
     "ruta-museos": "Museum route",
     "ruta-playas": "Beach route",
+    "ruta-historia": "History route",
+    "ruta-leyendas": "Legends route",
+    "ruta-vuelta-al-hacho": "Around Monte Hacho",
     "navidad-2026": "Christmas in Ceuta 2026",
   },
   levels: {

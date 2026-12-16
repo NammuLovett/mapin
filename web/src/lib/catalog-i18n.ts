@@ -6,6 +6,8 @@ export interface CatalogTranslation {
   neighborhoods: Record<string, string>;
   categories: Record<string, string>;
   collections: Record<string, string>;
+  /** Texto de presentación de las rutas. */
+  collectionIntros?: Record<string, string>;
   levels: Record<number, { name?: string; rule?: string; unlocks?: string }>;
 }
 
@@ -33,7 +35,11 @@ export function localizeCatalog(catalog: Catalog, tr: CatalogTranslation | null)
     }),
     neighborhoods: catalog.neighborhoods.map((n) => ({ ...n, name: tr.neighborhoods[n.slug] ?? n.name })),
     categories: catalog.categories.map((c) => ({ ...c, name: tr.categories[c.slug] ?? c.name })),
-    collections: catalog.collections.map((c) => ({ ...c, name: tr.collections[c.slug] ?? c.name })),
+    collections: catalog.collections.map((c) => ({
+      ...c,
+      name: tr.collections[c.slug] ?? c.name,
+      intro: tr.collectionIntros?.[c.slug] ?? c.intro,
+    })),
     levels: catalog.levels.map((l) => ({ ...l, ...tr.levels[l.rank] })),
   };
 }

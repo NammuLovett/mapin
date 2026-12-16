@@ -30,10 +30,10 @@ for (const p of ceuta.places) {
     : "null";
   const loc = p.location ? `st_setsrid(st_makepoint(${p.location.lng}, ${p.location.lat}), 4326)::geography` : "null";
   out.push(
-    `insert into public.places (city_id, neighborhood_id, slug, kind, status, name, summary, description, tip_text, tip_author, location, indoor, best_with_wind, check_in_radius, starts_at, ends_at, venue, hours, photo, how_to, more, sources, shop) values (` +
+    `insert into public.places (city_id, neighborhood_id, slug, kind, status, name, summary, description, tip_text, tip_author, location, indoor, best_with_wind, check_in_radius, starts_at, ends_at, venue, hours, series, photo, how_to, more, sources, shop) values (` +
       [
         cityId, hood, q(p.slug), q(p.kind), q(p.status), q(p.name), q(p.summary), q(p.description),
-        q(p.tip?.text), q(p.tip?.author), loc, p.indoor, q(p.bestWithWind), p.checkInRadius, q(p.startsAt), q(p.endsAt), q(p.venue), q(p.hours),
+        q(p.tip?.text), q(p.tip?.author), loc, p.indoor, q(p.bestWithWind), p.checkInRadius, q(p.startsAt), q(p.endsAt), q(p.venue), q(p.hours), q(p.series),
         p.photo ? `${q(JSON.stringify(p.photo))}::jsonb` : "null", q(p.howTo), q(p.more), `${q(JSON.stringify(p.sources))}::jsonb`,
         p.shop ? `${q(JSON.stringify(p.shop))}::jsonb` : "null",
       ].join(", ") +
@@ -53,7 +53,7 @@ for (const c of ceuta.campaigns ?? []) {
 out.push(`insert into public.place_qr_tokens (place_id) select id from public.places where city_id = ${cityId};`);
 
 for (const c of ceuta.collections) {
-  out.push(`insert into public.collections (city_id, slug, name, kind, color) values (${cityId}, ${q(c.slug)}, ${q(c.name)}, ${q(c.kind)}, ${q(c.color)});`);
+  out.push(`insert into public.collections (city_id, slug, name, kind, color, theme, intro) values (${cityId}, ${q(c.slug)}, ${q(c.name)}, ${q(c.kind)}, ${q(c.color)}, ${q(c.theme ?? null)}, ${q(c.intro ?? null)});`);
   c.places.forEach((slug, i) =>
     out.push(
       `insert into public.collection_places (collection_id, place_id, position) select co.id, p.id, ${i} from public.collections co, public.places p where co.city_id = ${cityId} and co.slug = ${q(c.slug)} and p.city_id = ${cityId} and p.slug = ${q(slug)};`,
