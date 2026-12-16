@@ -1,0 +1,66 @@
+"use client";
+
+import type { Place } from "@/lib/types";
+import type { WeatherNow } from "@/lib/weather";
+import { useAppLang, useAppText } from "@/i18n/app";
+
+// Sin clave de AEMET se enseña un ejemplo marcado como tal, para que se vea cómo queda.
+const SAMPLE: WeatherNow = { rainProbability: 10, maxTemp: 22, sky: "Poco nuboso", wind: "levante", windSpeed: 20, source: "AEMET" };
+
+/** «Ahora mismo en Ceuta»: tiempo de hoy y la playa que mejor va con el viento. */
+export function WeatherCard({ weather, places, city }: { weather: WeatherNow | null; places: Place[]; city: string }) {
+  const t = useAppText();
+  const [lang] = useAppLang();
+  const sample = !weather;
+  const w = weather ?? SAMPLE;
+  const rainy = w.rainProbability >= 50;
+  const beach = w.wind ? places.find((p) => p.bestWithWind === w.wind && p.status === "published") : null;
+
+  return (
+    <section aria-labelledby="tiempo" className="rounded-xl bg-menta p-4 text-noche">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="tiempo" className="text-[14px] font-bold text-marca-texto">
+            {t.weather.title} {city}
+          </h2>
+          <p className="mt-0.5 flex items-baseline gap-2">
+            <span className="text-[32px] leading-none font-black tabular-nums">{w.maxTemp !== null ? `${w.maxTemp}°` : "–"}</span>
+            {lang === "es" && w.sky && <span className="text-[15px] font-semibold">{w.sky}</span>}
+          </p>
+        </div>
+        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-white">
+          {rainy ? (
+            <svg viewBox="0 0 24 24" className="size-7 text-info" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15Z" />
+              <path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="size-7 text-aviso" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+          )}
+        </span>
+      </div>
+      <dl className="mt-3 grid grid-cols-2 gap-2 text-[14px]">
+        <div className="rounded-md bg-white px-3 py-2">
+          <dt className="text-gris">{t.weather.wind}</dt>
+          <dd className="font-bold capitalize">
+            {w.wind ?? "–"}
+            {w.windSpeed !== null ? <span className="font-semibold text-gris normal-case"> · {w.windSpeed} km/h</span> : null}
+          </dd>
+        </div>
+        <div className="rounded-md bg-white px-3 py-2">
+          <dt className="text-gris">{t.weather.rain}</dt>
+          <dd className="font-bold tabular-nums">{w.rainProbability} %</dd>
+        </div>
+      </dl>
+      {beach && (
+        <p className="mt-3 text-[14px] leading-snug">
+          {t.weather.beach(w.wind!)} <strong>{beach.name}</strong>
+        </p>
+      )}
+      <p className="mt-2 text-[12px] text-gris">{sample ? t.weather.sample : t.weather.source}</p>
+    </section>
+  );
+}
