@@ -216,3 +216,23 @@ h3 {
   padding: 0 8px;
   font-size: 14px;
 }
+
+/* «Ahora en Ceuta» (pantalla): cada diapositiva entra con un fundido; también con movimiento reducido. */
+@keyframes now-fade {
+  from {
+    opacity: 0;
+  }
+}
+.now-fade {
+  animation: now-fade 600ms var(--ease-out);
+}
+
+/* Pantalla «Ahora en Ceuta»: la raíz escala con la ventana (16 px a 1920×1080); en vertical, con el ancho. */
+html[data-pantalla] {
+  font-size: min(0.8333vw, 1.4815vh);
+}
+@media (orientation: portrait) {
+  html[data-pantalla] {
+    font-size: 1.9vw;
+  }
+}
