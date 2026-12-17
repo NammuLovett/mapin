@@ -226,3 +226,13 @@ h3 {
 .now-fade {
   animation: now-fade 600ms var(--ease-out);
 }
+
+/* Pantalla «Ahora en Ceuta»: la raíz escala con la ventana (16 px a 1920×1080); en vertical, con el ancho. */
+html[data-pantalla] {
+  font-size: min(0.8333vw, 1.4815vh);
+}
+@media (orientation: portrait) {
+  html[data-pantalla] {
+    font-size: 1.9vw;
+  }
+}

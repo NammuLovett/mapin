@@ -138,9 +138,9 @@ export function NowScreen({
   const storm = stormWarning(w, s, c);
 
   return (
-    <main className="grid h-dvh w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-white text-noche">
-      <header className="flex items-center justify-between gap-12 px-16 pt-8 pb-6">
-        <div className="flex items-center gap-10">
+    <main className="grid h-dvh w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-white text-noche portrait:flex portrait:h-auto portrait:min-h-dvh portrait:flex-col portrait:overflow-visible">
+      <header className="flex items-center justify-between gap-12 px-16 pt-8 pb-6 portrait:gap-6 portrait:px-8">
+        <div className="flex items-center gap-10 portrait:flex-col portrait:items-start portrait:gap-4">
           <BrandLogo label="Mapin" className="h-[5.5rem] w-auto" />
           <h1 className="text-[4rem] leading-none font-black tracking-[-0.02em]">{t.title(catalog.city.name)}</h1>
         </div>
@@ -158,7 +158,7 @@ export function NowScreen({
         </div>
       </header>
 
-      <div className="grid min-h-0 grid-cols-[minmax(0,5fr)_minmax(0,8fr)] gap-10 px-16 pb-8">
+      <div className="grid min-h-0 grid-cols-[minmax(0,5fr)_minmax(0,8fr)] gap-10 px-16 pb-8 portrait:grid-cols-1 portrait:gap-6 portrait:px-8">
         <div className="flex min-h-0 flex-col gap-5">
           <WeatherPanel t={t} w={w} lang={lang} />
           <SeaPanel t={t} sea={s} />
@@ -166,7 +166,7 @@ export function NowScreen({
           <p className="mt-auto text-[1.125rem] text-gris">{sample ? t.sample : t.source}</p>
         </div>
 
-        <section aria-roledescription={t.carousel} aria-label={t.tipsTitle} className="relative min-h-0 overflow-hidden rounded-[1.75rem] bg-menta">
+        <section aria-roledescription={t.carousel} aria-label={t.tipsTitle} className="relative min-h-0 overflow-hidden rounded-[1.75rem] bg-menta portrait:order-first portrait:aspect-square">
           {current && (
             <div key={`${lang}-${index}`} className="now-fade absolute inset-0">
               {current.kind === "tip" && <TipSlide t={t} tip={current.tip} />}
@@ -177,7 +177,7 @@ export function NowScreen({
         </section>
       </div>
 
-      <footer className="flex items-center gap-10 bg-noche px-16 py-5 text-white">
+      <footer className="flex items-center gap-10 bg-noche px-16 py-5 text-white portrait:mt-auto portrait:gap-6 portrait:px-8 portrait:py-8">
         {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático del QR, no necesita optimizar */}
         <img src="/img/qr-mapa.svg" alt={t.qrAlt} width={168} height={168} className="size-[9rem] rounded-[1.125rem] bg-white p-2" />
         <div className="min-w-0 flex-1">
