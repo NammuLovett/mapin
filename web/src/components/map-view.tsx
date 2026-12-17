@@ -228,7 +228,7 @@ function panelPadding() {
  * Pasa el estilo de OpenFreeMap a las tintas de Mapin (DESIGN.md): papel blanco, agua verde claro,
  * parques amarillo cartel, calles blancas con borde gris y rótulos en tinta azul marino.
  */
-function inkStyle(m: maplibregl.Map) {
+export function inkStyle(m: maplibregl.Map) {
   const set = (id: string, prop: string, value: string | number) => {
     try {
       m.setPaintProperty(id, prop as Parameters<typeof m.setPaintProperty>[1], value);
