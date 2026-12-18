@@ -5,6 +5,7 @@ import { useGestionText } from "@/i18n/gestion";
 import { GestionFailure, type GestionApi } from "@/lib/gestion/data";
 import { exportCsv, exportJson, parseImport, planImport, templateCsv, templateJson, type ImportItem, type PlanRow } from "@/lib/gestion/transfer";
 import type { GestionCity, GestionPlace } from "@/lib/gestion/types";
+import { IntakeCard } from "./intake-card";
 import { Card, Field, Note, download, input, shadow } from "./ui";
 
 const ACTION_CLS: Record<PlanRow["action"], string> = {
@@ -267,6 +268,7 @@ export function DataView({
           </div>
         </div>
       </Card>
+      {canEdit && <IntakeCard api={api} city={city.slug} />}
     </div>
   );
 }

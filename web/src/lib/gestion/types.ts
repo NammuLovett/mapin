@@ -102,7 +102,7 @@ export interface Proposal {
   status: "pending" | "accepted" | "rejected";
   reviewedAt: string | null;
   reviewNote: string | null;
-  channel: "gestion" | "formulario";
+  channel: "gestion" | "formulario" | "api";
   contactName: string | null;
   contact: string | null;
   /** El sitio tal como está ahora (null si es nuevo). */
@@ -121,4 +121,15 @@ export interface PublicProposal {
   description: string | null;
   location: { lat: number; lng: number } | null;
   sourceUrl: string | null;
+}
+
+/** Clave de la entrada automática (API). La clave entera solo se ve al crearla. */
+export interface IntakeKey {
+  id: number;
+  label: string;
+  prefix: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+  /** Propuestas que han entrado con ella en las últimas 24 h. */
+  today: number;
 }

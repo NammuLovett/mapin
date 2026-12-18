@@ -7,7 +7,7 @@ import type { Catalog } from "@/lib/types";
 import { blankPlace } from "./blank";
 import { demoPeople, demoStaffSeed, simulate } from "./demo";
 import { computeStats, todayInCeuta } from "./stats";
-import type { Bucket, GestionCity, GestionMe, GestionPlace, GestionStats, PeoplePage, PlaceEdit, Proposal, PublicProposal, StaffMember, StaffRole } from "./types";
+import type { Bucket, GestionCity, GestionMe, IntakeKey, GestionPlace, GestionStats, PeoplePage, PlaceEdit, Proposal, PublicProposal, StaffMember, StaffRole } from "./types";
 import type { ImportItem } from "./transfer";
 
 /**
@@ -29,6 +29,7 @@ export type GestionError =
   | "not_pending"
   | "empty_file"
   | "too_many_rows"
+  | "label_required"
   | "unknown";
 
 export class GestionFailure extends Error {
@@ -60,6 +61,11 @@ export interface GestionApi {
   propose(city: string, items: ImportItem[], source: string): Promise<number>;
   proposals(city: string, status: "pending" | "all"): Promise<Proposal[]>;
   review(city: GestionCity, id: number, accept: boolean, note: string, apply?: boolean): Promise<void>;
+  /** Editor: claves de la entrada automática (API). */
+  intakeKeys(city: string): Promise<IntakeKey[]>;
+  /** Devuelve la clave entera; no se vuelve a poder ver. */
+  createIntakeKey(city: string, label: string): Promise<string>;
+  revokeIntakeKey(city: string, id: number): Promise<void>;
 }
 
 /** Formulario público: cualquiera, sin cuenta. Devuelve el slug propuesto. */
@@ -112,7 +118,7 @@ function fail(error: { message?: string } | null): never {
   const m = error?.message ?? "";
   const known: GestionError[] = [
     "forbidden", "bad_slug", "name_required", "location_required", "too_far_from_city", "event_dates_required", "no_such_user",
-    "rate_limited", "not_pending", "empty_file", "too_many_rows",
+    "rate_limited", "not_pending", "empty_file", "too_many_rows", "label_required",
   ];
   throw new GestionFailure(known.find((k) => m.includes(k)) ?? "unknown");
 }
@@ -152,12 +158,16 @@ const supabaseApi: GestionApi = {
   propose: (city, items, source) => rpc("gestion_propose", { p_city: city, p_places: items, p_source: source || null }),
   proposals: (city, status) => rpc("gestion_proposals", { p_city: city, p_status: status }),
   review: (city, id, accept, note, apply = true) => rpc("gestion_review", { p_id: id, p_accept: accept, p_note: note || null, p_apply: apply }),
+  intakeKeys: (city) => rpc("gestion_intake_keys", { p_city: city }),
+  createIntakeKey: (city, label) => rpc("gestion_intake_key_create", { p_city: city, p_label: label }),
+  revokeIntakeKey: (_city, id) => rpc("gestion_intake_key_revoke", { p_id: id }),
 };
 
 // ---------------------------------------------------------------------------
 // Demo: catálogo de ejemplo + cambios en localStorage
 // ---------------------------------------------------------------------------
 const KEY_PLACES = "mapin-gestion-demo-sitios";
+const KEY_INTAKE = "mapin-gestion-demo-claves";
 const KEY_HISTORY = "mapin-gestion-demo-historial";
 const KEY_STAFF = "mapin-gestion-demo-equipo";
 const KEY_PROPOSALS = "mapin-gestion-demo-propuestas";
@@ -332,12 +342,29 @@ function demoApi(catalog: Catalog): GestionApi {
       p.reviewNote = note || null;
       write(KEY_PROPOSALS, list);
     },
+    async intakeKeys() {
+      return read<IntakeKey[]>(KEY_INTAKE, []);
+    },
+    async createIntakeKey(_city, label) {
+      const role = demoRole();
+      if (role !== "admin" && role !== "editor") throw new GestionFailure("forbidden");
+      if (label.trim().length < 2) throw new GestionFailure("label_required");
+      const bytes = crypto.getRandomValues(new Uint8Array(24));
+      const key = "mapin_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      const list = read<IntakeKey[]>(KEY_INTAKE, []);
+      list.unshift({ id: Date.now(), label: label.trim().slice(0, 80), prefix: key.slice(0, 12), createdAt: new Date().toISOString(), lastUsedAt: null, today: 0 });
+      write(KEY_INTAKE, list);
+      return key;
+    },
+    async revokeIntakeKey(_city, id) {
+      write(KEY_INTAKE, read<IntakeKey[]>(KEY_INTAKE, []).filter((k) => k.id !== id));
+    },
   };
 }
 
 /** Borra los cambios de prueba del modo demo. */
 export function resetDemo() {
-  for (const k of [KEY_PLACES, KEY_HISTORY, KEY_STAFF, KEY_PROPOSALS]) localStorage.removeItem(k);
+  for (const k of [KEY_PLACES, KEY_HISTORY, KEY_STAFF, KEY_PROPOSALS, KEY_INTAKE]) localStorage.removeItem(k);
 }
 
 export function gestionApi(catalog: Catalog): GestionApi {

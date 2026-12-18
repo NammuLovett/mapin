@@ -10,8 +10,9 @@ import { PlaceEditor } from "./place-editor";
 import { Note, Spinner, chip, input, shadow } from "./ui";
 
 /** Bandeja de propuestas: lo que suben colaboradores y el formulario público. El editor acepta o rechaza. */
-/** Un sitio o evento nuevo sin punto no se puede publicar: hay que marcarlo antes en el editor. */
-const needsPoint = (x: Proposal) => x.isNew && x.data.kind !== "custom" && !x.data.location;
+/** Un sitio o evento nuevo sin punto (o un evento sin fechas) no se puede publicar: se completa antes en el editor. */
+const needsPoint = (x: Proposal) =>
+  x.isNew && ((x.data.kind !== "custom" && !x.data.location) || (x.data.kind === "event" && (!x.data.startsAt || !x.data.endsAt)));
 
 export function ProposalsView({
   api,
@@ -141,8 +142,8 @@ export function ProposalsView({
                     </p>
                     <h2 className="mt-1.5 text-[21px] font-black">{name}</h2>
                     <p className="text-[14px] text-gris">
-                      {x.channel === "formulario" ? p.viaForm : p.from(x.by)}
-                      {x.source && x.channel !== "formulario" ? ` · ${x.source}` : ""} · {when(x.at)}
+                      {x.channel === "formulario" ? p.viaForm : x.channel === "api" ? p.viaApi(x.source ?? "") : p.from(x.by)}
+                      {x.source && x.channel === "gestion" ? ` · ${x.source}` : ""} · {when(x.at)}
                     </p>
                     {canEdit && (x.contactName || x.contact) && (
                       <p className="mt-1 text-[15px]">

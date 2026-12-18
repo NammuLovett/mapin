@@ -43,7 +43,15 @@ y se revisa en **Propuestas** (Aceptar, Revisar en el editor o Rechazar, con not
    Límites: 5 al día por persona y 200 al día por ciudad; campo trampa y 3 s mínimos contra robots.
    El enlace y el QR para imprimir están en Importar y exportar.
 
-Una propuesta nueva sin punto en el mapa no se puede publicar directamente: hay que marcarlo en el editor.
+3. **Entrada automática (API)** `POST /api/propuestas`: para que un formulario que ya exista (p. ej. el de la
+   oficina de turismo), una web o una hoja de cálculo manden eventos solos. Cada fuente tiene su clave
+   (`intake_keys`, se crea y se quita en Importar y exportar; se guarda solo su huella sha256). La clave va en
+   `Authorization: Bearer …`, `X-Mapin-Key` o `?clave=`. Acepta JSON (registro, lista o `{items: […]}`),
+   formularios urlencoded/multipart y webhooks `[{label, value}]`, con nombres de campo en español o inglés
+   (`src/lib/gestion/intake.ts`). Tolerante: lo que falta lo completa el editor; un envío repetido se ignora.
+   50 por envío y 300 al día por clave. En modo demo contesta lo que habría propuesto sin guardarlo.
+
+Una propuesta nueva sin punto en el mapa (o un evento sin fechas) no se puede publicar directamente: se completa en el editor.
 
 ## Importar y exportar
 
