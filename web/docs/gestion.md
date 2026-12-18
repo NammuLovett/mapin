@@ -9,6 +9,7 @@ dar acceso a una institución (ayuntamiento, oficina de turismo) solo a la suya.
 | --- | --- | --- |
 | Admin Mapin | `profiles.role = 'admin'` | Todas las ciudades. Sitios, eventos, estadísticas, **Personas** y **Equipo**. |
 | Editor | `city_staff.role = 'editor'` | Su ciudad: crear y editar sitios y eventos, ver estadísticas. |
+| Colaborador | `city_staff.role = 'colaborador'` | Su ciudad (p. ej. la oficina de turismo): ve sitios y eventos y **propone** cambios o altas, sueltos o en bloque. No guarda nada directamente. |
 | Solo lectura | `city_staff.role = 'lector'` | Su ciudad: verlo todo sin guardar nada. |
 
 Una sola base de datos para todas las ciudades. Lo que ve cada uno lo decide la base de datos
@@ -30,6 +31,32 @@ Mismas reglas que `institution_report()`:
 Periodos: 7 días, 30 días, 3 meses, 12 meses, este año o fechas a mano; por día, semana o mes.
 Descargas: tres CSV (punto y coma y coma decimal, para Excel) y el informe en PDF con la ventana de imprimir.
 
+## Entrada externa: propuestas
+
+Nada de fuera sale en el mapa sin que un editor lo acepte. Todo cae en la tabla `place_proposals`
+y se revisa en **Propuestas** (Aceptar, Revisar en el editor o Rechazar, con nota). Dos caminos:
+
+1. **Colaborador** con cuenta: propone desde la ficha o importando un archivo (`gestion_propose`).
+2. **Formulario público** `/proponer` (sin cuenta, sin indexar): cualquiera propone un evento o un sitio
+   (`propose_public`, con sesión anónima). Campos limitados (nombre, fechas, lugar, horario, textos, punto
+   opcional, enlace a la fuente) y contacto opcional, que solo ve el equipo de la ciudad.
+   Límites: 5 al día por persona y 200 al día por ciudad; campo trampa y 3 s mínimos contra robots.
+   El enlace y el QR para imprimir están en Importar y exportar.
+
+Una propuesta nueva sin punto en el mapa no se puede publicar directamente: hay que marcarlo en el editor.
+
+## Importar y exportar
+
+- **Exportar**: todo en JSON (formato `mapin-sitios` v1, lo mejor para trabajar con una IA) o en CSV para Excel.
+- **Plantillas**: JSON con ejemplo y explicación de cada campo dentro (`_ayuda`), y CSV.
+- **Importar** JSON o CSV (máximo 500 filas): antes de guardar se ve fila a fila qué es nuevo, qué cambia,
+  qué queda igual y qué tiene errores. Basta con traer el `slug` y los campos que cambian; los que no vienen
+  no se tocan. Se guarda todo o nada (`gestion_import`); los nuevos sin estado nacen en borrador.
+  Un editor también puede mandarlo como propuestas; un colaborador siempre lo manda como propuestas.
+
+Flujo con IA: exportar JSON → pasárselo a la IA con la plantilla y pedirle los cambios → importar lo que devuelva
+→ revisar la vista previa → guardar.
+
 ## Personas (solo Admin Mapin)
 
 Listado de cuentas para soporte: código, correo, alta, última vez, sellos y si dio permiso de análisis.
@@ -43,10 +70,12 @@ Tampoco están aquí: fotos (licencia y crédito), traducción al inglés, comer
 ## Modo demo
 
 Sin variables de Supabase: catálogo de ejemplo, cambios guardados en el navegador (`localStorage`),
-estadísticas y cuentas **simuladas** (lo pone en pantalla) y un selector «Ver como» para probar los tres roles.
+estadísticas y cuentas **simuladas** (lo pone en pantalla) y un selector «Ver como» para probar los cuatro roles. Las propuestas del formulario se guardan también en el navegador.
 
 ## Pendiente
 
-- Aplicar la migración `20261217230000_gestion.sql` en Supabase y nombrar el primer Admin Mapin.
+- Aplicar las migraciones `20261217230000_gestion.sql` y `20261218080000_gestion_importar.sql` en Supabase y nombrar el primer Admin Mapin.
 - Con Supabase activado, el mapa público lee de la base de datos: lo editado aquí sale en el mapa.
   En modo demo, lo editado solo se ve en la gestión.
+- El formulario público guarda nombre y contacto de quien propone (opcional): añadir una línea en la política
+  de privacidad antes de abrirlo al público.

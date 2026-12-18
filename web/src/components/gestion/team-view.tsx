@@ -17,7 +17,7 @@ export function TeamView({ api, cities }: { api: GestionApi; cities: GestionCity
   const [email, setEmail] = useState("");
   const [org, setOrg] = useState("");
   const [city, setCity] = useState(cities[0]?.slug ?? "");
-  const [role, setRole] = useState<"editor" | "lector">("editor");
+  const [role, setRole] = useState<"editor" | "lector" | "colaborador">("editor");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirm, setConfirm] = useState<string | null>(null);
 
@@ -124,8 +124,9 @@ export function TeamView({ api, cities }: { api: GestionApi; cities: GestionCity
           </Field>
           <Field label={m.role} help={t.roleHelp[role]}>
             {(id, d) => (
-              <select id={id} aria-describedby={d} value={role} onChange={(e) => setRole(e.target.value as "editor" | "lector")} className={input}>
+              <select id={id} aria-describedby={d} value={role} onChange={(e) => setRole(e.target.value as "editor" | "lector" | "colaborador")} className={input}>
                 <option value="editor">{t.roles.editor}</option>
+                <option value="colaborador">{t.roles.colaborador}</option>
                 <option value="lector">{t.roles.lector}</option>
               </select>
             )}

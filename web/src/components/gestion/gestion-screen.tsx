@@ -10,14 +10,16 @@ import { todayInCeuta } from "@/lib/gestion/stats";
 import type { GestionCity, GestionMe, GestionPlace, StaffRole } from "@/lib/gestion/types";
 import { getSupabaseBrowser } from "@/lib/supabase-browser";
 import type { Catalog } from "@/lib/types";
+import { DataView } from "./data-view";
 import { PeopleView } from "./people-view";
+import { ProposalsView } from "./proposals-view";
 import { PlaceEditor, blankPlace } from "./place-editor";
 import { PlacesView } from "./places-view";
 import { StatsView } from "./stats-view";
 import { TeamView } from "./team-view";
 import { Note, Spinner, input } from "./ui";
 
-type Section = "estadisticas" | "sitios" | "eventos" | "personas" | "equipo";
+type Section = "estadisticas" | "sitios" | "eventos" | "datos" | "propuestas" | "personas" | "equipo";
 
 // La sección va en el hash (#sitios/plaza-de-africa): se puede compartir un enlace y el botón atrás funciona.
 function subscribe(cb: () => void) {
@@ -33,6 +35,8 @@ const ICONS: Record<Section, string> = {
   estadisticas: "M4 20V10m6 10V4m6 16v-7m4 7H3",
   sitios: "M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
   eventos: "M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z",
+  datos: "M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2",
+  propuestas: "M4 13h4l2 3h4l2-3h4M5 5h14l1 8v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6l1-8Z",
   personas: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0m1-10a3 3 0 1 0 0-6m5 16a6 6 0 0 0-4-5.7",
   equipo: "M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4",
 };
@@ -89,10 +93,30 @@ export function GestionScreen({ catalog }: { catalog: Catalog }) {
   }, [api, city]);
 
   const [sectionRaw, detail] = hash.split("/");
-  const isAdmin = city?.role === "admin";
   const canEdit = city?.role === "admin" || city?.role === "editor";
-  const sections: Section[] = isAdmin ? ["estadisticas", "sitios", "eventos", "personas", "equipo"] : ["estadisticas", "sitios", "eventos"];
-  const section: Section = (sections as string[]).includes(sectionRaw) ? (sectionRaw as Section) : "estadisticas";
+  const sections: Section[] = {
+    admin: ["estadisticas", "sitios", "eventos", "datos", "propuestas", "personas", "equipo"],
+    editor: ["estadisticas", "sitios", "eventos", "datos", "propuestas"],
+    colaborador: ["sitios", "eventos", "datos", "propuestas"],
+    lector: ["estadisticas", "sitios", "eventos"],
+  }[city?.role ?? "lector"] as Section[];
+  const section: Section = (sections as string[]).includes(sectionRaw) ? (sectionRaw as Section) : sections[0];
+  const [pending, setPending] = useState(0);
+  const [reloadKey, setReloadKey] = useState(0);
+  useEffect(() => {
+    if (!city || !sections.includes("propuestas")) return;
+    let live = true;
+    api.proposals(city.slug, "pending").then((l) => live && setPending(l.length), () => {});
+    return () => {
+      live = false;
+    };
+    // sections depende solo del rol, que ya va en city.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [api, city, reloadKey]);
+  const refresh = () => {
+    setReloadKey((k) => k + 1);
+    if (city) api.places(city.slug).then(setPlaces, () => {});
+  };
   const hoods = useMemo(() => new Map(lists?.neighborhoods.map((n) => [n.slug, n.name])), [lists]);
 
   function setDemoRole(r: StaffRole) {
@@ -111,6 +135,8 @@ export function GestionScreen({ catalog }: { catalog: Catalog }) {
     estadisticas: t.nav.stats,
     sitios: t.nav.places,
     eventos: t.nav.events,
+    datos: t.nav.data,
+    propuestas: t.nav.proposals,
     personas: t.nav.people,
     equipo: t.nav.team,
   };
@@ -171,13 +197,16 @@ export function GestionScreen({ catalog }: { catalog: Catalog }) {
         onNew={() => go(`${section}/nuevo`)}
       />
     );
-  } else if (section === "personas") content = <PeopleView api={api} />;
+  } else if (section === "datos") content = <DataView api={api} city={city} places={places} canEdit={canEdit} onImported={refresh} />;
+  else if (section === "propuestas")
+    content = <ProposalsView api={api} city={city} canEdit={canEdit} neighborhoods={hoods} lists={lists} onChanged={refresh} />;
+  else if (section === "personas") content = <PeopleView api={api} />;
   else content = <TeamView api={api} cities={me!.cities} />;
 
   const navItem = (s: Section, mobile: boolean) => {
     const on = section === s;
     return (
-      <li key={s} className={mobile ? "shrink-0" : ""}>
+      <li key={s} className={mobile ? "relative shrink-0" : "relative"}>
         <a
           href={`#${s}`}
           aria-current={on ? "page" : undefined}
@@ -189,6 +218,12 @@ export function GestionScreen({ catalog }: { catalog: Catalog }) {
         >
           {!mobile && <Icon d={ICONS[s]} />}
           {label[s]}
+          {s === "propuestas" && pending > 0 && canEdit && (
+            <span className={`ml-auto rounded-full px-2 text-[13px] tabular-nums ${on ? "bg-white text-marca-texto" : "bg-aviso text-noche"}`}>
+              <span className="sr-only">{t.proposals.count(pending)}: </span>
+              <span aria-hidden="true">{pending}</span>
+            </span>
+          )}
         </a>
       </li>
     );
@@ -202,7 +237,7 @@ export function GestionScreen({ catalog }: { catalog: Catalog }) {
             {t.demoRole}
           </label>
           <select id="rol-demo" value={role} onChange={(e) => setDemoRole(e.target.value as StaffRole)} className={`${input} mt-1`}>
-            {(["admin", "editor", "lector"] as const).map((r) => (
+            {(["admin", "editor", "colaborador", "lector"] as const).map((r) => (
               <option key={r} value={r}>
                 {t.roles[r]}
               </option>

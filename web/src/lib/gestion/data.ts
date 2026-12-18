@@ -4,9 +4,11 @@ import { distanceMeters } from "@/lib/geo";
 import { isDemo } from "@/lib/env";
 import { getSupabaseBrowser } from "@/lib/supabase-browser";
 import type { Catalog } from "@/lib/types";
+import { blankPlace } from "./blank";
 import { demoPeople, demoStaffSeed, simulate } from "./demo";
 import { computeStats, todayInCeuta } from "./stats";
-import type { Bucket, GestionCity, GestionMe, GestionPlace, GestionStats, PeoplePage, PlaceEdit, StaffMember, StaffRole } from "./types";
+import type { Bucket, GestionCity, GestionMe, GestionPlace, GestionStats, PeoplePage, PlaceEdit, Proposal, PublicProposal, StaffMember, StaffRole } from "./types";
+import type { ImportItem } from "./transfer";
 
 /**
  * Datos de la gestión. Con Supabase, todo pasa por las funciones gestion_* (que comprueban el rol).
@@ -23,6 +25,10 @@ export type GestionError =
   | "too_far_from_city"
   | "event_dates_required"
   | "no_such_user"
+  | "rate_limited"
+  | "not_pending"
+  | "empty_file"
+  | "too_many_rows"
   | "unknown";
 
 export class GestionFailure extends Error {
@@ -48,6 +54,34 @@ export interface GestionApi {
   staff(): Promise<StaffMember[]>;
   grant(email: string, city: string, role: Exclude<StaffRole, "admin">, organization: string): Promise<void>;
   revoke(email: string, city: string): Promise<void>;
+  /** Editor: guarda en bloque (todo o nada). */
+  importPlaces(city: GestionCity, items: ImportItem[]): Promise<{ created: number; updated: number }>;
+  /** Colaborador (o editor): manda a la bandeja. */
+  propose(city: string, items: ImportItem[], source: string): Promise<number>;
+  proposals(city: string, status: "pending" | "all"): Promise<Proposal[]>;
+  review(city: GestionCity, id: number, accept: boolean, note: string, apply?: boolean): Promise<void>;
+}
+
+/** Formulario público: cualquiera, sin cuenta. Devuelve el slug propuesto. */
+export async function proposePublic(city: string, item: PublicProposal, contactName: string, contact: string): Promise<string> {
+  if (isDemo) {
+    const list = read<Proposal[]>(KEY_PROPOSALS, []);
+    const today = list.filter((p) => p.channel === "formulario" && Date.now() - Date.parse(p.at) < 86_400_000);
+    if (today.length >= 5) throw new GestionFailure("rate_limited");
+    const slug = slugify(item.name) || "propuesta";
+    const { sourceUrl, ...rest } = item;
+    const data: Partial<GestionPlace> = {
+      ...Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== null && v !== "")),
+      ...(item.kind === "event" ? { categories: ["evento"] } : {}),
+      ...(sourceUrl ? { sources: [{ label: "Enlace de quien lo propone", url: sourceUrl }] } : {}),
+    };
+    addDemoProposals([{ slug, data, isNew: true, source: "Formulario público", channel: "formulario", contactName: contactName || null, contact: contact || null }]);
+    return slug;
+  }
+  const sb = await getSupabaseBrowser();
+  const { data: session } = await sb.auth.getSession();
+  if (!session.session) await sb.auth.signInAnonymously();
+  return rpc("propose_public", { p_city: city, p_item: item, p_contact_name: contactName || null, p_contact: contact || null });
 }
 
 /** Las mismas comprobaciones que gestion_save_place(), para avisar antes de guardar. */
@@ -76,7 +110,10 @@ export function slugify(name: string): string {
 // ---------------------------------------------------------------------------
 function fail(error: { message?: string } | null): never {
   const m = error?.message ?? "";
-  const known: GestionError[] = ["forbidden", "bad_slug", "name_required", "location_required", "too_far_from_city", "event_dates_required", "no_such_user"];
+  const known: GestionError[] = [
+    "forbidden", "bad_slug", "name_required", "location_required", "too_far_from_city", "event_dates_required", "no_such_user",
+    "rate_limited", "not_pending", "empty_file", "too_many_rows",
+  ];
   throw new GestionFailure(known.find((k) => m.includes(k)) ?? "unknown");
 }
 
@@ -111,6 +148,10 @@ const supabaseApi: GestionApi = {
   grant: (email, city, role, organization) =>
     rpc("gestion_grant", { p_email: email, p_city: city, p_role: role, p_organization: organization || null }),
   revoke: (email, city) => rpc("gestion_revoke", { p_email: email, p_city: city }),
+  importPlaces: (city, items) => rpc("gestion_import", { p_city: city.slug, p_places: items }),
+  propose: (city, items, source) => rpc("gestion_propose", { p_city: city, p_places: items, p_source: source || null }),
+  proposals: (city, status) => rpc("gestion_proposals", { p_city: city, p_status: status }),
+  review: (city, id, accept, note, apply = true) => rpc("gestion_review", { p_id: id, p_accept: accept, p_note: note || null, p_apply: apply }),
 };
 
 // ---------------------------------------------------------------------------
@@ -119,6 +160,7 @@ const supabaseApi: GestionApi = {
 const KEY_PLACES = "mapin-gestion-demo-sitios";
 const KEY_HISTORY = "mapin-gestion-demo-historial";
 const KEY_STAFF = "mapin-gestion-demo-equipo";
+const KEY_PROPOSALS = "mapin-gestion-demo-propuestas";
 export const KEY_ROLE = "mapin-gestion-demo-rol";
 
 function read<T>(key: string, fallback: T): T {
@@ -133,7 +175,7 @@ const write = (key: string, v: unknown) => localStorage.setItem(key, JSON.string
 
 export function demoRole(): StaffRole {
   const r = typeof localStorage === "undefined" ? null : localStorage.getItem(KEY_ROLE);
-  return r === "editor" || r === "lector" ? r : "admin";
+  return r === "editor" || r === "lector" || r === "colaborador" ? r : "admin";
 }
 
 /** Qué cambió entre dos versiones, con los mismos nombres de campo que el historial de SQL. */
@@ -149,6 +191,22 @@ function diff(a: GestionPlace | undefined, b: GestionPlace): PlaceEdit["changes"
     if (JSON.stringify(from) !== JSON.stringify(to)) out[f] = { from, to };
   }
   return out;
+}
+
+type NewProposal = Pick<Proposal, "slug" | "data" | "isNew" | "source" | "channel" | "contactName" | "contact">;
+
+function addDemoProposals(items: NewProposal[]) {
+  const list = read<Proposal[]>(KEY_PROPOSALS, []);
+  let id = list.reduce((m, p) => Math.max(m, p.id), 0);
+  const by = { admin: "admin@mapin (demo)", editor: "editora@ejemplo.org (demo)", colaborador: "turismo@ejemplo.org (demo)", lector: "—" }[demoRole()];
+  const at = new Date().toISOString();
+  for (const it of items) {
+    const { status: _s, updatedAt: _u, ...data } = it.data;
+    void _s;
+    void _u;
+    list.unshift({ ...it, data, id: ++id, by: it.channel === "formulario" ? "—" : by, at, status: "pending", reviewedAt: null, reviewNote: null, current: null });
+  }
+  write(KEY_PROPOSALS, list);
 }
 
 function demoApi(catalog: Catalog): GestionApi {
@@ -175,7 +233,7 @@ function demoApi(catalog: Catalog): GestionApi {
       return { neighborhoods: catalog.neighborhoods.map(({ slug, name }) => ({ slug, name })), categories: catalog.categories };
     },
     async save(c, place, isNew) {
-      if (demoRole() === "lector") throw new GestionFailure("forbidden");
+      if (demoRole() !== "admin" && demoRole() !== "editor") throw new GestionFailure("forbidden");
       const bad = validatePlace(place, c.center);
       if (bad) throw new GestionFailure(bad);
       const all = merged();
@@ -232,12 +290,54 @@ function demoApi(catalog: Catalog): GestionApi {
       if (demoRole() !== "admin") throw new GestionFailure("forbidden");
       write(KEY_STAFF, read(KEY_STAFF, demoStaffSeed).filter((s) => !(s.email === email && s.city === citySlug)));
     },
+    async importPlaces(c, items) {
+      const role = demoRole();
+      if (role !== "admin" && role !== "editor") throw new GestionFailure("forbidden");
+      const all = merged();
+      const docs = items.map((it) => {
+        const current = all.find((p) => p.slug === it.slug);
+        const doc = { ...(current ?? { ...blankPlace(it.kind ?? "fixed") }), ...it } as GestionPlace;
+        const bad = validatePlace(doc, c.center);
+        if (bad) throw new GestionFailure(bad);
+        return { doc, isNew: !current };
+      });
+      for (const { doc, isNew } of docs) await this.save(c, doc, isNew);
+      return { created: docs.filter((d) => d.isNew).length, updated: docs.filter((d) => !d.isNew).length };
+    },
+    async propose(_city, items) {
+      if (demoRole() === "lector") throw new GestionFailure("forbidden");
+      const slugs = new Set(merged().map((p) => p.slug));
+      addDemoProposals(items.map((it) => ({ slug: it.slug!, data: it, isNew: !slugs.has(it.slug!), source: null, channel: "gestion", contactName: null, contact: null })));
+      return items.length;
+    },
+    async proposals(_city, status) {
+      const all = merged();
+      return read<Proposal[]>(KEY_PROPOSALS, [])
+        .filter((p) => status === "all" || p.status === "pending")
+        .map((p) => ({ ...p, current: all.find((x) => x.slug === p.slug) ?? null }));
+    },
+    async review(c, id, accept, note, apply = true) {
+      const role = demoRole();
+      if (role !== "admin" && role !== "editor") throw new GestionFailure("forbidden");
+      const list = read<Proposal[]>(KEY_PROPOSALS, []);
+      const p = list.find((x) => x.id === id);
+      if (!p || p.status !== "pending") throw new GestionFailure("not_pending");
+      if (accept && apply) {
+        const current = merged().find((x) => x.slug === p.slug);
+        const doc = { ...(current ?? blankPlace(p.data.kind ?? "fixed")), ...p.data, slug: p.slug, ...(current ? {} : { status: "published" as const }) } as GestionPlace;
+        await this.save(c, doc, !current);
+      }
+      p.status = accept ? "accepted" : "rejected";
+      p.reviewedAt = new Date().toISOString();
+      p.reviewNote = note || null;
+      write(KEY_PROPOSALS, list);
+    },
   };
 }
 
 /** Borra los cambios de prueba del modo demo. */
 export function resetDemo() {
-  for (const k of [KEY_PLACES, KEY_HISTORY, KEY_STAFF]) localStorage.removeItem(k);
+  for (const k of [KEY_PLACES, KEY_HISTORY, KEY_STAFF, KEY_PROPOSALS]) localStorage.removeItem(k);
 }
 
 export function gestionApi(catalog: Catalog): GestionApi {

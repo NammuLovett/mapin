@@ -6,7 +6,8 @@ import type { Place } from "@/lib/types";
  */
 
 /** admin: Admin Mapin (todas las ciudades). editor: edita su ciudad. lector: solo mira. */
-export type StaffRole = "admin" | "editor" | "lector";
+/** colaborador: alguien de fuera (oficina de turismo…) que solo propone; un editor acepta o rechaza. */
+export type StaffRole = "admin" | "editor" | "lector" | "colaborador";
 
 export interface GestionCity {
   slug: string;
@@ -87,4 +88,37 @@ export interface StaffMember {
   role: Exclude<StaffRole, "admin">;
   organization: string | null;
   createdAt: string;
+}
+
+export interface Proposal {
+  id: number;
+  slug: string;
+  /** Solo los campos propuestos. */
+  data: Partial<GestionPlace>;
+  isNew: boolean;
+  source: string | null;
+  by: string;
+  at: string;
+  status: "pending" | "accepted" | "rejected";
+  reviewedAt: string | null;
+  reviewNote: string | null;
+  channel: "gestion" | "formulario";
+  contactName: string | null;
+  contact: string | null;
+  /** El sitio tal como está ahora (null si es nuevo). */
+  current: GestionPlace | null;
+}
+
+/** Lo que manda el formulario público. */
+export interface PublicProposal {
+  kind: "event" | "fixed";
+  name: string;
+  startsAt: string | null;
+  endsAt: string | null;
+  venue: string | null;
+  hours: string | null;
+  summary: string | null;
+  description: string | null;
+  location: { lat: number; lng: number } | null;
+  sourceUrl: string | null;
 }
