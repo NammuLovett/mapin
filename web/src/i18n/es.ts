@@ -164,7 +164,7 @@ export const es = {
           "Ubicación: solo en el momento en que pulsas «¡Estoy aquí!», para comprobar que estás en el sitio. No la guardamos de forma continua ni la seguimos en segundo plano.",
           "Gustos (playas, museos…) y rutas que empiezas y terminas: para recomendarte sitios y guardar tu progreso (ejecución del servicio).",
           "Análisis de uso, solo si lo aceptas aparte («Ayuda a tu ciudad»): tu actividad se suma a la de mucha gente para hacer estadísticas anónimas de turismo (qué sitios y barrios se visitan, en qué meses y franjas del día, de dónde viene la gente). Con él activado puedes decirnos, si quieres, si vives aquí o estás de visita, de dónde vienes y tu franja de edad. Puedes retirarlo cuando quieras sin perder nada, y esos datos de perfil se borran en el acto.",
-          "Fichas vistas: contamos cuántas veces se abre la ficha de cada sitio, sin guardar quién la abre.",
+          "Fichas vistas: contamos cuántas personas abren la ficha de cada sitio al día, sin guardar quién la abre. Para no contar dos veces a la misma, guardamos un código sacado de tu dirección IP, nunca la dirección. El código cambia cada día y el del día anterior se borra con la primera ficha que se abre al día siguiente.",
         ],
       },
       {

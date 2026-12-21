@@ -151,7 +151,8 @@ export async function recordRouteStart(route: string) {
   }
 }
 
-/** Suma una visita a la ficha en un contador sin usuario. Una vez por sitio y sesión del navegador. */
+/** Suma una visita a la ficha en un contador sin usuario. Una vez por sitio y sesión del navegador;
+ * en el servidor, una por visitante, sitio y día. */
 export async function recordPlaceView(place: string) {
   if (isDemo) return;
   const key = `mapin:visto:${place}`;

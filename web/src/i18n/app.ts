@@ -66,6 +66,7 @@ const es = {
     estimate: "Distancias aproximadas, en línea recta más un 30 % por las calles.",
     line: "Recorrido de la ruta",
   },
+  catalog: { outdated: "No hemos podido cargar los últimos cambios. Puede que falte algún sitio o evento." },
   checkIn: {
     here: "¡Estoy aquí!",
     done: "¡Hecho!",
@@ -82,6 +83,8 @@ const es = {
     no_position: "Necesitamos tu ubicación para darte el sello.",
     too_far: "Aún estás lejos. Acércate un poco más.",
     method_not_allowed: "Este sello se consigue de otra forma.",
+    too_many: "Llevas muchos sellos seguidos. Descansa un rato y sigue luego.",
+    too_fast: "Acabas de sellar en un sitio muy lejos de aquí. Prueba dentro de unos minutos.",
   } satisfies Record<CheckInRejection, string>,
   celebration: {
     completed: (n: string) => `¡Has completado ${n}!`,
@@ -401,6 +404,7 @@ const en: AppText = {
     estimate: "Approximate distances: straight line plus 30% for the streets.",
     line: "Route path",
   },
+  catalog: { outdated: "We couldn't load the latest changes. Some places or events may be missing." },
   checkIn: {
     here: "I'm here!",
     done: "Done!",
@@ -417,6 +421,8 @@ const en: AppText = {
     no_position: "We need your location to give you the stamp.",
     too_far: "You're still far away. Get a bit closer.",
     method_not_allowed: "This stamp is earned another way.",
+    too_many: "That's a lot of stamps in a row. Take a break and carry on later.",
+    too_fast: "You just stamped somewhere far from here. Try again in a few minutes.",
   },
   celebration: {
     completed: (n) => `You've completed ${n}!`,

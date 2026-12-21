@@ -192,4 +192,6 @@ export interface Catalog {
   levels: Level[];
   /** Campañas de comercio. Opcional: una ciudad puede no tener ninguna. */
   campaigns?: Campaign[];
+  /** La base de datos no ha respondido y esto es una copia: la app avisa de que puede faltar algo. */
+  outdated?: boolean;
 }

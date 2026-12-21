@@ -162,7 +162,7 @@ export const en: Dictionary = {
           "Location: only at the moment you tap “I'm here!”, to check you are at the place. We don't store it continuously or track you in the background.",
           "Likes (beaches, museums…) and routes you start and finish: to recommend places and keep your progress (performance of the service).",
           "Activity analysis, only if you accept it separately (“Help your city”): your activity is added to that of many people to make anonymous tourism statistics (which places and neighbourhoods are visited, in which months and times of day, where people come from). With it on you may, if you want, tell us whether you live here or are visiting, where you're from and your age band. You can withdraw it at any time without losing anything, and those profile answers are deleted at once.",
-          "Card views: we count how many times each place's card is opened, without storing who opened it.",
+          "Card views: we count how many people open each place's card per day, without storing who opened it. To avoid counting the same person twice, we store a code derived from your IP address, never the address itself. The code changes every day, and the previous day's is deleted when the first card is opened the next day.",
         ],
       },
       {
