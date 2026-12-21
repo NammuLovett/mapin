@@ -9,7 +9,8 @@ import type { Collection, Place, Source } from "@/lib/types";
  * (consultado el 16-12-2026). Reglas:
  *  - Solo se copian fechas, horas y lugares que vienen en la fuente. Sin hora de fin publicada, el evento
  *    se da por activo hasta las 23:59 de ese día y se enseña solo la hora de inicio.
- *  - Si las dos fuentes no coinciden en el sitio (charanga del 21, música clásica del 22), el acto se deja fuera.
+ *  - Si las fuentes no coinciden en el sitio (charanga del 21), el acto se deja fuera. La música clásica del 22
+ *    entró el 21-12-2026, cuando El Pueblo de Ceuta confirmó lo que decía Ceuta TV (plaza de África).
  *  - Coordenadas de categorías y fotos de Wikimedia Commons y de OpenStreetMap (Mapcarta). La plaza
  *    Nelson Mandela es la plaza del Revellín (El Faro de Ceuta), junto al museo.
  */
@@ -58,6 +59,18 @@ const SRC = {
   bellaPeriodico: {
     label: "El Periódico de Ceuta: Bella y Bestia llega al Revellín",
     url: "https://www.elperiodicodeceuta.es/bella-y-bestia-llega-al-revellin-el-9-de-enero-de-2027/",
+  },
+  programaPueblo: {
+    label: "El Pueblo de Ceuta: programa de los actos navideños",
+    url: "https://www.elpueblodeceuta.es/sec/cultura/programa-actos-navidenos-proximos-dias_1_1202454.html",
+  },
+  panoramaPeriodico: {
+    label: "El Periódico de Ceuta: Panorama desde el puente, 16 de enero",
+    url: "https://www.elperiodicodeceuta.es/panorama-desde-el-puente-se-representa-en-ceuta-el-16-de-enero/",
+  },
+  panoramaTeleceuta: {
+    label: "Teleceuta: Panorama desde el puente, 16 de enero",
+    url: "https://teleceuta.com/representacion-en-ceuta-de-panorama-desde-el-puente-el-16-de-enero/",
   },
 } satisfies Record<string, Source>;
 
@@ -213,6 +226,16 @@ export const eventosCeuta: Place[] = [
     hours: "18:00–21:00",
   }),
   ev({
+    slug: "musica-clasica-navidad-2026-12-22",
+    name: "Música de Navidad clásica",
+    ...V.africa,
+    summary: "Villancicos de los de siempre, en clásico, en la plaza de África.",
+    startsAt: "2026-12-22T20:00:00+01:00",
+    endsAt: "2026-12-22T23:59:00+01:00",
+    hours: "20:00",
+    sources: [SRC.ceutatv, SRC.programaPueblo],
+  }),
+  ev({
     slug: "musica-clasica-navidad-2026",
     name: "Música de Navidad clásica",
     ...V.reyes,
@@ -326,6 +349,17 @@ export const eventosCeuta: Place[] = [
     indoor: true,
     sources: [SRC.bellaTeleceuta, SRC.bellaPeriodico],
   }),
+  ev({
+    slug: "panorama-desde-el-puente-2027",
+    name: "Panorama desde el puente",
+    ...V.auditorio,
+    summary: "El drama de Arthur Miller, en el teatro del Revellín. Entrada: 16 €.",
+    startsAt: "2027-01-16T19:30:00+01:00",
+    endsAt: "2027-01-16T23:59:00+01:00",
+    hours: "19:30",
+    indoor: true,
+    sources: [SRC.panoramaPeriodico, SRC.panoramaTeleceuta],
+  }),
 ];
 
 /** Colección de temporada: cuenta como reto, igual que las temáticas y las rutas. */
@@ -368,6 +402,7 @@ export const eventosCeutaEn: CatalogTranslation["places"] = {
   "belen-viviente-2026": { summary: "A living nativity scene on Plaza de África." },
   "drones-navidad-2026": { summary: "Light figures in the sky, drawn by drones." },
   "casa-santa-claus-2026": { summary: "For the little ones: Santa Claus is in Plaza de los Reyes, 21 to 23 December." },
+  "musica-clasica-navidad-2026-12-22": { summary: "The classic carols, played classical, on Plaza de África." },
   "musica-clasica-navidad-2026": { summary: "The classic carols, played classical, on Plaza de los Reyes." },
   "maravillosos-tenors-2026": { summary: "Four voices between opera and pop sing Christmas carols. Tickets: €10." },
   "concierto-ano-nuevo-2027": { summary: "The Christmas concert of the Friends of Music association." },
@@ -389,6 +424,7 @@ export const eventosCeutaEn: CatalogTranslation["places"] = {
     summary: "A musical with live voices at the Revellín theatre. Tickets: €18.",
     howTo: "Tickets on Vive Ceuta (viveceuta.es).",
   },
+  "panorama-desde-el-puente-2027": { summary: "Arthur Miller's drama at the Revellín theatre. Tickets: €16." },
   "cabalgata-reyes-2027": {
     summary: "The big Three Kings parade: from the Maestranza to Paseo de las Palmeras.",
     description: "You get the stamp near the end of the route, on Paseo de las Palmeras.",
