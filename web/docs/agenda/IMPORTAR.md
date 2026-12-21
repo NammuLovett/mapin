@@ -19,7 +19,7 @@ sin el visto bueno de Nammu**. Hay dos caminos, según dónde viva la agenda:
 No usar: **PatronBase** (cartelera de Cultura), porque su `robots.txt` prohíbe los robots. Solo con permiso escrito de la Ciudad.
 
 Usar WebSearch y WebFetch (el proxy del entorno bloquea `curl` a estos dominios). Leer como mucho una página por
-fuente y semana, sin bucles ni descargas masivas.
+fuente y repaso, sin bucles ni descargas masivas.
 
 ## Qué entra
 
