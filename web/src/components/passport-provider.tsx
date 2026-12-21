@@ -2,13 +2,14 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { CheckInRequest } from "@/lib/checkin-rules";
+import type { CouponKey } from "@/lib/coupon";
 import { isDemo } from "@/lib/env";
 import { computeProgress, newlyCompleted, type Progress } from "@/lib/progress";
 import { createDemoStore } from "@/lib/store/demo-store";
 import { createSupabaseStore } from "@/lib/store/supabase-store";
 import { getSupabaseBrowser } from "@/lib/supabase-browser";
-import type { CheckInOutcome, PassportStore } from "@/lib/store/types";
-import type { Catalog, CheckIn, Collection, Level, Visit } from "@/lib/types";
+import type { CheckInOutcome, PassportStore, ShopUseOutcome, ShopUseRequest } from "@/lib/store/types";
+import type { Catalog, CheckIn, Collection, Level, ShopUse, Visit } from "@/lib/types";
 import { localizeCatalog, type CatalogTranslation } from "@/lib/catalog-i18n";
 import { ceutaEn } from "@/data/ceuta.en";
 import { useAppLang } from "@/i18n/app";
@@ -35,6 +36,12 @@ interface PassportContext {
   /** "anonymous": sellos solo en este móvil; "email": cuenta real. */
   account: "none" | "anonymous" | "email";
   checkIn(req: CheckInRequest): Promise<CheckInOutcome>;
+  /** Ventajas canjeadas y compras confirmadas en comercios. */
+  shopUses: ShopUse[];
+  /** Vuelve a leer los canjes (la tienda puede haber escaneado el QR desde su móvil). */
+  reloadShopUses(): void;
+  couponKey(): Promise<CouponKey | null>;
+  confirmShopUse(req: ShopUseRequest): Promise<ShopUseOutcome>;
   celebration: Celebration | null;
   dismissCelebration(): void;
 }
@@ -52,6 +59,7 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
   const [lang] = useAppLang();
   const catalog = useMemo(() => localizeCatalog(source, TRANSLATIONS[source.city.slug]?.[lang] ?? null), [source, lang]);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [shopUses, setShopUses] = useState<ShopUse[]>([]);
   const [visits, setVisits] = useState<Visit[]>([]);
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -92,10 +100,29 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
         if (alive) setLoadError(true);
       })
       .finally(() => alive && setReady(true));
+    store
+      .loadShopUses()
+      .then((u) => alive && setShopUses(u))
+      .catch((e) => console.error("[comercio]", e));
     return () => {
       alive = false;
     };
   }, [store, attempt]);
+
+  const reloadShopUses = useCallback(() => {
+    store.loadShopUses().then(setShopUses).catch((e) => console.error("[comercio]", e));
+  }, [store]);
+  // Estable: el QR del cupón la pide una vez al montarse.
+  const couponKey = useCallback(() => store.couponKey(), [store]);
+
+  const confirmShopUse = useCallback(
+    async (req: ShopUseRequest) => {
+      const outcome = await store.confirmShopUse(req);
+      if (outcome.ok) setShopUses((u) => [...u, outcome.use]);
+      return outcome;
+    },
+    [store],
+  );
 
   const progress = useMemo(() => computeProgress(catalog, checkIns), [catalog, checkIns]);
   const visited = useMemo(() => new Set(checkIns.map((c) => c.place)), [checkIns]);
@@ -136,6 +163,10 @@ export function PassportProvider({ catalog: source, children }: { catalog: Catal
     demo: isDemo,
     account,
     checkIn,
+    shopUses,
+    reloadShopUses,
+    couponKey,
+    confirmShopUse,
     celebration,
     dismissCelebration: () => setCelebration(null),
   };

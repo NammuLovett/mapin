@@ -9,7 +9,8 @@ import type { Collection, Place, Source } from "@/lib/types";
  * (consultado el 16-12-2026). Reglas:
  *  - Solo se copian fechas, horas y lugares que vienen en la fuente. Sin hora de fin publicada, el evento
  *    se da por activo hasta las 23:59 de ese día y se enseña solo la hora de inicio.
- *  - Si las dos fuentes no coinciden en el sitio (charanga del 21, música clásica del 22), el acto se deja fuera.
+ *  - Si las fuentes no coinciden en el sitio (charanga del 21), el acto se deja fuera. La música clásica del 22
+ *    entró el 21-12-2026, cuando El Pueblo de Ceuta confirmó lo que decía Ceuta TV (plaza de África).
  *  - Coordenadas de categorías y fotos de Wikimedia Commons y de OpenStreetMap (Mapcarta). La plaza
  *    Nelson Mandela es la plaza del Revellín (El Faro de Ceuta), junto al museo.
  */
@@ -35,6 +36,42 @@ const SRC = {
     label: "Teleceuta: concierto navideño de Mundo ARTE",
     url: "https://teleceuta.com/mundo-arte-llevara-a-cabo-su-concierto-navideno-el-19-de-diciembre/",
   },
+  sanSilvestreFaro: {
+    label: "El Faro de Ceuta: siete eventos deportivos en diciembre",
+    url: "https://elfarodeceuta.es/deportes/eventos-diciembre-despedir-2026-deporte-ceuta-san-silvestre/",
+  },
+  sanSilvestreTv: {
+    label: "Ceuta TV: agotadas las plazas de la San Silvestre",
+    url: "https://www.ceutatv.com/deportes/agotadas-todas-plazas-san-silvestre-caballa/20261208190439263339.html",
+  },
+  historiaNavidadFaro: {
+    label: "El Faro de Ceuta: «La historia de la Navidad» en el Revellín",
+    url: "https://elfarodeceuta.es/?p=1487927",
+  },
+  historiaNavidadCa: {
+    label: "Ceuta Actualidad: función de Navidad de la Iglesia «Casa de Alabanza»",
+    url: "https://www.ceutaactualidad.com/ceuta/iglesia-dios-casa-alabanza-celebrara-ceuta-funcion-especial-navidad-musica-teatro/20261208175130290819.html",
+  },
+  bellaTeleceuta: {
+    label: "Teleceuta: Bella y Bestia, 9 de enero de 2027",
+    url: "https://teleceuta.com/el-musical-bella-y-bestia-se-estrena-en-el-revellin-el-9-de-enero-de-2027/",
+  },
+  bellaPeriodico: {
+    label: "El Periódico de Ceuta: Bella y Bestia llega al Revellín",
+    url: "https://www.elperiodicodeceuta.es/bella-y-bestia-llega-al-revellin-el-9-de-enero-de-2027/",
+  },
+  programaPueblo: {
+    label: "El Pueblo de Ceuta: programa de los actos navideños",
+    url: "https://www.elpueblodeceuta.es/sec/cultura/programa-actos-navidenos-proximos-dias_1_1202454.html",
+  },
+  panoramaPeriodico: {
+    label: "El Periódico de Ceuta: Panorama desde el puente, 16 de enero",
+    url: "https://www.elperiodicodeceuta.es/panorama-desde-el-puente-se-representa-en-ceuta-el-16-de-enero/",
+  },
+  panoramaTeleceuta: {
+    label: "Teleceuta: Panorama desde el puente, 16 de enero",
+    url: "https://teleceuta.com/representacion-en-ceuta-de-panorama-desde-el-puente-el-16-de-enero/",
+  },
 } satisfies Record<string, Source>;
 
 const NAVIDAD = [SRC.faro, SRC.ceutatv];
@@ -51,6 +88,9 @@ const V = {
   reyes: { venue: "Plaza de los Reyes", location: { lat: 35.887385, lng: -5.308299 } },
   palmeras: { venue: "Paseo de las Palmeras", location: { lat: 35.888819, lng: -5.31483 } },
 };
+
+/** El Palacio Autonómico (el ayuntamiento) da a la plaza de África: mismas coordenadas, radio algo mayor. */
+const palacio = { ...V.africa, venue: "Palacio Autonómico, puerta noble (plaza de África)" };
 
 const ev = (
   p: Partial<Place> & Pick<Place, "slug" | "name" | "summary" | "startsAt" | "endsAt" | "venue" | "location">,
@@ -70,6 +110,7 @@ const ev = (
   howTo: null,
   more: null,
   sources: NAVIDAD,
+  shop: null,
   ...p,
 });
 
@@ -185,6 +226,16 @@ export const eventosCeuta: Place[] = [
     hours: "18:00–21:00",
   }),
   ev({
+    slug: "musica-clasica-navidad-2026-12-22",
+    name: "Música de Navidad clásica",
+    ...V.africa,
+    summary: "Villancicos de los de siempre, en clásico, en la plaza de África.",
+    startsAt: "2026-12-22T20:00:00+01:00",
+    endsAt: "2026-12-22T23:59:00+01:00",
+    hours: "20:00",
+    sources: [SRC.ceutatv, SRC.programaPueblo],
+  }),
+  ev({
     slug: "musica-clasica-navidad-2026",
     name: "Música de Navidad clásica",
     ...V.reyes,
@@ -192,6 +243,31 @@ export const eventosCeuta: Place[] = [
     startsAt: "2026-12-23T20:00:00+01:00",
     endsAt: "2026-12-23T23:59:00+01:00",
     hours: "20:00",
+  }),
+  ev({
+    slug: "historia-de-la-navidad-2026",
+    name: "La historia de la Navidad",
+    ...V.auditorio,
+    summary: "Función de Navidad con música y teatro de la Iglesia Evangélica «Casa de Alabanza». Entrada libre.",
+    startsAt: "2026-12-20T19:00:00+01:00",
+    endsAt: "2026-12-20T23:59:00+01:00",
+    hours: "19:00",
+    indoor: true,
+    sources: [SRC.historiaNavidadFaro, SRC.historiaNavidadCa],
+  }),
+  ev({
+    slug: "san-silvestre-2026",
+    series: "san-silvestre",
+    name: "San Silvestre de Ceuta",
+    ...V.africa,
+    summary: "La carrera popular de fin de año: 3,6 km por el centro. Antes, la San Silvestre Baby.",
+    description: "Las 700 plazas están agotadas, pero se puede ir a animar. La infantil sale a las 11:00 y la popular a las 12:00.",
+    howTo: "Sale de la plaza de África, junto al Palacio Autonómico.",
+    startsAt: "2026-12-27T11:00:00+01:00",
+    endsAt: "2026-12-27T23:59:00+01:00",
+    hours: "11:00 · 12:00",
+    checkInRadius: 200,
+    sources: [SRC.sanSilvestreFaro, SRC.sanSilvestreTv],
   }),
   ev({
     slug: "maravillosos-tenors-2026",
@@ -215,6 +291,17 @@ export const eventosCeuta: Place[] = [
     indoor: true,
   }),
   ev({
+    slug: "emisarios-reales-2027-01-02",
+    series: "emisarios-reales",
+    name: "Emisarios Reales",
+    ...palacio,
+    summary: "Los Emisarios Reales de los Reyes Magos, en la puerta del ayuntamiento.",
+    startsAt: "2027-01-02T18:00:00+01:00",
+    endsAt: "2027-01-02T21:00:00+01:00",
+    hours: "18:00–21:00",
+    checkInRadius: 150,
+  }),
+  ev({
     slug: "heraldo-real-2027",
     series: "heraldo-real",
     name: "Heraldo Real",
@@ -225,6 +312,17 @@ export const eventosCeuta: Place[] = [
     endsAt: "2027-01-03T23:59:00+01:00",
     hours: "19:00",
     checkInRadius: 400,
+  }),
+  ev({
+    slug: "emisarios-reales-2027-01-04",
+    series: "emisarios-reales",
+    name: "Emisarios Reales",
+    ...palacio,
+    summary: "Segundo día de los Emisarios Reales en la puerta del ayuntamiento.",
+    startsAt: "2027-01-04T18:00:00+01:00",
+    endsAt: "2027-01-04T21:00:00+01:00",
+    hours: "18:00–21:00",
+    checkInRadius: 150,
   }),
   ev({
     slug: "cabalgata-reyes-2027",
@@ -238,6 +336,29 @@ export const eventosCeuta: Place[] = [
     endsAt: "2027-01-05T23:59:00+01:00",
     hours: "19:00",
     checkInRadius: 400,
+  }),
+  ev({
+    slug: "bella-y-bestia-2027",
+    name: "Bella y Bestia, el musical",
+    ...V.auditorio,
+    summary: "Musical con voces en directo en el teatro del Revellín. Entrada: 18 €.",
+    howTo: "Entradas en Vive Ceuta (viveceuta.es).",
+    startsAt: "2027-01-09T18:00:00+01:00",
+    endsAt: "2027-01-09T23:59:00+01:00",
+    hours: "18:00",
+    indoor: true,
+    sources: [SRC.bellaTeleceuta, SRC.bellaPeriodico],
+  }),
+  ev({
+    slug: "panorama-desde-el-puente-2027",
+    name: "Panorama desde el puente",
+    ...V.auditorio,
+    summary: "El drama de Arthur Miller, en el teatro del Revellín. Entrada: 16 €.",
+    startsAt: "2027-01-16T19:30:00+01:00",
+    endsAt: "2027-01-16T23:59:00+01:00",
+    hours: "19:30",
+    indoor: true,
+    sources: [SRC.panoramaPeriodico, SRC.panoramaTeleceuta],
   }),
 ];
 
@@ -281,6 +402,7 @@ export const eventosCeutaEn: CatalogTranslation["places"] = {
   "belen-viviente-2026": { summary: "A living nativity scene on Plaza de África." },
   "drones-navidad-2026": { summary: "Light figures in the sky, drawn by drones." },
   "casa-santa-claus-2026": { summary: "For the little ones: Santa Claus is in Plaza de los Reyes, 21 to 23 December." },
+  "musica-clasica-navidad-2026-12-22": { summary: "The classic carols, played classical, on Plaza de África." },
   "musica-clasica-navidad-2026": { summary: "The classic carols, played classical, on Plaza de los Reyes." },
   "maravillosos-tenors-2026": { summary: "Four voices between opera and pop sing Christmas carols. Tickets: €10." },
   "concierto-ano-nuevo-2027": { summary: "The Christmas concert of the Friends of Music association." },
@@ -288,6 +410,21 @@ export const eventosCeutaEn: CatalogTranslation["places"] = {
     summary: "The Three Kings' herald walks from Plaza de los Reyes to Plaza de África.",
     howTo: "Starts on Plaza de los Reyes and ends on Plaza de África.",
   },
+  "historia-de-la-navidad-2026": {
+    summary: "A Christmas show with music and theatre by the «Casa de Alabanza» Evangelical church. Free entry.",
+  },
+  "san-silvestre-2026": {
+    summary: "The end-of-year fun run: 3.6 km through the centre, with a kids' race first.",
+    description: "All 700 places are taken, but you can go and cheer. Kids start at 11:00, the main race at 12:00.",
+    howTo: "Starts on Plaza de África, next to the Palacio Autonómico.",
+  },
+  "emisarios-reales-2027-01-02": { summary: "The Three Kings' royal envoys, at the town hall door." },
+  "emisarios-reales-2027-01-04": { summary: "Second day of the Three Kings' envoys at the town hall door." },
+  "bella-y-bestia-2027": {
+    summary: "A musical with live voices at the Revellín theatre. Tickets: €18.",
+    howTo: "Tickets on Vive Ceuta (viveceuta.es).",
+  },
+  "panorama-desde-el-puente-2027": { summary: "Arthur Miller's drama at the Revellín theatre. Tickets: €16." },
   "cabalgata-reyes-2027": {
     summary: "The big Three Kings parade: from the Maestranza to Paseo de las Palmeras.",
     description: "You get the stamp near the end of the route, on Paseo de las Palmeras.",

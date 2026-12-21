@@ -65,6 +65,9 @@ const SRC = {
   baleariaPlayas: { label: "Baleària: Ceuta, playas entre dos mares", url: "https://www.balearia.com/es/blog/ceuta-playas-entre-dos-mares" },
   faroBandera: { label: "El Faro de Ceuta: El Chorrillo y La Ribera renuevan la bandera azul (2017)", url: "https://elfarodeceuta.es/chorrillo-la-ribera-renuevan-bandera-azul-once-anos-seguidos/" },
   wikiCalamocarro: { label: "Wikipedia: Playa Calamocarro", url: "https://en.wikipedia.org/wiki/Playa_Calamocarro" },
+  faroBaharat: { label: "El Faro de Ceuta: Baharat, negocios con corazón (2021)", url: "https://elfarodeceuta.es/negocios-corazon-ceuta-baharat/" },
+  puebloBaharat: { label: "El Pueblo de Ceuta: Baharat, una experiencia a granel (2021)", url: "https://www.elpueblodeceuta.es/art/55207/baharat-una-experiencia-a-granel-para-los-cinco-sentidos" },
+  buscaBaharat: { label: "BuscaCeuta: Baharat", url: "https://www.buscaceuta.net/baharat" },
   faroCampero: { label: "El Faro de Ceuta: los corazones de pollo del campero (2025)", url: "https://elfarodeceuta.es/viscera-bocadillo-triunfa-corazones-pollo-campero/" },
   faroLeyendas: { label: "El Faro de Ceuta: leyendas míticas y árabes de Ceuta (2023)", url: "https://elfarodeceuta.es/leyendas-miticas-arabes-ceuta/" },
   faroOgigia: { label: "El Faro de Ceuta: Bucear en la isla de Ogigia (2019)", url: "https://elfarodeceuta.es/bucear-isla-ogigia" },
@@ -90,6 +93,7 @@ const place = (p: Partial<Place> & Pick<Place, "slug" | "name" | "summary">): Pl
   howTo: null,
   more: null,
   sources: [],
+  shop: null,
   ...p,
 });
 
@@ -638,6 +642,33 @@ Es una tradición de miles de años: hay rastro de salazones fenicias y romanas,
     sources: [SRC.patrona],
   }),
   ...eventosCeuta,
+
+  // Comercio local (piloto). Sale por méritos: nadie paga por salir en el mapa. No cuenta para barrios ni niveles.
+  // Datos de prensa de 2021 y de BuscaCeuta: confirmar con la tienda dirección, horario y la ventaja antes de publicar.
+  place({
+    slug: "baharat",
+    kind: "shop",
+    name: "Baharat",
+    neighborhood: "centro",
+    categories: ["comercio", "cafe-te", "alimentacion"],
+    // BuscaCeuta (C. Beatriz de Silva, 5). La prensa de 2021 la sitúa al final de la calle Real. [PENDIENTE: confirmar sitio exacto]
+    location: { lat: 35.88727, lng: -5.30792 },
+    checkInRadius: 50,
+    indoor: true,
+    summary: "Tienda familiar de café, tés y especias a granel en el centro.",
+    description:
+      "Abrió en enero de 2021. Su nombre significa «mezcla de especias» en árabe y tiene unas 50, además de 25 tés, 6 cafés, 19 mieles, frutos secos y harinas. Se compra a granel, al peso.",
+    howTo: "En el centro, al final de la calle Real. [PENDIENTE: confirmar dirección y horario con la tienda]",
+    more: `Es un negocio familiar. Antes tenían un almacén en el polígono del Tarajal, que cerró con el cierre de la frontera, y se atrevieron con una tienda en el centro.
+
+Las especias vienen de Kif-Kif, de Melilla, que las muele desde 1905. En la decoración hay morteros antiguos de latón y cobre y cestas de mimbre, y trabajan para quitar el plástico de los envases.`,
+    sources: [SRC.faroBaharat, SRC.puebloBaharat, SRC.buscaBaharat],
+    shop: {
+      perk: { text: "10 % en tu compra", conditions: "[PENDIENTE: confirmar con la tienda]" },
+      purchases: true,
+      confirmed: false,
+    },
+  }),
 ];
 
 export const ceuta: Catalog = {
@@ -665,7 +696,18 @@ export const ceuta: Catalog = {
     { slug: "llegada", name: "Llegada" },
     { slug: "sabores", name: "Sabores" },
     { slug: "evento", name: "Evento" },
+    { slug: "comercio", name: "Comercio local" },
+    { slug: "cafe-te", name: "Café y té" },
+    { slug: "alimentacion", name: "Alimentación" },
+    { slug: "bebe-infancia", name: "Bebé e infancia" },
+    { slug: "moda", name: "Moda" },
+    { slug: "hogar", name: "Hogar" },
+    { slug: "salud-belleza", name: "Salud y belleza" },
+    { slug: "libros-ocio", name: "Libros y ocio" },
+    { slug: "restauracion", name: "Bares y restaurantes" },
   ],
+  // Sin campañas activas todavía. Cuando la Cámara lance una («compra en 5 comercios»), va aquí.
+  campaigns: [],
   places,
   collections: [
     {

@@ -236,3 +236,10 @@ html[data-pantalla] {
     font-size: 1.9vw;
   }
 }
+
+/* Informe en PDF de la gestión (imprimir → Guardar como PDF). */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+}

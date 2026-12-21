@@ -4,6 +4,7 @@ import {
   CATEGORY_GROUPS,
   iconSvg,
   inGroup,
+  isRubro,
   type CategoryGroup,
 } from "@/lib/categories";
 import { useLikes } from "@/lib/use-likes";
@@ -26,6 +27,7 @@ import { RoutePanel, RoutesCard } from "./route-panel";
 import { buildRoute, isRoute } from "@/lib/route";
 import { eventState } from "@/lib/agenda";
 import { EventFacts, EventsWeek } from "./events-week";
+import { CampaignsFor, ShopPerk } from "./shop-perk";
 
 function MapLoading() {
   const t = useAppText();
@@ -96,6 +98,8 @@ export function MapScreen({
   );
   const [hood, setHood] = useState<string | null>(initialHood);
   const [group, setGroup] = useState<CategoryGroup | null>(null);
+  // Rubro dentro de la capa de comercio («¿dónde gasto el bono en…?»).
+  const [rubro, setRubro] = useState<string | null>(null);
   const [likes, toggleLike] = useLikes();
   const [selected, setSelected] = useState<string | null>(initialPlace);
   const [routeSlug, setRouteSlug] = useState<string | null>(initialRoute);
@@ -154,9 +158,19 @@ export function MapScreen({
           (p.kind !== "event" ||
             (!!now && ["live", "soon"].includes(eventState(p, now)))) &&
           (!filterCol || filterCol.places.includes(p.slug)) &&
-          (!group || routeCol || inGroup(p, group)),
+          (!group || routeCol || inGroup(p, group)) &&
+          // Los comercios son una capa aparte: solo con el filtro «Comercio local» puesto.
+          (p.kind !== "shop" || (group === "comercio" && !routeCol && (!rubro || p.categories.includes(rubro)))),
       ),
-    [catalog, filterCol, group, routeCol, now],
+    [catalog, filterCol, group, routeCol, now, rubro],
+  );
+  // Rubros con algún comercio publicado, en el orden del catálogo.
+  const rubros = useMemo(
+    () =>
+      catalog.categories.filter(
+        (c) => isRubro(c.slug) && catalog.places.some((p) => p.kind === "shop" && p.status === "published" && p.categories.includes(c.slug)),
+      ),
+    [catalog],
   );
   const place = catalog.places.find((p) => p.slug === selected) ?? null;
   const placeHood = place
@@ -309,6 +323,28 @@ export function MapScreen({
               );
             })}
           </div>
+          {group === "comercio" && !routeCol && rubros.length > 0 && (
+            <div
+              className="-mx-5 mt-2 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]"
+              role="group"
+              aria-label={t.shop.rubrosLabel}
+            >
+              {[{ slug: null as string | null, name: t.shop.allRubros }, ...rubros].map((r) => {
+                const on = rubro === r.slug;
+                return (
+                  <button
+                    key={r.slug ?? "todos"}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setRubro(r.slug)}
+                    className={`min-h-10 shrink-0 rounded-full px-3.5 text-[14px] font-bold whitespace-nowrap transition-colors duration-150 ${on ? "bg-noche text-white" : "bg-white text-noche ring-1 ring-gris-claro hover:ring-marca"}`}
+                  >
+                    {r.name}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </header>
 
         <div className="order-3 flex flex-1 flex-col gap-4 bg-white px-5 pt-5 pb-28 lg:overflow-y-auto lg:pb-6">
@@ -417,7 +453,8 @@ export function MapScreen({
                 </button>
               </div>
               <EventFacts place={place} />
-              {!visited.has(place.slug) && place.kind !== "custom" && place.kind !== "event" && (
+              <ShopPerk place={place} compact />
+              {!visited.has(place.slug) && place.kind !== "custom" && place.kind !== "event" && place.kind !== "shop" && (
                 <p className="rounded-md bg-menta px-3 py-2 text-[14px] leading-snug text-noche">
                   {t.map.howToStamp}
                 </p>
@@ -468,7 +505,7 @@ export function MapScreen({
                     {t.map.likesLead}
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
-                    {CATEGORY_GROUPS.map(({ slug: g }) => {
+                    {CATEGORY_GROUPS.filter((x) => x.slug !== "comercio").map(({ slug: g }) => {
                       const on = likes.includes(g);
                       return (
                         <button
@@ -488,6 +525,12 @@ export function MapScreen({
                     })}
                   </div>
                 </section>
+              )}
+              {group === "comercio" && !hoodCol && (
+                <>
+                  <p className="rounded-xl bg-menta px-4 py-3 text-[14px] leading-snug text-noche">{t.shop.layerLead}</p>
+                  <CampaignsFor />
+                </>
               )}
               <section aria-labelledby="lista">
                 <div className="flex items-baseline justify-between gap-3">
@@ -521,6 +564,7 @@ export function MapScreen({
                               (p) =>
                                 p.status === "published" &&
                                 inGroup(p, group!) &&
+                                (p.kind !== "shop" || !rubro || p.categories.includes(rubro)) &&
                                 (p.kind !== "event" ||
                                   (!!now && eventState(p, now) !== "past")),
                             )

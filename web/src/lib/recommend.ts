@@ -60,6 +60,8 @@ export function pickForNow(opts: {
     .filter(
       (p) => p.status === "published" && p.location && !visited.has(p.slug),
     )
+    // Los comercios no se recomiendan: solo salen en su capa («nadie paga por salir»).
+    .filter((p) => p.kind !== "shop")
     .filter((p) => p.kind !== "event" || (now !== undefined && isLive(p, now)))
     .map((place) => {
       const distance =
