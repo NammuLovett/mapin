@@ -1,4 +1,4 @@
-import { validateCheckIn, type CheckInRequest } from "../checkin-rules";
+import { checkPace, validateCheckIn, type CheckInRequest } from "../checkin-rules";
 import { demoSecretFor } from "../coupon";
 import { PIN_MAX_FAILS, validateShopUse } from "../shops";
 import type { Catalog, CheckIn, ShopUse, Visit } from "../types";
@@ -53,6 +53,7 @@ export function createDemoStore(catalog: Catalog): PassportStore {
       const place = catalog.places.find((p) => p.slug === req.place);
       const v = validateCheckIn(place, req);
       if (!v.ok) return v;
+      const pace = () => place && checkPace(place, { checkIns: all, visits }, catalog, new Date(now));
       const revisitable = !!place && canRevisit(place) && req.method === "gps";
       const all = readList<CheckIn>(KEY);
       const visits = readList<Visit>(VISITS_KEY);
@@ -65,10 +66,14 @@ export function createDemoStore(catalog: Catalog): PassportStore {
         if (visits.some((x) => x.place === req.place && cityDay(x.at) === today)) {
           return { ok: true, checkIn: existing, alreadyHad: true, visitAdded: false, visitedToday: true, visits: count() };
         }
+        const slow = pace();
+        if (slow) return { ok: false, reason: slow };
         visits.push({ place: req.place, at: now });
         localStorage.setItem(VISITS_KEY, JSON.stringify(visits));
         return { ok: true, checkIn: existing, alreadyHad: true, visitAdded: true, visitedToday: false, visits: count() };
       }
+      const tooMuch = pace();
+      if (tooMuch) return { ok: false, reason: tooMuch };
       const checkIn: CheckIn = { place: req.place, method: req.method, at: now };
       localStorage.setItem(KEY, JSON.stringify([...all, checkIn]));
       if (revisitable) {

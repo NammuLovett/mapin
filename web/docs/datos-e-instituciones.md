@@ -1,6 +1,6 @@
 # Cuentas, actividad e informes para instituciones
 
-Diseño del 15-12-2026. Migración: `supabase/migrations/20261215000000_cuentas_actividad_informes.sql`.
+Diseño del 15-12-2026. Migración: `supabase/migrations/20261221000000_base.sql`, sección 4.
 Prueba: `supabase/tests/informes_smoke.sql`.
 
 ## Qué se guarda de cada persona

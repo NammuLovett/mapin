@@ -26,7 +26,8 @@ Mismas reglas que `institution_report()`:
 - Solo cuenta quien ha dado permiso de análisis (`has_consent(..., 'usage_profile')`).
 - Todo agregado. Casilla con menos de 10 personas distintas → no se enseña («menos de 10»).
 - Perfil (tipo de visitante, país, edad) por separado, nunca cruzado; lo que no llega a 10 va a «Otros».
-- Fichas vistas: contador anónimo, sale siempre.
+- Fichas vistas: contador anónimo (una por visitante, sitio y día), sale siempre.
+- No cuentan los días en que una persona sella más de 20 sitios distintos (ubicación falsa).
 
 Periodos: 7 días, 30 días, 3 meses, 12 meses, este año o fechas a mano; por día, semana o mes.
 Descargas: tres CSV (punto y coma y coma decimal, para Excel) y el informe en PDF con la ventana de imprimir.
@@ -48,7 +49,8 @@ y se revisa en **Propuestas** (Aceptar, Revisar en el editor o Rechazar, con not
    (`intake_keys`, se crea y se quita en Importar y exportar; se guarda solo su huella sha256). La clave va en
    `Authorization: Bearer …`, `X-Mapin-Key` o `?clave=`. Acepta JSON (registro, lista o `{items: […]}`),
    formularios urlencoded/multipart y webhooks `[{label, value}]`, con nombres de campo en español o inglés
-   (`src/lib/gestion/intake.ts`). Tolerante: lo que falta lo completa el editor; un envío repetido se ignora.
+   (`src/lib/gestion/intake.ts`). Tolerante: lo que falta lo completa el editor; un envío repetido se ignora
+   (también si el evento ya se revisó o ya está en el mapa con el mismo nombre e inicio).
    50 por envío y 300 al día por clave. En modo demo contesta lo que habría propuesto sin guardarlo.
 
 Una propuesta nueva sin punto en el mapa (o un evento sin fechas) no se puede publicar directamente: se completa en el editor.
@@ -82,7 +84,7 @@ estadísticas y cuentas **simuladas** (lo pone en pantalla) y un selector «Ver 
 
 ## Pendiente
 
-- Aplicar las migraciones `20261217230000_gestion.sql` y `20261218080000_gestion_importar.sql` en Supabase y nombrar el primer Admin Mapin.
+- Aplicar `supabase/migrations/20261221000000_base.sql` en Supabase (ver `supabase/README.md`) y nombrar el primer Admin Mapin.
 - Con Supabase activado, el mapa público lee de la base de datos: lo editado aquí sale en el mapa.
   En modo demo, lo editado solo se ve en la gestión.
 - El formulario público guarda nombre y contacto de quien propone (opcional): añadir una línea en la política

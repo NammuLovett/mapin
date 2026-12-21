@@ -31,6 +31,11 @@ select 'punto lejano descartado', not ((select data from public.place_proposals 
 select 'sin estado ni radio', not ((select data from public.place_proposals where slug = 'mercadillo-de-prueba-api') ?| array['status', 'checkInRadius']);
 select 'canal api con su etiqueta', (select channel || '|' || source || '|' || contact from public.place_proposals where slug = 'mirador-propuesto-por-api' or slug = 'mercadillo-de-prueba-api' order by id limit 1) = 'api|Formulario de turismo|a@b.es';
 select 'repetida ignorada', (public.intake_propose(current_setting('test.key'), '[{"name":"Mercadillo de prueba API","startsAt":"2027-03-01T10:00:00+01:00"}]') ->> 'accepted')::int = 0;
+-- Lo ya revisado o ya publicado no vuelve a entrar.
+update public.place_proposals set status = 'rejected' where slug = 'mercadillo-de-prueba-api';
+select 'rechazada: no vuelve', public.intake_propose(current_setting('test.key'), '[{"name":"Mercadillo de prueba API","startsAt":"2027-03-01T10:00:00+01:00"}]') -> 'errors' -> 0 ->> 'error' = 'duplicate';
+select 'ya en el mapa: no entra', public.intake_propose(current_setting('test.key'),
+  (select jsonb_build_array(jsonb_build_object('name', name, 'startsAt', starts_at)) from public.places where slug = 'romeria-san-antonio-2027')) -> 'errors' -> 0 ->> 'error' = 'duplicate';
 select 'el mapa no cambia', not exists (select 1 from public.places where slug = 'mirador-propuesto-por-api');
 
 -- La editora la ve en la bandeja y revoca la clave.
