@@ -7,7 +7,7 @@ import type { Place } from "@/lib/types";
 import { canRevisit, visitedToday } from "@/lib/visits";
 import { usePassport } from "./passport-provider";
 
-function getPosition(): Promise<{ lat: number; lng: number }> {
+export function getPosition(): Promise<{ lat: number; lng: number }> {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) return reject(new Error("sin geolocalización"));
     navigator.geolocation.getCurrentPosition(

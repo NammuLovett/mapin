@@ -46,7 +46,9 @@ on conflict do nothing;
 select 'ruta terminada', (select finished_at is not null from public.route_runs where user_id = auth.uid());
 
 -- Fichas vistas: contador sin usuario.
+select set_config('request.headers', '{"cf-connecting-ip":"203.0.113.1"}', false);
 select public.count_place_view('murallas-reales');
+select set_config('request.headers', '{"cf-connecting-ip":"203.0.113.2"}', false);
 select public.count_place_view('murallas-reales');
 select 'contador anónimo', (select views from public.place_views v join public.places p on p.id = v.place_id
   where p.slug = 'murallas-reales') = 2;

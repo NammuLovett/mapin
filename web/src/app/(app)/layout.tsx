@@ -34,6 +34,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <LangSync />
           <SideNav />
           <div id="contenido" tabIndex={-1} className="flex min-h-dvh flex-col pb-20 outline-none lg:ml-64 lg:bg-menta/50 lg:pb-0">
+            {catalog.outdated && (
+              <p role="status" className="bg-noche px-5 py-2.5 text-[14px] leading-snug font-semibold text-white">
+                <AppT s="catalog" k="outdated" />
+              </p>
+            )}
             {children}
           </div>
           <BottomNav />

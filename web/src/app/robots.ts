@@ -7,7 +7,7 @@ import { siteUrl } from "@/i18n/config";
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/q/", "/demo/", "/auth/", "/es/login", "/en/login"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/q/", "/demo/", "/auth/", "/gestion", "/tienda", "/proponer", "/es/login", "/en/login"] }],
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

@@ -5,6 +5,7 @@ import { PlaceVisits } from "@/components/place-visits";
 import { EventFacts } from "@/components/events-week";
 import { PlacePhoto } from "@/components/place-photo";
 import { PlaceViewCounter } from "@/components/place-view-counter";
+import { ShopPerk } from "@/components/shop-perk";
 import { AppT } from "@/i18n/app-t";
 import { CatalogT, CategoryT } from "@/components/catalog-t";
 import { getCatalog, placeBySlug } from "@/lib/catalog";
@@ -58,6 +59,7 @@ export default async function LugarPage({ params }: PageProps<"/lugar/[slug]">) 
         {place.photo && <PlacePhoto slug={place.slug} photo={place.photo} />}
         <p className="text-[19px] leading-relaxed"><CatalogT slug={place.slug} field="summary" fallback={place.summary} /></p>
         <EventFacts place={place} />
+        <ShopPerk place={place} />
         {place.description && <p className="text-[17px] leading-relaxed text-gris"><CatalogT slug={place.slug} field="description" fallback={place.description} /></p>}
         {place.more && (
           <details className="group rounded-xl border border-gris-claro px-5 py-1">

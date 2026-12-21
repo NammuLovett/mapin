@@ -216,3 +216,10 @@ h3 {
   padding: 0 8px;
   font-size: 14px;
 }
+
+/* Informe en PDF de la gestión (imprimir → Guardar como PDF). */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+}
