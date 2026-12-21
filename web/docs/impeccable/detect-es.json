@@ -1,0 +1,46 @@
+[
+  {
+    "antipattern": "oversized-h1",
+    "name": "Oversized hero headline",
+    "description": "A full-sentence headline set at display size ends up dominating the viewport, leaving no room for anything else above the fold. A punchy one- or two-word headline at that size is fine — the problem is a long headline blown up too large. Set long headlines smaller, or tighten the copy.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/es",
+    "line": 0,
+    "snippet": "84px h1, 104 chars, 33vh \"Explora tu ciudad, descubre tu mundoExplora tu ciudad,Explor\"",
+    "selector": "#portada"
+  },
+  {
+    "antipattern": "hero-eyebrow-chip",
+    "name": "Hero eyebrow / pill chip",
+    "description": "A tiny uppercase letter-spaced label sitting immediately above an oversized hero headline — or the same shape rendered as a pill chip — is now the default AI SaaS hero. Drop the eyebrow, integrate the kicker into the headline, or run it as a navigation breadcrumb instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/es",
+    "line": 0,
+    "snippet": "eyebrow chip (accent-bold) \"Ya en Ceuta\" above h1 \"Explora tu ciudad, descubre tu mundoExplora tu ciudad,Explor\"",
+    "selector": "span.pill"
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/es",
+    "line": 0,
+    "snippet": "Primary font: lato (100% of text)",
+    "selector": "body"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:3100/es",
+    "line": 0,
+    "snippet": "pixel contrast 2.2:1 median 2.2:1 (need 3:1) on backdrop filter under a near-opaque fill, svg underlay \"EXPLORA LA CIUDAD\"",
+    "selector": "svg.h-10.w-auto > text"
+  }
+]

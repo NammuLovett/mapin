@@ -1,0 +1,21 @@
+{
+  "moments": [
+    {
+      "id": "iris-opens",
+      "at": "2026-12-12T20:07:11.136Z",
+      "seed": "47d8f339"
+    },
+    {
+      "id": "liquid-type",
+      "at": "2026-12-12T20:07:11.136Z",
+      "seed": "47d8f339"
+    }
+  ],
+  "palettes": [],
+  "types": [],
+  "dealt": [
+    "red-hat",
+    "outfit",
+    "schibsted"
+  ]
+}
