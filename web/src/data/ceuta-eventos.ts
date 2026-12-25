@@ -72,6 +72,22 @@ const SRC = {
     label: "Teleceuta: Panorama desde el puente, 16 de enero",
     url: "https://teleceuta.com/representacion-en-ceuta-de-panorama-desde-el-puente-el-16-de-enero/",
   },
+  belenApertura: {
+    label: "Ceuta Actualidad: el Belén de la Ciudad abre sus puertas",
+    url: "https://www.ceutaactualidad.com/ceuta/belen-ciudad-abre-puertas-palacio-asamblea-imagenes/20261209193841290937.html",
+  },
+  belenInauguracion: {
+    label: "Ceuta Actualidad: el belén institucional, en la planta baja del Palacio Autonómico",
+    url: "https://www.ceutaactualidad.com/ceuta/belen-institucional-ceuta-abre-puertas-dar-bienvenida-navidad/20261209112755290835.html",
+  },
+  legionesPeriodico: {
+    label: "El Periódico de Ceuta: festival benéfico Luis Legiones, horarios",
+    url: "https://www.elperiodicodeceuta.es/festival-benefico-luis-legiones-renace-ceuta/",
+  },
+  legionesCeutatv: {
+    label: "Ceuta TV: festival solidario de Luis Legiones, 26 y 27 de diciembre",
+    url: "https://www.ceutatv.com/sociedad/festival-solidario-luis-legiones-alcanza-4520-euros-aportaciones-espera-alcanzar-15000/20261222104446264812.html",
+  },
 } satisfies Record<string, Source>;
 
 const NAVIDAD = [SRC.faro, SRC.ceutatv];
@@ -87,6 +103,7 @@ const V = {
   juanCarlos: { venue: "Parque Juan Carlos I", location: { lat: 35.891205, lng: -5.305213 } },
   reyes: { venue: "Plaza de los Reyes", location: { lat: 35.887385, lng: -5.308299 } },
   palmeras: { venue: "Paseo de las Palmeras", location: { lat: 35.888819, lng: -5.31483 } },
+  marina: { venue: "Auditorio de la Marina", location: { lat: 35.890631, lng: -5.30635 } },
 };
 
 /** El Palacio Autonómico (el ayuntamiento) da a la plaza de África: mismas coordenadas, radio algo mayor. */
@@ -127,6 +144,19 @@ export const eventosCeuta: Place[] = [
     endsAt: "2027-01-06T23:59:00+01:00",
     checkInRadius: 200,
     sources: [SRC.alumbrado],
+  }),
+  ev({
+    slug: "belen-institucional-2026",
+    name: "Belén de la Ciudad",
+    ...V.africa,
+    venue: "Palacio Autonómico, planta baja (plaza de África)",
+    summary: "El belén del ayuntamiento, en la planta baja del Palacio Autonómico. Hasta el día de Reyes.",
+    description: "Se visita en el horario de apertura del edificio, que la noticia no detalla.",
+    startsAt: "2026-12-09T18:30:00+01:00",
+    endsAt: "2027-01-06T23:59:00+01:00",
+    indoor: true,
+    checkInRadius: 150,
+    sources: [SRC.belenApertura, SRC.belenInauguracion],
   }),
   ev({
     slug: "mercadillo-navideno-2026",
@@ -256,6 +286,30 @@ export const eventosCeuta: Place[] = [
     sources: [SRC.historiaNavidadFaro, SRC.historiaNavidadCa],
   }),
   ev({
+    slug: "festival-luis-legiones-2026-12-26",
+    name: "Festival benéfico Luis Legiones",
+    ...V.marina,
+    summary: "Orquestas, coro, karaoke, animación infantil y callos y fabada solidarios para ayudar a Luis Legiones.",
+    description: "Primer día. Lo organiza Renace Ceuta y el programa es provisional. Las fuentes no dicen si se paga entrada.",
+    startsAt: "2026-12-26T13:00:00+01:00",
+    endsAt: "2026-12-26T23:59:00+01:00",
+    hours: "13:00",
+    checkInRadius: 150,
+    sources: [SRC.legionesPeriodico, SRC.legionesCeutatv],
+  }),
+  ev({
+    slug: "festival-luis-legiones-2026-12-27",
+    name: "Festival benéfico Luis Legiones",
+    ...V.marina,
+    summary: "Segundo día: cantajuegos, música en directo, paella solidaria y concurso de disfraces infantil.",
+    description: "Se cierra con un sorteo solidario a las 19:00. El programa es provisional y las fuentes no dicen si se paga entrada.",
+    startsAt: "2026-12-27T12:00:00+01:00",
+    endsAt: "2026-12-27T23:59:00+01:00",
+    hours: "12:00",
+    checkInRadius: 150,
+    sources: [SRC.legionesPeriodico, SRC.legionesCeutatv],
+  }),
+  ev({
     slug: "san-silvestre-2026",
     series: "san-silvestre",
     name: "San Silvestre de Ceuta",
@@ -382,6 +436,18 @@ export const eventosCeutaEn: CatalogTranslation["places"] = {
     summary: "The Christmas lights, from Paseo del Revellín to Plaza de los Reyes. Hadú has its own this year.",
     description:
       "They were switched on on Friday 20 November. The city hasn't said when they go off: we keep them live here until Three Kings Day.",
+  },
+  "belen-institucional-2026": {
+    summary: "The city's nativity scene, on the ground floor of the Palacio Autonómico. Until Three Kings Day.",
+    description: "You can visit while the building is open; the article doesn't give the hours.",
+  },
+  "festival-luis-legiones-2026-12-26": {
+    summary: "Live bands, a choir, karaoke, kids' entertainment and charity stews to help Luis Legiones.",
+    description: "Day one. Organised by Renace Ceuta; the programme is provisional. The sources don't say if there's an entry fee.",
+  },
+  "festival-luis-legiones-2026-12-27": {
+    summary: "Day two: kids' singalong, live music, charity paella and a children's costume contest.",
+    description: "It ends with a charity draw at 19:00. The programme is provisional and the sources don't say if there's an entry fee.",
   },
   "mercadillo-navideno-2026": {
     summary: "Christmas stalls on the Revellín square, 11 to 20 December.",
