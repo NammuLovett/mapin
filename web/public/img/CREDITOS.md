@@ -39,6 +39,11 @@ la portada también sobre la propia foto, y las de cada sitio debajo de la foto 
 | lugares/te-moruno.webp | [Té moruno en el puerto de Ceuta.JPG](https://commons.wikimedia.org/wiki/File:T%C3%A9_moruno_en_el_puerto_de_Ceuta.JPG) | Thunderbolt u2 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | lugares/campero.webp | [Bocadillo de corazones.jpg](https://commons.wikimedia.org/wiki/File:Bocadillo_de_corazones.jpg) | Thunderbolt u2 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | lugares/santuario-de-africa.webp | [Iglesia de Nuestra Señora de África, Ceuta, España, 2015-12-10, DD 05.JPG](https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_de_%C3%81frica%2C_Ceuta%2C_Espa%C3%B1a%2C_2015-12-10%2C_DD_05.JPG) | Diego Delso, delso.photo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| lugares/antigua-estacion-del-tren.webp | [Estación de tren de Ceuta 00.jpg](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_tren_de_Ceuta_00.jpg) | Xemenendura | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| lugares/fuerte-de-san-amaro.webp | [Fachada principal del Castillo de San Amaro.jpg](https://commons.wikimedia.org/wiki/File:Fachada_principal_del_Castillo_de_San_Amaro.jpg) | Rocioampi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| lugares/iglesia-de-san-francisco.webp | [Iglesia de San Francisco (Ceuta).jpg](https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Francisco_(Ceuta).jpg) | CarlosVdeHabsburgo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| lugares/torre-de-isabel-ii.webp | [Torre de Isabel II.jpg](https://commons.wikimedia.org/wiki/File:Torre_de_Isabel_II.jpg) | CarlosVdeHabsburgo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| lugares/mezquita-sidi-embarek.webp | [En Ceuta, sí 24 - Mezquita Sidi Embarek.jpg](https://commons.wikimedia.org/wiki/File:En_Ceuta%2C_s%C3%AD_24_-_Mezquita_Sidi_Embarek.jpg) | JJ Producciones | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | phone-ilustracion.webp | Storyset (storyset.com) | Storyset | Licencia gratuita con atribución (crédito en el pie) |
 
 Las fotos que había antes en «Sitios populares» (sacadas de internet, licencia desconocida) se han quitado.

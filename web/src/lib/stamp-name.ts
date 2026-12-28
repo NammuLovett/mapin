@@ -15,6 +15,11 @@ const OVERRIDES: Record<string, string> = {
   "playa-la-ribera": "La Ribera",
   "playa-el-chorrillo": "Chorrillo",
   "mirador-de-isabel-ii": "Isabel II",
+  "torre-de-isabel-ii": "La Torre",
+  "puerta-califal": "Puerta Califal",
+  "fuerte-de-san-amaro": "San Amaro",
+  "antigua-estacion-del-tren": "Antiguo tren",
+  "mezquita-sidi-embarek": "Sidi Embarek",
 };
 
 /** Deja el nombre en lo esencial para que quepa en el sello ("Fortaleza del Monte Hacho" → "Monte Hacho"). */
