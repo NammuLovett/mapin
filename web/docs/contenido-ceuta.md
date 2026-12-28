@@ -50,13 +50,33 @@ coche o taxi»: no se nombran líneas de autobús porque no se han podido confir
 - Qué playa va mejor con levante o con poniente (`bestWithWind`).
 - Horarios de Baños Árabes, Basílica y Desnarigado (no se ponen en la app hasta tenerlos de la Ciudad).
 - Fechas de 2027 de las fiestas: se han puesto las de siempre (13 de junio; 4 y 5 de agosto).
-- El Hércules de la Plaza de la Constitución: El Faro habló de estudiar su traslado al puerto deportivo.
-- Ideas para más adelante: Puerta Califal (solo visitas guiadas), Museo de la Legión, Mercado Central como
-  sitio propio, Mezquita de Sidi Embarek, Diwali y Janucá como eventos, kayak por el foso.
+- Ideas para más adelante: Museo de la Legión, Mercado Central como
+  sitio propio, Diwali y Janucá como eventos, kayak por el foso.
 
 ## Rutas temáticas (16-12-2026)
 
 - **Ruta de la historia**: sitios ya documentados arriba, ordenados para ir andando del oeste al este.
-- **Ruta de las leyendas**: Hércules separando los continentes (Turespaña, Ceuta cultura y mar); Atlas y las columnas Calpe y Abyla ([El Faro de Ceuta, 2023](https://elfarodeceuta.es/leyendas-miticas-arabes-ceuta/)); Calipso convertida en piedra en la Mujer Muerta ([El Faro de Ceuta, 2019](https://elfarodeceuta.es/bucear-isla-ogigia)); el pirata Desnarigado y los dragones perdidos en 1925 (fuentes en sus fichas).
+- **Ruta de las leyendas**: Hércules separando los continentes (Turespaña, Ceuta cultura y mar); Atlas y las columnas Calpe y Abyla ([El Faro de Ceuta, 2023](https://elfarodeceuta.es/leyendas-miticas-arabes-ceuta/)); Calipso convertida en piedra en la Mujer Muerta ([El Faro de Ceuta, 2019](https://elfarodeceuta.es/bucear-isla-ogigia)); el pirata Desnarigado y los dragones perdidos durante la Segunda República (fuentes en sus fichas).
 - **Fantasmas**: no he encontrado historias de fantasmas de Ceuta en fuentes fiables. Hay un free tour de «misterios y leyendas» (Civitatis) que pasa por la Casa de los Dragones, un antiguo templo masón y un hospital abandonado, pero no cuenta las historias. Pendiente: recogerlas de gente de Ceuta.
 - **Vuelta al Hacho** (deporte): «darle la vuelta al Hacho» es costumbre local ([El Faro de Ceuta, 2022](https://elfarodeceuta.es/darle-vuelta-monte-hacho/)). Paradas = sitios del catálogo; la distancia la calcula la app (línea recta + 30 %). Pendiente: senderos de García Aldave con track GPS de una fuente oficial.
+
+## Contraste con la web de patrimonio de la Ciudad (28-12-2026)
+
+La [web de patrimonio](https://web.ceuta.es/patrimoniocultural/) sirve para comprobar datos. Su aviso legal no deja copiar ni
+adaptar los textos: aquí todo está escrito de nuevo. Es antigua (última noticia de 2014), así que lo que cambia se mira en prensa.
+
+**Corregido**
+- **Dragones**: la Ciudad dice que se quitaron en la Segunda República. Wikipedia dice 1925, citando una web local. Manda la Ciudad.
+- **Hércules del puerto**: estaba en el muelle de La Puntilla (bocana), no en el de Poniente, y desde el 26-11-2025 está en la plaza de la
+  Estación Marítima ([El Faro](https://elfarodeceuta.es/hercules-bocana-esta-nueva-casa-estacion-maritima/)). La web de la Ciudad es
+  anterior al traslado. Se quita el año 2007: la Ciudad data las dos esculturas en 2005.
+- **Baños Árabes**: la caldera y la leñera se excavaron, pero no se ven.
+- **Desnarigado**: el castillo actual es de 1863 o 1864; el del siglo XVII es el fuerte anterior.
+
+**Añadido**: Puerta Califal, Iglesia de San Francisco, Fuerte de San Amaro, antigua estación del tren, Torre de Isabel II y Mezquita Sidi Embarek.
+
+**Por comprobar sobre el terreno**
+- Punto exacto de la Puerta Califal: puesto a ojo entre la Plaza de África y el foso (radio de 100 m).
+- Fuerte de San Amaro: si las obras de restauración han empezado y si la avenida se puede pisar. El Faro sitúa su origen a finales del siglo XVII; la Ciudad, en el XVIII.
+- Torre de Isabel II: no hay una fuente clara de si se puede entrar. La ficha solo habla del exterior.
+- Puerta Califal: no hay ninguna foto libre en Commons. Hace falta una propia.

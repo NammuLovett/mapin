@@ -5,6 +5,7 @@ import { eventosCeuta, navidad2026 } from "./ceuta-eventos";
  * Catálogo de Ceuta para la demo y para generar supabase/seed.sql.
  *
  * Coordenadas: categorías de Wikimedia Commons (datos de Wikidata), consultadas el 14-12-2026.
+ * Las de los sitios añadidos el 28-12-2026 salen de la web de patrimonio de la Ciudad; la de la Puerta Califal está puesta a ojo.
  * La de El Chorrillo viene redondeada y la de Benzú es el centro de la barriada: comprobar sobre el terreno.
  * Textos: cada dato sale de las fuentes de `sources` (investigación completa en docs/contenido-ceuta.md).
  * Los consejos firmados por «Equipo Mapin» son borradores: revisarlos con gente de Ceuta antes del piloto.
@@ -71,6 +72,25 @@ const SRC = {
   faroCampero: { label: "El Faro de Ceuta: los corazones de pollo del campero (2025)", url: "https://elfarodeceuta.es/viscera-bocadillo-triunfa-corazones-pollo-campero/" },
   faroLeyendas: { label: "El Faro de Ceuta: leyendas míticas y árabes de Ceuta (2023)", url: "https://elfarodeceuta.es/leyendas-miticas-arabes-ceuta/" },
   faroOgigia: { label: "El Faro de Ceuta: Bucear en la isla de Ogigia (2019)", url: "https://elfarodeceuta.es/bucear-isla-ogigia" },
+  patDragones: { label: "Patrimonio Cultural de Ceuta: Casa de los Dragones", url: "https://web.ceuta.es/patrimoniocultural/edificios/controlador?cmd=get-ficha&id=48" },
+  patBanos: { label: "Patrimonio Cultural de Ceuta: Baños Árabes", url: "https://web.ceuta.es/patrimoniocultural/bienes/controlador?cmd=get-ficha&tabla=MONUMENTO&id=542&notoken=1" },
+  patDesnarigado: { label: "Patrimonio Cultural de Ceuta: Castillo del Desnarigado", url: "https://web.ceuta.es/patrimoniocultural/bienes/controlador?cmd=get-ficha&tabla=MONUMENTO&id=529&notoken=1" },
+  patAmaro: { label: "Patrimonio Cultural de Ceuta: Fuerte de San Amaro", url: "https://web.ceuta.es/patrimoniocultural/bienes/controlador?cmd=get-ficha&tabla=MONUMENTO&id=517&notoken=1" },
+  patTorre: { label: "Patrimonio Cultural de Ceuta: Torre de Isabel II", url: "https://web.ceuta.es/patrimoniocultural/bienes/controlador?cmd=get-ficha&tabla=MONUMENTO&id=492&notoken=1" },
+  patEstacion: { label: "Patrimonio Cultural de Ceuta: antigua estación del ferrocarril", url: "https://web.ceuta.es/patrimoniocultural/edificios/controlador?cmd=get-ficha&id=88" },
+  patFrancisco: { label: "Patrimonio Cultural de Ceuta: iglesia de San Francisco", url: "https://web.ceuta.es/patrimoniocultural/edificios/controlador?cmd=get-ficha&id=65" },
+  patEmbarek: { label: "Patrimonio Cultural de Ceuta: mezquita Sidi Embarek", url: "https://web.ceuta.es/patrimoniocultural/edificios/controlador?cmd=get-ficha&id=67" },
+  faroHercules: { label: "El Faro de Ceuta: el Hércules de la bocana, en la Estación Marítima (2025)", url: "https://elfarodeceuta.es/hercules-bocana-esta-nueva-casa-estacion-maritima/" },
+  faroHerculesPuntilla: { label: "El Faro de Ceuta: el Hércules del muelle de La Puntilla (2022)", url: "https://elfarodeceuta.es/empieza-estudio-traslado-estatua-hercules-puerto-deportivo/" },
+  turisticaCalifal: { label: "Guía turística de Ceuta: Puerta Califal", url: "https://ceutaturistica.com/puertacalifal/puertacalifal.html" },
+  turismoCalifal: { label: "Turismo de Ceuta: visita a la Puerta Califal", url: "https://turismodeceuta.com/actividades/visita-puerta-califal-4/" },
+  faroAmaro: { label: "El Faro de Ceuta: luz verde a la rehabilitación de San Amaro (2026)", url: "https://elfarodeceuta.es/luz-verde-rehabilitacion-castillo-san-amaro-inversion/" },
+  tvAmaro: { label: "Ceuta TV: así será la rehabilitación de San Amaro (2026)", url: "https://www.ceutatv.com/articulo/politica/asi-sera-rehabilitacion-castillo-san-amaro-fortin-abandonado-espacio-cultural/20260330080107238505.html" },
+  fuertes: { label: "Patrimonio Cultural Ceuta: fuertes neomedievales", url: "https://www.patrimonioculturalceuta.es/fuertes-neomedievales" },
+  wikiTorre: { label: "Wikipedia: Torre de Isabel II", url: "https://es.wikipedia.org/wiki/Torre_de_Isabel_II" },
+  faroFrancisco: { label: "El Faro de Ceuta: la iglesia de San Francisco (2011)", url: "https://elfarodeceuta.es/la-iglesia-de-san-francisco/" },
+  faroFranciscoAbre: { label: "El Faro de Ceuta: San Francisco reabre (2014)", url: "https://elfarodeceuta.es/vive-ceuta/san-francisco-abraza-de-nuevo-a-los-fieles/" },
+  faroEstacion: { label: "El Faro de Ceuta: el centro cultural de la estación (2022)", url: "https://elfarodeceuta.es/inauguracion-centro-cultural-estacion-ferrocarril/" },
 } satisfies Record<string, Source>;
 
 const place = (p: Partial<Place> & Pick<Place, "slug" | "name" | "summary">): Place => ({
@@ -215,11 +235,11 @@ Una sala explica las factorías de salazón, el primer negocio de la zona en tie
     location: { lat: 35.88833, lng: -5.312913 },
     summary: "La llaman «El Puente». Aquí están un Hércules gigante, el edificio Trujillo y el Mercado Central.",
     description:
-      "El apodo viene del antiguo Puente de la Almina, que cruzaba el Foso Seco. El Hércules es de Ginés Serrán (2007) y mide unos 7 metros. Hay otro en el muelle de Poniente, junto al puerto.",
+      "El apodo viene del antiguo Puente de la Almina, que cruzaba el Foso Seco. El Hércules, de bronce, es de Ginés Serrán y mide unos 7 metros. Su gemelo está en la plaza de la Estación Marítima.",
     tip: equipo("Pásate por el Mercado Central, al lado: los puestos de especias huelen a Ceuta."),
     howTo: "A 6 minutos andando de la Plaza de África, siguiendo hacia el Revellín.",
     photo: commons("/img/lugares/plaza-de-la-constitucion.webp", "Estatuas de la plaza de la Constitución, Ceuta.jpg", "carlos corzo", "CC BY-SA 3.0", "Estatuas blancas en un paseo con palmeras de la Plaza de la Constitución"),
-    sources: [SRC.trendencias, SRC.spainCultura, SRC.repsolMusulmana],
+    sources: [SRC.trendencias, SRC.spainCultura, SRC.repsolMusulmana, SRC.faroHercules],
   }),
   place({
     slug: "casa-de-los-dragones",
@@ -234,8 +254,8 @@ Una sala explica las factorías de salazón, el primer negocio de la zona en tie
     photo: commons("/img/lugares/casa-de-los-dragones.webp", "Casa de los Dragones, Ceuta.jpg", "Mario Sánchez Bueno", "CC BY-SA 2.0", "Edificio con dragones negros en las esquinas del tejado"),
     more: `Se empezó en 1897 y se terminó en 1905. Su arquitecto, el valenciano José María Cortina Pérez, la hizo de estilo ecléctico.
 
-Los dragones originales se quitaron en 1925 y se perdieron. Los cuatro que ves ahora se colocaron en noviembre de 2006 y los diseñó Antonio Romero Vallejo.`,
-    sources: [SRC.trendencias, SRC.spainCeuta, SRC.wikiDragones],
+Los dragones originales se quitaron durante la Segunda República y se perdieron. Los cuatro que ves ahora se colocaron en noviembre de 2006 y los diseñó Antonio Romero Vallejo.`,
+    sources: [SRC.trendencias, SRC.spainCeuta, SRC.wikiDragones, SRC.patDragones],
   }),
   place({
     slug: "banos-arabes",
@@ -245,15 +265,17 @@ Los dragones originales se quitaron en 1925 y se perdieron. Los cuatro que ves a
     location: { lat: 35.88958, lng: -5.306493 },
     summary: "Un hammam de los siglos XII y XIII con sus salas fría, templada y caliente.",
     description:
-      "Están en la Plaza de la Paz. Se distinguen el patio de entrada, las tres salas de baño y la zona de servicio, con el horno, la caldera y la leñera.",
+      "Están en la Plaza de la Paz. Se distinguen el patio de entrada, las salas de baño y, bajo el suelo de la caliente, las galerías por donde pasaba el aire que la calentaba.",
     tip: equipo("El horario de visita es corto: míralo antes de ir."),
     indoor: true,
     howTo: "En la Plaza de la Paz, a 15 minutos andando de la Plaza de África.",
     photo: commons("/img/lugares/banos-arabes.webp", "Interior de los Baños Árabes de Ceuta.jpg", "Marek", "CC BY 3.0", "Sala abovedada de los baños con arcos de ladrillo"),
     more: `En su época los llamaban hammam. Servían para lavarse, pero también para purificarse antes de rezar y para charlar con los vecinos: eran un sitio de encuentro y de ocio.
 
-El baño se hacía por orden: de la sala fría a la templada y de ahí a la caliente, la más compleja de las tres.`,
-    sources: [SRC.spainBanos, SRC.trendencias],
+El baño se hacía por orden: de la sala fría a la templada y de ahí a la caliente, la más compleja de las tres.
+
+En el siglo XIV se amplió con otra sala fría. Los arqueólogos encontraron también la caldera y la leñera, aunque hoy no se ven. Se restauró y se abrió como museo en 2006.`,
+    sources: [SRC.spainBanos, SRC.trendencias, SRC.patBanos],
   }),
   place({
     slug: "sinagoga-bet-el",
@@ -289,6 +311,40 @@ Los primeros hindúes, de la región del Sind, llegaron a finales del siglo XIX 
 
 En la procesión por el nacimiento de Ganesha, la comitiva para en el Santuario de la Virgen de África y en la hornacina del Cristo del Puente. Al final sale en barco para dejar en el mar una figura de barro del dios.`,
     sources: [SRC.repsolReligiones],
+  }),
+  place({
+    slug: "puerta-califal",
+    name: "Puerta Califal",
+    neighborhood: "centro",
+    categories: ["monumento", "museo"],
+    location: { lat: 35.8886, lng: -5.318 },
+    checkInRadius: 100,
+    summary: "La puerta de la ciudad árabe del siglo X, escondida dentro de las Murallas Reales.",
+    description:
+      "Era la entrada principal a la medina. Un arco de herradura, dos torres y trozos de la muralla omeya han llegado hasta hoy porque los portugueses construyeron encima.",
+    tip: equipo("Se entra con visita guiada gratuita y hay que apuntarse antes en Turismo de Ceuta."),
+    indoor: true,
+    howTo: "En las Murallas Reales, a 2 minutos andando de la Plaza de África.",
+    more: `La muralla se empezó en el año 957 por orden del califa Abderramán III y se acabó en 962, con su hijo Al-Hakam II. A mediados del siglo XVI los portugueses levantaron la Muralla Real aprovechando la árabe. La puerta quedó tapiada dentro y nadie volvió a verla hasta 2002.
+
+Debajo hay más Ceuta todavía. Desde unas plataformas de cristal se ven restos romanos de los siglos I y II: una pileta para salar pescado, un horno de ánforas y un canal de agua.`,
+    sources: [SRC.turisticaCalifal, SRC.turismoCalifal],
+  }),
+  place({
+    slug: "iglesia-de-san-francisco",
+    name: "Iglesia de San Francisco",
+    neighborhood: "centro",
+    categories: ["monumento"],
+    location: { lat: 35.88732, lng: -5.308821 },
+    summary: "Iglesia amarilla de dos torres junto a la Plaza de los Reyes, con retablos barrocos en verde y oro.",
+    description: "Es lo que queda del convento de los franciscanos descalzos. Se empezó en 1712 y se bendijo en 1723, dedicada a la Santa Cruz.",
+    indoor: true,
+    howTo: "Junto a la Plaza de los Reyes, al lado de la Casa de los Dragones. A 12 minutos andando de la Plaza de África.",
+    photo: commons("/img/lugares/iglesia-de-san-francisco.webp", "Iglesia de San Francisco (Ceuta).jpg", "CarlosVdeHabsburgo", "CC BY-SA 4.0", "Iglesia amarilla de San Francisco con sus dos torres"),
+    more: `Dentro, fíjate en la Virgen de las Penas, que se atribuye al escultor Blas Molner, y en las portadas de estuco: por ahí se pasaba al convento y al hospital.
+
+Las dos torres son mucho más jóvenes que la iglesia. Se levantaron en los años cuarenta del siglo XX, con proyecto de José Antón-Pacheco García, en el sitio de dos espadañas. En octubre de 2014 reabrió después de más de cinco años de obras.`,
+    sources: [SRC.patFrancisco, SRC.faroFrancisco, SRC.faroFranciscoAbre],
   }),
   // Monte Hacho
   place({
@@ -328,7 +384,7 @@ Los antiguos lo llamaban Abyla. Otra leyenda cuenta que el titán Atlas separó 
     neighborhood: "monte-hacho",
     categories: ["museo", "monumento"],
     location: { lat: 35.89472, lng: -5.28136 },
-    summary: "Castillo del siglo XVII junto al mar, con museo militar y vistas a la bahía sur.",
+    summary: "Fuerte costero del siglo XIX junto al mar, con museo militar y vistas a la bahía sur.",
     description: "Dentro hay salas dedicadas a Ingenieros, Caballería y Artillería.",
     indoor: true,
     howTo: "En la punta este del Monte Hacho, a unos 3 km de la Plaza de África. Mejor en coche o taxi.",
@@ -341,8 +397,8 @@ Los antiguos lo llamaban Abyla. Otra leyenda cuenta que el titán Atlas separó 
     ),
     more: `El nombre viene de un pirata berberisco al que llamaban «el Desnarigado» y que andaba por estas costas hacia 1417. Se dice que le faltaba la nariz, aunque no se sabe bien por qué.
 
-El castillo actual es del siglo XIX y está levantado sobre un fuerte del siglo XVII. Se restauró en 1984. Hoy es el Museo Histórico Militar, con seis salas.`,
-    sources: [SRC.balearia, SRC.faroDesnarigado],
+El castillo actual es de 1863 o 1864 y está levantado sobre un fuerte del siglo XVII. Se restauró en 1984. Hoy es el Museo Histórico Militar, con seis salas.`,
+    sources: [SRC.balearia, SRC.faroDesnarigado, SRC.patDesnarigado],
   }),
   place({
     slug: "faro-de-punta-almina",
@@ -357,6 +413,22 @@ El castillo actual es del siglo XIX y está levantado sobre un fuerte del siglo 
 
 Costó 462.000 reales. Parte la pagaron los duques de Montpensier, que impulsaron la obra.`,
     sources: [SRC.wikiFaro],
+  }),
+  place({
+    slug: "fuerte-de-san-amaro",
+    name: "Fuerte de San Amaro",
+    neighborhood: "monte-hacho",
+    categories: ["monumento"],
+    location: { lat: 35.897689, lng: -5.298672 },
+    summary: "Un pequeño fuerte de costa del siglo XVIII que vigilaba la playa de San Amaro. Se ve desde fuera.",
+    description:
+      "Lo más llamativo es su torre en forma de cono cortado: los cañones iban arriba, en la terraza. Unos siete metros más abajo tenía una segunda batería, más ancha.",
+    howTo: "En la avenida de San Amaro, a 32 minutos andando de la Plaza de África por la costa norte.",
+    photo: commons("/img/lugares/fuerte-de-san-amaro.webp", "Fachada principal del Castillo de San Amaro.jpg", "Rocioampi", "CC BY-SA 4.0", "Puerta principal del fuerte de San Amaro entre palmeras"),
+    more: `Aquí la costa cambia: hacia el oeste hay playa y hacia el este empiezan las rocas del Hacho. Como no había ningún alto donde ponerlo, hubo que darle forma al terreno para que dominara la cala.
+
+En marzo de 2026 la Ciudad aprobó el dinero para restaurarlo. El plan es convertirlo en un espacio cultural con cafetería.`,
+    sources: [SRC.patAmaro, SRC.faroAmaro, SRC.tvAmaro],
   }),
   place({
     slug: "playa-del-sarchal",
@@ -376,14 +448,14 @@ Costó 462.000 reales. Parte la pagaron los duques de Montpensier, que impulsaro
     categories: ["llegada"],
     location: { lat: 35.89359, lng: -5.32134 },
     summary: "Donde empieza todo si llegas en ferry.",
-    description: "Al llegar por mar te recibe el Hércules del muelle de Poniente, de Ginés Serrán, separando las columnas.",
+    description: "Al salir te recibe un Hércules de bronce de unos 7 metros, obra de Ginés Serrán. Hasta noviembre de 2025 estaba en la bocana del puerto, en el muelle de La Puntilla.",
     checkInRadius: 150,
     howTo: "La Plaza de África queda a 11 minutos andando: sigue la costa hacia el este.",
     photo: commons("/img/lugares/estacion-maritima.webp", "Hércules y las Columnas.jpg", "Xemenendura", "CC BY-SA 4.0", "Avenida con palmeras junto al puerto y la escultura de Hércules"),
     more: `El nombre de Ceuta viene del latín «Septem Fratres», los siete hermanos, por las siete colinas que rodean la ciudad. Se quedó en Septem, luego en Sebta y al final en Ceuta.
 
 A los ceutíes se les llama caballas, como el pescado. Y si te fijas en la bandera de la ciudad, verás que es igual que la de Lisboa: un recuerdo de los siglos portugueses.`,
-    sources: [SRC.spainCultura, SRC.wikiCeuta],
+    sources: [SRC.spainCultura, SRC.wikiCeuta, SRC.faroHercules, SRC.faroHerculesPuntilla],
   }),
   place({
     slug: "parque-maritimo",
@@ -446,6 +518,23 @@ Igual que La Ribera, en 2017 renovó la bandera azul por undécimo año seguido.
 Al acabar el Ramadán se celebra el Aid el Seguir, con un gran desayuno en familia y visitas a los vecinos. Unos 70 días después llega el Aid el Kebir, la fiesta del cordero, que en Ceuta es festivo.`,
     sources: [SRC.repsolReligiones, SRC.repsolMusulmana],
   }),
+  place({
+    slug: "antigua-estacion-del-tren",
+    name: "Antigua estación del tren",
+    neighborhood: "puerto",
+    categories: ["monumento", "museo"],
+    location: { lat: 35.891293, lng: -5.322522 },
+    summary: "De aquí salía el tren a Tetuán. Hoy es un centro cultural con una locomotora de 1917.",
+    description:
+      "Se construyó entre 1916 y 1918 al estilo de Tetuán: paredes blancas, cerámica verde y cuatro torrecillas que parecen alminares.",
+    indoor: true,
+    howTo: "En la avenida de Madrid, a 5 minutos andando de la Estación Marítima y a 10 de la Plaza de África.",
+    photo: commons("/img/lugares/antigua-estacion-del-tren.webp", "Estación de tren de Ceuta 00.jpg", "Xemenendura", "CC BY-SA 4.0", "Locomotora negra en el andén cubierto de la antigua estación"),
+    more: `La inauguró el infante Carlos de Borbón el 10 de mayo de 1918. La línea Ceuta-Tetuán funcionó unos 40 años.
+
+Tras una restauración de casi 20 años, reabrió el 27 de septiembre de 2022 como Centro Cultural Estación del Ferrocarril. En el andén está la Ceuta n.º 1, una locomotora de la casa ALCO.`,
+    sources: [SRC.patEstacion, SRC.faroEstacion],
+  }),
   // Campo exterior
   place({
     slug: "murallas-merinies",
@@ -482,6 +571,40 @@ La Puerta de Fez queda entre dos torres gemelas, y a lo largo de la muralla hay 
 
 Los fines de semana mucha gente de Ceuta viene a comer al campo. Y el 1 de noviembre es el Día de la Mochila: el día de salir al monte con la comida a cuestas.`,
     sources: [SRC.lpMirador],
+  }),
+  place({
+    slug: "torre-de-isabel-ii",
+    name: "Torre de Isabel II",
+    neighborhood: "campo-exterior",
+    categories: ["monumento", "vistas"],
+    location: { lat: 35.892391, lng: -5.365482 },
+    summary: "Parece un castillo medieval, pero es del siglo XIX: almenas, foso y puente frente al mirador.",
+    description:
+      "Es una torre redonda de dos plantas, con patio interior y foso seco. Vigilaba la frontera después de la guerra de 1859-1860 con Marruecos.",
+    howTo: "Frente al Mirador de Isabel II, en la carretera de García Aldave. Mejor en coche o taxi.",
+    photo: commons("/img/lugares/torre-de-isabel-ii.webp", "Torre de Isabel II.jpg", "CarlosVdeHabsburgo", "CC BY-SA 4.0", "Torre redonda de piedra con almenas y una escalera hasta la puerta"),
+    more: `Según los papeles militares se construyó entre 1871 y 1880, con una parada de tres años. La diseñó el ingeniero Mendicuti para 40 soldados.
+
+No está sola: se levantaron nueve fuertes como este en los montes de Ceuta y quedan siete. Los llaman «neomedievales» porque imitan a los castillos antiguos.
+
+También guarda una historia dura. Desde julio de 1936 fue prisión, y después campo de concentración para presos republicanos, hasta 1941.`,
+    sources: [SRC.patTorre, SRC.fuertes, SRC.wikiTorre],
+  }),
+  place({
+    slug: "mezquita-sidi-embarek",
+    name: "Mezquita Sidi Embarek",
+    neighborhood: "campo-exterior",
+    categories: ["monumento"],
+    location: { lat: 35.885008, lng: -5.342166 },
+    summary: "La mezquita más grande de Ceuta, junto a un antiguo morabito, en Los Rosales.",
+    description: "Es un lugar santo para los musulmanes de Ceuta. Al lado están el morabito, que es la tumba de un santo, y el cementerio musulmán.",
+    tip: equipo("Es un lugar de oración y de duelo: míralo desde fuera, en silencio y sin hacer fotos a la gente."),
+    howTo: "Calle Capitán Claudio Vázquez, a unos 3 km de la Plaza de África. Mejor en coche o taxi.",
+    photo: commons("/img/lugares/mezquita-sidi-embarek.webp", "En Ceuta, sí 24 - Mezquita Sidi Embarek.jpg", "JJ Producciones", "CC BY 3.0", "Mezquita blanca y verde con su alminar"),
+    more: `En el morabito descansa Sidi Muhammad Al Mubarek, que murió en el siglo XV. Muchos vecinos le atribuyen milagros. El edificio puede ser del siglo XVIII y está muy restaurado.
+
+La mezquita se hizo en 1940, con planos de José María Tejero, el arquitecto municipal. De aquella solo queda el alminar, blanco y verde. La sala de oración es nueva, de las arquitectas Ana Sales y María Teresa Cerdeira.`,
+    sources: [SRC.patEmbarek, SRC.repsolMusulmana],
   }),
   place({
     slug: "playa-de-benitez",
@@ -727,6 +850,8 @@ export const ceuta: Catalog = {
         "banos-arabes",
         "sinagoga-bet-el",
         "templo-hindu",
+        "puerta-califal",
+        "iglesia-de-san-francisco",
       ],
     },
     {
@@ -734,21 +859,21 @@ export const ceuta: Catalog = {
       name: "Monte Hacho",
       kind: "neighborhood",
       color: "#EBBC2E",
-      places: ["fortaleza-del-hacho", "ermita-de-san-antonio", "castillo-del-desnarigado", "faro-de-punta-almina", "playa-del-sarchal"],
+      places: ["fortaleza-del-hacho", "ermita-de-san-antonio", "castillo-del-desnarigado", "faro-de-punta-almina", "playa-del-sarchal", "fuerte-de-san-amaro"],
     },
     {
       slug: "barrio-puerto",
       name: "Puerto y La Ribera",
       kind: "neighborhood",
       color: "#2F80ED",
-      places: ["estacion-maritima", "parque-maritimo", "playa-la-ribera", "playa-el-chorrillo", "mezquita-muley-el-mehdi"],
+      places: ["estacion-maritima", "parque-maritimo", "playa-la-ribera", "playa-el-chorrillo", "mezquita-muley-el-mehdi", "antigua-estacion-del-tren"],
     },
     {
       slug: "barrio-campo-exterior",
       name: "Campo exterior",
       kind: "neighborhood",
       color: "#33B469",
-      places: ["murallas-merinies", "mirador-de-isabel-ii", "playa-de-benitez", "calamocarro", "benzu-mujer-muerta"],
+      places: ["murallas-merinies", "mirador-de-isabel-ii", "playa-de-benitez", "calamocarro", "benzu-mujer-muerta", "torre-de-isabel-ii", "mezquita-sidi-embarek"],
     },
     {
       slug: "sabores-de-ceuta",

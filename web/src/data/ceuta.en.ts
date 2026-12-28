@@ -66,7 +66,7 @@ export const ceutaEn: CatalogTranslation = {
     "plaza-de-la-constitucion": {
       summary: "Locals call it «El Puente». Here you'll find a giant Hercules, the Trujillo building and the Central Market.",
       description:
-        "The nickname comes from the old Almina Bridge over the dry moat. The Hercules is by Ginés Serrán (2007) and is about 7 metres tall. There's another one on the Poniente pier, by the port.",
+        "The nickname comes from the old Almina Bridge over the dry moat. The bronze Hercules is by Ginés Serrán and is about 7 metres tall. Its twin is in the square of the ferry terminal.",
       tip: "Drop into the Central Market next door: the spice stalls smell like Ceuta.",
       howTo: "6 minutes' walk from Plaza de África, heading towards the Revellín.",
       photoAlt: "White statues on a promenade with palm trees in Plaza de la Constitución",
@@ -77,16 +77,16 @@ export const ceutaEn: CatalogTranslation = {
       tip: "Look at it from the other side of the square to get the whole dragons in your photo.",
       howTo: "On Plaza de los Reyes, 12 minutes' walk from Plaza de África.",
       photoAlt: "Building with black dragons on the corners of the roof",
-      more: "Work started in 1897 and finished in 1905. Its architect, José María Cortina Pérez from Valencia, built it in an eclectic style.\n\nThe original dragons were taken down in 1925 and lost. The four you see now went up in November 2006 and were designed by Antonio Romero Vallejo.",
+      more: "Work started in 1897 and finished in 1905. Its architect, José María Cortina Pérez from Valencia, built it in an eclectic style.\n\nThe original dragons were taken down during the Second Republic (1931-1939) and lost. The four you see now went up in November 2006 and were designed by Antonio Romero Vallejo.",
     },
     "banos-arabes": {
       summary: "A 12th-13th century hammam with its cold, warm and hot rooms.",
       description:
-        "They're on Plaza de la Paz. You can make out the entrance courtyard, the three bathing rooms and the service area, with the oven, the boiler and the woodshed.",
+        "They're on Plaza de la Paz. You can make out the entrance courtyard, the bathing rooms and, under the floor of the hot room, the channels that carried the air to heat it.",
       tip: "Opening hours are short: check them before you go.",
       howTo: "On Plaza de la Paz, 15 minutes' walk from Plaza de África.",
       photoAlt: "Vaulted room of the baths with brick arches",
-      more: "Back then they were called a hammam. People came to wash, but also to purify themselves before prayer and to chat with the neighbours: it was a place to meet and relax.\n\nThe bath went in order: from the cold room to the warm one and then to the hot one, the most complex of the three.",
+      more: "Back then they were called a hammam. People came to wash, but also to purify themselves before prayer and to chat with the neighbours: it was a place to meet and relax.\n\nThe bath went in order: from the cold room to the warm one and then to the hot one, the most complex of the three.\n\nIn the 14th century another cold room was added. Archaeologists also found the boiler and the woodshed, though you can't see them today. It was restored and opened as a museum in 2006.",
     },
     "sinagoga-bet-el": {
       summary: "Ceuta's synagogue, on Calle Sargento Coriat. Visits by appointment.",
@@ -121,11 +121,11 @@ export const ceutaEn: CatalogTranslation = {
       more: "The Portuguese built it in the 17th century. In the 1960s it was renovated and almost completely rebuilt.",
     },
     "castillo-del-desnarigado": {
-      summary: "A 17th-century castle by the sea, with a military museum and views of the south bay.",
+      summary: "A 19th-century coastal fort by the sea, with a military museum and views of the south bay.",
       description: "Inside there are rooms about the Engineers, Cavalry and Artillery.",
       howTo: "On the eastern tip of Monte Hacho, about 3 km from Plaza de África. Best by car or taxi.",
       photoAlt: "Monte Hacho coastline with the castle and lighthouse in the distance",
-      more: "The name comes from a Berber pirate called «the Noseless», who sailed these coasts around 1417. They say he had no nose, though nobody really knows why.\n\nToday's castle is from the 19th century, built on a 17th-century fort. It was restored in 1984 and is now the Military History Museum, with six rooms.",
+      more: "The name comes from a Berber pirate called «the Noseless», who sailed these coasts around 1417. They say he had no nose, though nobody really knows why.\n\nToday's castle dates from 1863 or 1864, built on a 17th-century fort. It was restored in 1984 and is now the Military History Museum, with six rooms.",
     },
     "faro-de-punta-almina": {
       summary: "The lighthouse on the eastern tip. Africa on one side, Europe on the other.",
@@ -140,7 +140,7 @@ export const ceutaEn: CatalogTranslation = {
     },
     "estacion-maritima": {
       summary: "Where it all starts if you arrive by ferry.",
-      description: "Arriving by sea, you're greeted by the Hercules on the Poniente pier, by Ginés Serrán, pushing the pillars apart.",
+      description: "As you walk out you're greeted by a bronze Hercules about 7 metres tall, by Ginés Serrán. Until November 2025 it stood at the harbour mouth, on La Puntilla pier.",
       howTo: "Plaza de África is 11 minutes' walk away: follow the coast east.",
       photoAlt: "Avenue with palm trees by the port and the Hercules sculpture",
       more: "Ceuta's name comes from the Latin «Septem Fratres», the seven brothers, after the seven hills around the city. It became Septem, then Sebta and finally Ceuta.\n\nPeople from Ceuta are nicknamed caballas, like the fish (mackerel). And look at the city flag: it's the same as Lisbon's, a reminder of the Portuguese centuries.",
@@ -205,6 +205,51 @@ export const ceutaEn: CatalogTranslation = {
       howTo: "About 6 km from the centre along the north coast road. Best by car or taxi.",
       photoAlt: "Mountains forming the silhouette of the Dead Woman above the sea",
       more: "The mountain that draws the silhouette is Jebel Musa, in Morocco. It's 842 metres high and about 22 km from Ceuta. Seen from Benzú it looks like a woman lying on her back: hence the name.\n\nLegend says Hercules split a mountain in two: one half is the Rock of Gibraltar, the other is Jebel Musa. In spring and autumn lots of birds cross the Strait here, like raptors, cranes and storks.\n\nThere's another legend, from the Odyssey: the nymph Calypso waited for Ulysses and was turned to stone. She would be the woman lying down that you see.",
+    },
+    "puerta-califal": {
+      summary: "The gate of the 10th-century Arab city, hidden inside the Royal Walls.",
+      description:
+        "It was the main way into the medina. A horseshoe arch, two towers and stretches of the Umayyad wall have survived because the Portuguese built on top of them.",
+      tip: "You go in on a free guided tour, and you need to sign up first with Ceuta's tourist office.",
+      howTo: "Inside the Royal Walls, 2 minutes' walk from Plaza de África.",
+      more: "The wall was started in 957 on the orders of the caliph Abd al-Rahman III and finished in 962 under his son Al-Hakam II. In the mid-16th century the Portuguese built the Royal Wall using the Arab one. The gate was bricked up inside it and nobody saw it again until 2002.\n\nThere's even more Ceuta underneath. From glass platforms you can see Roman remains from the 1st and 2nd centuries: a fish-salting vat, a kiln for amphorae and a water channel.",
+    },
+    "iglesia-de-san-francisco": {
+      summary: "A yellow church with two towers by Plaza de los Reyes, with Baroque altarpieces in green and gold.",
+      description: "It's what remains of the convent of the Discalced Franciscans. It was started in 1712 and blessed in 1723, dedicated to the Holy Cross.",
+      howTo: "By Plaza de los Reyes, next to the Casa de los Dragones. 12 minutes' walk from Plaza de África.",
+      photoAlt: "The yellow church of San Francisco with its two towers",
+      more: "Inside, look for the Virgen de las Penas, attributed to the sculptor Blas Molner, and for the stucco doorways: they led to the convent and the hospital.\n\nThe two towers are much younger than the church. They went up in the 1940s, designed by José Antón-Pacheco García, in place of two bell gables. In October 2014 the church reopened after more than five years of works.",
+    },
+    "fuerte-de-san-amaro": {
+      summary: "A small 18th-century coastal fort that watched over San Amaro beach. You see it from outside.",
+      description:
+        "The most striking part is its tower, shaped like a cone with the top cut off: the cannons stood on the terrace. About seven metres below there was a second, wider battery.",
+      howTo: "On Avenida de San Amaro, 32 minutes' walk from Plaza de África along the north coast.",
+      photoAlt: "Main gate of the San Amaro fort among palm trees",
+      more: "The coast changes here: to the west there's beach, and to the east the rocks of Monte Hacho begin. There was no high ground to build on, so the land itself had to be reshaped for the fort to command the cove.\n\nIn March 2026 the city approved the money to restore it. The plan is to turn it into a cultural space with a café.",
+    },
+    "antigua-estacion-del-tren": {
+      summary: "Trains to Tetouan left from here. Today it's a cultural centre with a 1917 locomotive.",
+      description: "It was built between 1916 and 1918 in the style of Tetouan: white walls, green tiles and four little towers that look like minarets.",
+      howTo: "On Avenida de Madrid, 5 minutes' walk from the ferry terminal and 10 from Plaza de África.",
+      photoAlt: "Black locomotive on the covered platform of the old station",
+      more: "Prince Carlos de Borbón opened it on 10 May 1918. The Ceuta-Tetouan line ran for about 40 years.\n\nAfter a restoration that took almost 20 years, it reopened on 27 September 2022 as the Centro Cultural Estación del Ferrocarril. On the platform stands Ceuta no. 1, a locomotive made by ALCO.",
+    },
+    "torre-de-isabel-ii": {
+      summary: "It looks like a medieval castle, but it's from the 19th century: battlements, moat and bridge facing the viewpoint.",
+      description: "A round two-storey tower with an inner courtyard and a dry moat. It guarded the border after the 1859-1860 war with Morocco.",
+      howTo: "Opposite the Mirador de Isabel II, on the García Aldave road. Best by car or taxi.",
+      photoAlt: "Round stone tower with battlements and steps up to the door",
+      more: "According to military records it was built between 1871 and 1880, with a three-year break. The engineer Mendicuti designed it for 40 soldiers.\n\nIt isn't alone: nine forts like this one went up in Ceuta's hills and seven are left. They're called «neo-medieval» because they imitate old castles.\n\nIt also holds a hard story. From July 1936 it was a prison, and then a concentration camp for Republican prisoners, until 1941.",
+    },
+    "mezquita-sidi-embarek": {
+      summary: "Ceuta's largest mosque, next to an old marabout shrine, in Los Rosales.",
+      description: "A holy place for Ceuta's Muslims. Next to it are the marabout, which is the tomb of a holy man, and the Muslim cemetery.",
+      tip: "It's a place of prayer and mourning: look from outside, quietly, and don't photograph people.",
+      howTo: "Calle Capitán Claudio Vázquez, about 3 km from Plaza de África. Best by car or taxi.",
+      photoAlt: "White and green mosque with its minaret",
+      more: "The marabout holds the remains of Sidi Muhammad Al Mubarek, who died in the 15th century. Many locals credit him with miracles. The building may date from the 18th century and has been heavily restored.\n\nThe mosque was built in 1940 to plans by José María Tejero, the city architect. Only the minaret, white and green, is left from that one. The prayer hall is new, by the architects Ana Sales and María Teresa Cerdeira.",
     },
     "te-moruno": {
       summary: "With fresh mint and nice and sweet. Any place that serves it counts.",
