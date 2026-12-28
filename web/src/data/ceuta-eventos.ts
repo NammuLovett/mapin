@@ -88,6 +88,22 @@ const SRC = {
     label: "Ceuta TV: festival solidario de Luis Legiones, 26 y 27 de diciembre",
     url: "https://www.ceutatv.com/sociedad/festival-solidario-luis-legiones-alcanza-4520-euros-aportaciones-espera-alcanzar-15000/20261222104446264812.html",
   },
+  miseryPeriodico: {
+    label: "El Periódico de Ceuta: Misery, 23 de enero en el Revellín",
+    url: "https://www.elperiodicodeceuta.es/misery-llega-al-teatro-auditorio-del-revellin-el-23-de-enero/",
+  },
+  miseryTeleceuta: {
+    label: "Teleceuta: Misery, 23 de enero en el Revellín",
+    url: "https://teleceuta.com/el-23-de-enero-se-presenta-misery-en-el-teatro-auditorio-del-revellin/",
+  },
+  ruta091Ca: {
+    label: "Ceuta Actualidad: Ruta 091, horarios, precios y dorsales",
+    url: "https://www.ceutaactualidad.com/deportes/ceuta-abre-ano-deportivo-ruta-091-mil-dorsales/20261221121155292045.html",
+  },
+  ruta091Faro: {
+    label: "El Faro de Ceuta: cuarta edición de la Ruta 091, el 24 de enero",
+    url: "https://elfarodeceuta.es/actualidad/ruta-091-policia-nacional-celebrara-cuarta-edicion-enero/",
+  },
 } satisfies Record<string, Source>;
 
 const NAVIDAD = [SRC.faro, SRC.ceutatv];
@@ -104,6 +120,7 @@ const V = {
   reyes: { venue: "Plaza de los Reyes", location: { lat: 35.887385, lng: -5.308299 } },
   palmeras: { venue: "Paseo de las Palmeras", location: { lat: 35.888819, lng: -5.31483 } },
   marina: { venue: "Auditorio de la Marina", location: { lat: 35.890631, lng: -5.30635 } },
+  murallas: { venue: "Murallas Reales", location: { lat: 35.88861, lng: -5.31889 } },
 };
 
 /** El Palacio Autonómico (el ayuntamiento) da a la plaza de África: mismas coordenadas, radio algo mayor. */
@@ -414,6 +431,33 @@ export const eventosCeuta: Place[] = [
     indoor: true,
     sources: [SRC.panoramaPeriodico, SRC.panoramaTeleceuta],
   }),
+  ev({
+    slug: "misery-2027",
+    name: "Misery",
+    ...V.auditorio,
+    summary: "El thriller de Stephen King, en teatro: un escritor atrapado en casa de su mayor fan. Entrada: 14 €.",
+    howTo: "Entradas en Vive Ceuta (viveceuta.es).",
+    startsAt: "2027-01-23T19:30:00+01:00",
+    endsAt: "2027-01-23T23:59:00+01:00",
+    hours: "19:30",
+    indoor: true,
+    sources: [SRC.miseryPeriodico, SRC.miseryTeleceuta],
+  }),
+  ev({
+    slug: "ruta-091-2027",
+    series: "ruta-091",
+    name: "Carrera solidaria Ruta 091",
+    ...V.murallas,
+    summary: "La carrera de la Policía Nacional: unos 6 km, y 1 km para peques. Lo recaudado va a Plena Inclusión.",
+    description:
+      "La absoluta sale a las 11:00 y la infantil, sin competir, a las 12:30. Inscripción: 15 € adultos y 10 € peques, con 800 y 200 plazas.",
+    howTo: "Salida y meta en las Murallas Reales.",
+    startsAt: "2027-01-24T11:00:00+01:00",
+    endsAt: "2027-01-24T23:59:00+01:00",
+    hours: "11:00 · 12:30",
+    checkInRadius: 200,
+    sources: [SRC.ruta091Ca, SRC.ruta091Faro],
+  }),
 ];
 
 /** Colección de temporada: cuenta como reto, igual que las temáticas y las rutas. */
@@ -491,6 +535,16 @@ export const eventosCeutaEn: CatalogTranslation["places"] = {
     howTo: "Tickets on Vive Ceuta (viveceuta.es).",
   },
   "panorama-desde-el-puente-2027": { summary: "Arthur Miller's drama at the Revellín theatre. Tickets: €16." },
+  "misery-2027": {
+    summary: "Stephen King's thriller on stage: a writer trapped in his biggest fan's house. Tickets: €14.",
+    howTo: "Tickets on Vive Ceuta (viveceuta.es).",
+  },
+  "ruta-091-2027": {
+    summary: "The National Police charity run: about 6 km, plus 1 km for kids. Proceeds go to Plena Inclusión.",
+    description:
+      "The main race starts at 11:00 and the non-competitive kids' run at 12:30. Entry: €15 adults, €10 kids, with 800 and 200 places.",
+    howTo: "Starts and finishes at the Murallas Reales.",
+  },
   "cabalgata-reyes-2027": {
     summary: "The big Three Kings parade: from the Maestranza to Paseo de las Palmeras.",
     description: "You get the stamp near the end of the route, on Paseo de las Palmeras.",
