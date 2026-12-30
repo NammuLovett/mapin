@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { MapScreen } from "@/components/map-screen";
 import { getCatalog } from "@/lib/catalog";
 import { getWeather } from "@/lib/get-weather";
+import { getCoast, getSea } from "@/lib/get-sea";
 import { AppT } from "@/i18n/app-t";
 
 export const metadata = { title: "Mapa" };
@@ -13,8 +14,8 @@ const one = (v: string | string[] | undefined) => (typeof v === "string" && v ? 
 async function MapaContent({ searchParams }: { searchParams: PageProps<"/mapa">["searchParams"] }) {
   const sp = await searchParams;
   const catalog = await getCatalog("ceuta");
-  const weather = await getWeather(catalog.city.aemetMunicipio);
-  return <MapScreen weather={weather} initialPlace={one(sp.lugar)} initialHood={one(sp.barrio)} initialRoute={one(sp.ruta)} />;
+  const [weather, sea, coast] = await Promise.all([getWeather(catalog.city.aemetMunicipio), getSea(), getCoast()]);
+  return <MapScreen weather={weather} sea={sea} coast={coast} initialPlace={one(sp.lugar)} initialHood={one(sp.barrio)} initialRoute={one(sp.ruta)} />;
 }
 
 export default function MapaPage(props: PageProps<"/mapa">) {

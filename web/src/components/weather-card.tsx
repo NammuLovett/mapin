@@ -2,17 +2,46 @@
 
 import type { Place } from "@/lib/types";
 import type { WeatherNow } from "@/lib/weather";
+import { stormWarning } from "@/lib/now";
+import type { SeaLevel, SeaNow } from "@/lib/sea";
+import type { CoastNow } from "@/lib/coast";
+import { screenText } from "@/i18n/screen";
 import { useAppLang, useAppText } from "@/i18n/app";
 
 // Sin clave de AEMET se enseña un ejemplo marcado como tal, para que se vea cómo queda.
 const SAMPLE: WeatherNow = { rainProbability: 10, maxTemp: 22, sky: "Poco nuboso", wind: "levante", windSpeed: 20, source: "AEMET" };
+const SAMPLE_SEA: SeaNow = { beach: "La Ribera - El Chorrillo", wavesAm: "debil", wavesPm: "moderado", waterTemp: 17, uvMax: 3, source: "AEMET" };
+const SEA_DOT: Record<SeaLevel, string> = { debil: "bg-exito", moderado: "bg-aviso", fuerte: "bg-error" };
 
-/** «Ahora mismo en Ceuta»: tiempo de hoy y la playa que mejor va con el viento. */
-export function WeatherCard({ weather, places, city }: { weather: WeatherNow | null; places: Place[]; city: string }) {
+/**
+ * «Ahora mismo en Ceuta»: tiempo de hoy, estado del mar y la playa que mejor va con el viento.
+ * Usa la misma lógica y los mismos textos del mar que la pantalla de tele (/pantalla).
+ */
+export function WeatherCard({
+  weather,
+  sea = null,
+  coast = null,
+  places,
+  city,
+}: {
+  weather: WeatherNow | null;
+  sea?: SeaNow | null;
+  /** Predicción costera de AEMET (estado de la mar y mar de fondo en el Estrecho). */
+  coast?: CoastNow | null;
+  places: Place[];
+  city: string;
+}) {
   const t = useAppText();
   const [lang] = useAppLang();
   const sample = !weather;
   const w = weather ?? SAMPLE;
+  const s = sample ? SAMPLE_SEA : sea;
+  const st = screenText[lang];
+  const c = sample ? null : coast;
+  const storm = stormWarning(w, s, c);
+  const fmtR = (r: { min: number; max: number } | null | undefined) => (r ? (r.min === r.max ? `${r.min}` : `${r.min}–${r.max}`) : null);
+  const swell = fmtR(c?.swell);
+  const swellWest = swell ? null : fmtR(c?.swellWest);
   const rainy = w.rainProbability >= 50;
   const beach = w.wind ? places.find((p) => p.bestWithWind === w.wind && p.status === "published") : null;
 
@@ -55,7 +84,35 @@ export function WeatherCard({ weather, places, city }: { weather: WeatherNow | n
           <dd className="font-bold tabular-nums">{w.rainProbability} %</dd>
         </div>
       </dl>
-      {beach && (
+      {s && (s.wavesAm || s.wavesPm) && (
+        <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-white px-3 py-2 text-[14px]">
+          <span className="text-gris">{st.sea}</span>
+          {([
+            [st.morning, s.wavesAm],
+            [st.afternoon, s.wavesPm],
+          ] as const).map(([label, l]) =>
+            l ? (
+              <span key={label} className="flex items-center gap-1.5 font-bold">
+                <span aria-hidden="true" className={`size-2.5 rounded-full ${SEA_DOT[l]}`} />
+                {label}: {st.seaLevel[l]}
+              </span>
+            ) : null,
+          )}
+          {s.waterTemp !== null && (
+            <span className="font-bold">
+              {st.water} {s.waterTemp}°
+            </span>
+          )}
+        </p>
+      )}
+      {c && (c.seaState || swell || swellWest) && (
+        <p className="mt-2 rounded-md bg-white px-3 py-2 text-[14px]">
+          <span className="text-gris">{st.strait}: </span>
+          <strong>{[c.seaState ? st.douglas[c.seaState] : null, swell ? st.swell(swell) : null, swellWest ? st.swellWest(swellWest) : null].filter(Boolean).join(" · ")}</strong>
+        </p>
+      )}
+      {storm && <p className="mt-2 rounded-md bg-aviso/25 px-3 py-2 text-[14px] leading-snug font-bold">{st.storm}</p>}
+      {beach && !storm && (
         <p className="mt-3 text-[14px] leading-snug">
           {t.weather.beach(w.wind!)} <strong>{beach.name}</strong>
         </p>
