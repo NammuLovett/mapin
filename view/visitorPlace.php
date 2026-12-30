@@ -159,7 +159,7 @@ $mapin = $_SESSION['mapin'];
         </section>
     </main>
     <!-- Api KEY google -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCJXT7vkQCPszRpdMfAJO7hMr55J31aZug&libraries=geometry&callback=initMap" async defer></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=<?= htmlspecialchars(getenv('GOOGLE_MAPS_API_KEY') ?: '') ?>&libraries=geometry&callback=initMap" async defer></script>
 
     <!-- Mapa Google mostrando el lugar vista detalle PLACE -->
     <script>
