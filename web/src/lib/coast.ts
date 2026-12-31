@@ -1,3 +1,5 @@
+import { fetchAemetJson, type AemetStamp } from "./aemet-data";
+
 /**
  * Predicción marítima costera de AEMET OpenData (`prediccion/maritima/costera/costa/{costa}`):
  * estado de la mar y mar de fondo frente a Ceuta. Ceuta está en la costa 42, «Andalucía occidental
@@ -11,7 +13,7 @@ export const CEUTA_AEMET_COAST = "42";
 export const DOUGLAS = ["calma", "rizada", "marejadilla", "marejada", "fuerte marejada", "gruesa", "muy gruesa", "arbolada", "montañosa", "enorme"] as const;
 export type Douglas = (typeof DOUGLAS)[number];
 
-export interface CoastNow {
+export interface CoastNow extends AemetStamp {
   /** Nombre de la subzona de AEMET. */
   zone: string;
   /** Texto completo de AEMET para la subzona. */
@@ -96,13 +98,14 @@ export function parseAemetCoast(json: unknown): CoastNow | null {
   const hit = findCeuta(json);
   if (!hit) return null;
   const west = findWest(json);
-  return {
+  const coast: CoastNow = {
     ...hit,
     seaState: seaStateOf(hit.text),
     swell: swellOf(hit.text),
     swellWest: west ? swellOf(west) : null,
     source: "AEMET",
   };
+  return coast.seaState || coast.swell || coast.swellWest ? coast : null;
 }
 
 /** ¿El estado de la mar llega a «fuerte marejada» o más? */
@@ -111,14 +114,6 @@ export function roughCoast(c: CoastNow | null): boolean {
 }
 
 export async function fetchAemetCoast(costa: string, apiKey: string): Promise<CoastNow | null> {
-  const meta = await fetch(`https://opendata.aemet.es/opendata/api/prediccion/maritima/costera/costa/${costa}`, {
-    headers: { api_key: apiKey },
-  });
-  if (!meta.ok) return null;
-  const { datos } = (await meta.json()) as { datos?: string };
-  if (!datos) return null;
-  const res = await fetch(datos);
-  if (!res.ok) return null;
-  const text = new TextDecoder("iso-8859-15").decode(await res.arrayBuffer());
-  return parseAemetCoast(JSON.parse(text));
+  const coast = parseAemetCoast(await fetchAemetJson(`https://opendata.aemet.es/opendata/api/prediccion/maritima/costera/costa/${costa}`, apiKey));
+  return coast && { ...coast, fetchedAt: new Date().toISOString() };
 }

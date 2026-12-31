@@ -1,3 +1,5 @@
+import { aemetDay, fetchAemetJson, finiteNumber, type AemetStamp } from "./aemet-data";
+
 /**
  * Estado del mar para «Ahora en Ceuta», sacado de la predicción de playas de AEMET OpenData
  * (`prediccion/especifica/playa/{código}`). Misma licencia que el tiempo: uso libre citando
@@ -7,7 +9,7 @@
 /** Categorías de oleaje de AEMET: débil (hasta 0,5 m), moderado (0,5 a 1,5 m), fuerte (más de 1,5 m). */
 export type SeaLevel = "debil" | "moderado" | "fuerte";
 
-export interface SeaNow {
+export interface SeaNow extends AemetStamp {
   /** Nombre de la playa tal y como lo da AEMET («La Ribera - El Chorrillo»). */
   beach: string;
   /** Oleaje por la mañana y por la tarde. */
@@ -40,9 +42,9 @@ export function worstSea(sea: SeaNow | null): SeaLevel | null {
 }
 
 type Desc = { descripcion1?: string; descripcion2?: string; valor1?: number | string };
-type BeachDay = { oleaje?: Desc; tAgua?: Desc; uvMax?: Desc };
+type BeachDay = { fecha?: string; oleaje?: Desc; tAgua?: Desc; uvMax?: Desc };
 
-const num = (v: unknown) => (v === "" || v === null || v === undefined || Number.isNaN(Number(v)) ? null : Number(v));
+const num = finiteNumber;
 
 /** Convierte la respuesta de AEMET en un SeaNow (primer día = hoy). Si no reconoce el formato, null. */
 export function parseAemetBeach(json: unknown): SeaNow | null {
@@ -56,20 +58,13 @@ export function parseAemetBeach(json: unknown): SeaNow | null {
     waterTemp: num(day.tAgua?.valor1),
     uvMax: num(day.uvMax?.valor1),
     source: "AEMET",
+    ...(aemetDay(day.fecha) ? { forecastDay: aemetDay(day.fecha) } : {}),
   };
-  return sea.wavesAm || sea.wavesPm || sea.waterTemp !== null ? sea : null;
+  return sea.wavesAm || sea.wavesPm || sea.waterTemp !== null || sea.uvMax !== null ? sea : null;
 }
 
 /** Mismo baile en dos pasos que `fetchAemetDaily`: URL `datos` y luego los datos en ISO-8859-15. */
 export async function fetchAemetBeach(code: string, apiKey: string): Promise<SeaNow | null> {
-  const meta = await fetch(`https://opendata.aemet.es/opendata/api/prediccion/especifica/playa/${code}`, {
-    headers: { api_key: apiKey },
-  });
-  if (!meta.ok) return null;
-  const { datos } = (await meta.json()) as { datos?: string };
-  if (!datos) return null;
-  const res = await fetch(datos);
-  if (!res.ok) return null;
-  const text = new TextDecoder("iso-8859-15").decode(await res.arrayBuffer());
-  return parseAemetBeach(JSON.parse(text));
+  const sea = parseAemetBeach(await fetchAemetJson(`https://opendata.aemet.es/opendata/api/prediccion/especifica/playa/${code}`, apiKey));
+  return sea && { ...sea, fetchedAt: new Date().toISOString() };
 }

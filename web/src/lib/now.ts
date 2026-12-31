@@ -45,10 +45,11 @@ export function nowTips(opts: {
   places: Place[];
   weather: WeatherNow | null;
   sea: SeaNow | null;
+  coast?: CoastNow | null;
   now: Date;
   limit?: number;
 }): NowTip[] {
-  const { places, weather, sea, now, limit = 3 } = opts;
+  const { places, weather, sea, coast = null, now, limit = 3 } = opts;
   const tips: NowTip[] = [];
   const used = new Set<string>();
   const add = (place: Place | undefined, reason: TipReason) => {
@@ -69,19 +70,19 @@ export function nowTips(opts: {
   const rainy = (weather?.rainProbability ?? 0) >= RAIN;
   const hot = (weather?.maxTemp ?? 0) >= HEAT;
   const indoor = fixed.filter((p) => p.indoor);
-  const rough = worstSea(sea) === "fuerte";
+  const rough = worstSea(sea) === "fuerte" || roughCoast(coast);
   if (rainy || hot) {
     const museums = indoor.filter((p) => inGroup(p, "museos"));
     add(ofTheDay(museums.length ? museums : indoor, now), rainy ? "rain" : "heat");
   } else if (rough) {
     add(ofTheDay(fixed.filter((p) => !isBeach(p) && inGroup(p, "vistas")), now), "rough-sea");
-  } else if (weather?.wind) {
+  } else if (weather?.wind && canRecommendBeach(weather, sea, coast)) {
     add(fixed.find((p) => isBeach(p) && p.bestWithWind === weather.wind), "wind");
   }
 
   // 3. Relleno: un sitio del día con foto, a cubierto si hace malo, al aire libre si no.
-  const outdoorOk = !rainy && !hot;
-  const pool = fixed.filter((p) => p.photo && !isBeach(p) && (outdoorOk ? !p.indoor : p.indoor));
+  const outdoorOk = weather?.rainProbability != null && weather.maxTemp != null && !rainy && !hot;
+  const pool = fixed.filter((p) => p.photo && !isBeach(p) && (outdoorOk ? !p.indoor : rainy || hot ? p.indoor : true));
   for (let salt = 0; tips.length < limit && salt < pool.length; salt++) add(ofTheDay(pool, now, salt * 7), "today");
   return tips;
 }
@@ -113,4 +114,15 @@ export function stormWarning(weather: WeatherNow | null, sea: SeaNow | null, coa
     roughCoast(coast) ||
     (coast?.swell?.max ?? 0) >= BIG_SWELL_M
   );
+}
+
+/** Una ausencia parcial tampoco prueba que las condiciones de playa sean favorables. */
+export function canRecommendBeach(weather: WeatherNow | null, sea: SeaNow | null, coast: CoastNow | null): boolean {
+  return !!weather?.wind && weather.rainProbability !== null && weather.rainProbability < RAIN &&
+    weather.windSpeed !== null && !!sea?.wavesAm && !!sea.wavesPm && !stormWarning(weather, sea, coast);
+}
+
+/** Si faltan señales básicas, un aviso negativo no equivale a normalidad. */
+export function hasStormInputs(weather: WeatherNow | null, sea: SeaNow | null, coast: CoastNow | null): boolean {
+  return weather?.windSpeed != null && !!sea?.wavesAm && !!sea.wavesPm && !!coast?.seaState;
 }
