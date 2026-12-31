@@ -1,8 +1,9 @@
+import { aemetDay, fetchAemetJson, finiteNumber, type AemetStamp } from "./aemet-data";
 import type { WindName } from "./types";
 
 /** Resumen del tiempo que usa Mapin. Nunca se muestra como widget: solo filtra recomendaciones. */
-export interface WeatherNow {
-  rainProbability: number; // 0-100
+export interface WeatherNow extends AemetStamp {
+  rainProbability: number | null; // 0-100
   maxTemp: number | null;
   sky: string | null;
   wind: WindName | null;
@@ -23,6 +24,7 @@ export function windFromDirection(dir: string | undefined | null): WindName | nu
 
 type AemetPeriod = { value?: string | number; periodo?: string; descripcion?: string };
 type AemetDay = {
+  fecha?: string;
   probPrecipitacion?: AemetPeriod[];
   temperatura?: { maxima?: number };
   estadoCielo?: AemetPeriod[];
@@ -40,18 +42,23 @@ export function parseAemetDaily(json: unknown): WeatherNow | null {
   const pick = <T extends { periodo?: string }>(xs: T[] | undefined, has: (x: T) => boolean) =>
     xs?.find((x) => x.periodo === "00-24" && has(x)) ?? xs?.find(has);
 
-  const rain = pick(day.probPrecipitacion, (x) => x.value !== "" && x.value !== undefined);
+  const rain = pick(day.probPrecipitacion, (x) => {
+    const n = finiteNumber(x.value);
+    return n !== null && n >= 0 && n <= 100;
+  });
   const sky = pick(day.estadoCielo, (x) => !!x.descripcion);
-  const wind = pick(day.viento, (x) => !!x.direccion && x.direccion !== "C");
+  const wind = pick(day.viento, (x) => finiteNumber(x.velocidad) !== null || !!x.direccion);
 
-  return {
-    rainProbability: Number(rain?.value ?? 0),
-    maxTemp: day.temperatura?.maxima ?? null,
+  const weather: WeatherNow = {
+    rainProbability: finiteNumber(rain?.value),
+    maxTemp: finiteNumber(day.temperatura?.maxima),
     sky: sky?.descripcion ?? null,
     wind: windFromDirection(wind?.direccion),
-    windSpeed: wind?.velocidad ?? null,
+    windSpeed: finiteNumber(wind?.velocidad),
     source: "AEMET",
+    ...(aemetDay(day.fecha) ? { forecastDay: aemetDay(day.fecha) } : {}),
   };
+  return weather.rainProbability !== null || weather.maxTemp !== null || weather.sky || weather.wind || weather.windSpeed !== null ? weather : null;
 }
 
 /**
@@ -61,12 +68,6 @@ export function parseAemetDaily(json: unknown): WeatherNow | null {
  */
 export async function fetchAemetDaily(municipio: string, apiKey: string): Promise<WeatherNow | null> {
   const base = "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/diaria/";
-  const meta = await fetch(`${base}${municipio}`, { headers: { api_key: apiKey } });
-  if (!meta.ok) return null;
-  const { datos } = (await meta.json()) as { datos?: string };
-  if (!datos) return null;
-  const res = await fetch(datos);
-  if (!res.ok) return null;
-  const text = new TextDecoder("iso-8859-15").decode(await res.arrayBuffer());
-  return parseAemetDaily(JSON.parse(text));
+  const weather = parseAemetDaily(await fetchAemetJson(base + municipio, apiKey));
+  return weather && { ...weather, fetchedAt: new Date().toISOString() };
 }

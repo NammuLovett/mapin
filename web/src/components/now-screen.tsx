@@ -8,11 +8,14 @@ import { screenText, type ScreenText } from "@/i18n/screen";
 import { CITY_TZ, formatEventDates, type AgendaItem } from "@/lib/agenda";
 import { localizeCatalog } from "@/lib/catalog-i18n";
 import type { CoastNow } from "@/lib/coast";
-import { nowEvents, nowTips, stormWarning, type NowTip } from "@/lib/now";
+import { nowEvents, nowTips, stormWarning, hasStormInputs, type NowTip } from "@/lib/now";
 import { portusEnabled, portusMapUrl, type PortusMap } from "@/lib/portus";
 import type { SeaLevel, SeaNow } from "@/lib/sea";
 import type { Catalog } from "@/lib/types";
 import type { WeatherNow } from "@/lib/weather";
+import { type ScreenExample } from "@/lib/now-demo";
+import { useNowFeeds, feedNote } from "./now-feeds";
+import { needsRetry, REFRESH_MS, RETRY_MS, usable } from "@/lib/aemet-data";
 import { BrandLogo } from "./site/brand-logo";
 
 type Lang = "es" | "en";
@@ -22,30 +25,8 @@ type Slide = { kind: "tip"; tip: NowTip } | { kind: "events" } | { kind: "portus
 
 /** Segundos que se queda cada diapositiva. */
 const SLIDE_S = 12;
-/** Pide al servidor tiempo, mar y catálogo nuevos cada 15 minutos (todo va cacheado una hora). */
-const REFRESH_MS = 15 * 60_000;
 /** Recarga entera cada 6 horas, por si la tele lleva días encendida. */
 const RELOAD_MS = 6 * 3_600_000;
-
-// Sin clave de AEMET se enseña un ejemplo marcado como tal, igual que en la tarjeta del mapa.
-const SAMPLE_WEATHER: WeatherNow = { rainProbability: 10, maxTemp: 19, sky: "Poco nuboso", wind: "poniente", windSpeed: 20, source: "AEMET" };
-const SAMPLE_SEA: SeaNow = { beach: "La Ribera - El Chorrillo", wavesAm: "debil", wavesPm: "moderado", waterTemp: 17, uvMax: 3, source: "AEMET" };
-const SAMPLE_COAST: CoastNow = { zone: "Área de Algeciras-Ceuta", text: "", seaState: "marejadilla", swell: null, swellWest: { min: 1, max: 2 }, source: "AEMET" };
-
-/** Ejemplos para enseñar en una reunión cómo cambia la pantalla (?ejemplo=lluvia o ?ejemplo=temporal). Siempre rotulados como ejemplo. */
-export type ScreenExample = "lluvia" | "temporal";
-const EXAMPLES: Record<ScreenExample, { weather: WeatherNow; sea: SeaNow; coast: CoastNow }> = {
-  lluvia: {
-    weather: { rainProbability: 85, maxTemp: 15, sky: "Cubierto con lluvia", wind: "levante", windSpeed: 25, source: "AEMET" },
-    sea: { ...SAMPLE_SEA, wavesAm: "moderado", wavesPm: "moderado", uvMax: 1 },
-    coast: { ...SAMPLE_COAST, seaState: "marejada", swell: { min: 1, max: 1 }, swellWest: null },
-  },
-  temporal: {
-    weather: { rainProbability: 30, maxTemp: 16, sky: "Nuboso", wind: "levante", windSpeed: 50, source: "AEMET" },
-    sea: { ...SAMPLE_SEA, wavesAm: "fuerte", wavesPm: "fuerte", uvMax: 2 },
-    coast: { ...SAMPLE_COAST, seaState: "fuerte marejada", swell: { min: 2, max: 3 } },
-  },
-};
 
 function useClock(): Date | null {
   const [now, setNow] = useState<Date | null>(null);
@@ -58,16 +39,16 @@ function useClock(): Date | null {
   return now;
 }
 
-function useAutoRefresh() {
+function useAutoRefresh(retry: boolean) {
   const router = useRouter();
   useEffect(() => {
-    const refresh = setInterval(() => router.refresh(), REFRESH_MS);
+    const refresh = setInterval(() => router.refresh(), retry ? RETRY_MS : REFRESH_MS);
+    return () => clearInterval(refresh);
+  }, [router, retry]);
+  useEffect(() => {
     const reload = setTimeout(() => window.location.reload(), RELOAD_MS);
-    return () => {
-      clearInterval(refresh);
-      clearTimeout(reload);
-    };
-  }, [router]);
+    return () => clearTimeout(reload);
+  }, []);
 }
 
 const fmt = (now: Date, lang: Lang, o: Intl.DateTimeFormatOptions) =>
@@ -88,7 +69,6 @@ export function NowScreen({
   mode: ScreenLangMode;
   example?: ScreenExample | null;
 }) {
-  useAutoRefresh();
   const now = useClock();
   const [index, setIndex] = useState(0);
   const [round, setRound] = useState(0);
@@ -96,25 +76,25 @@ export function NowScreen({
 
   const lang: Lang = mode === "alterna" ? (round % 2 === 0 ? "es" : "en") : mode;
   const t = screenText[lang];
-  const ex = example ? EXAMPLES[example] : null;
-  const sample = !weather || !!ex;
-  const w = ex?.weather ?? weather ?? SAMPLE_WEATHER;
-  const s = ex?.sea ?? (weather ? sea : SAMPLE_SEA);
-  const c = ex?.coast ?? (weather ? coast : SAMPLE_COAST);
+  const feeds = useNowFeeds(weather, sea, coast, now, example);
+  useAutoRefresh(!example && needsRetry(feeds.weather, feeds.sea, feeds.coast));
+  const w = usable(feeds.weather);
+  const s = usable(feeds.sea);
+  const c = usable(feeds.coast);
   const places = useMemo(
     () => (lang === "en" ? localizeCatalog(catalog, ceutaEn) : catalog).places,
     [catalog, lang],
   );
 
-  const tips = useMemo(() => (now ? nowTips({ places, weather: w, sea: s, now }) : []), [places, w, s, now]);
+  const tips = useMemo(() => (now ? nowTips({ places, weather: w, sea: s, coast: c, now }) : []), [places, w, s, c, now]);
   const events = useMemo(() => (now ? nowEvents(places, now, 4) : []), [places, now]);
   const slides: Slide[] = useMemo(
     () => [
       ...tips.map((tip) => ({ kind: "tip" as const, tip })),
       { kind: "events" as const },
-      ...(portusEnabled ? (["waves", "sea-level"] as const).map((map) => ({ kind: "portus" as const, map })) : []),
+      ...(portusEnabled && !example ? (["waves", "sea-level"] as const).map((map) => ({ kind: "portus" as const, map })) : []),
     ],
-    [tips],
+    [tips, example],
   );
   const total = slides.length;
   const current = slides[index % Math.max(total, 1)];
@@ -142,7 +122,7 @@ export function NowScreen({
       <header className="flex items-center justify-between gap-12 px-16 pt-8 pb-6 portrait:gap-6 portrait:px-8">
         <div className="flex items-center gap-10 portrait:flex-col portrait:items-start portrait:gap-4">
           <BrandLogo label="Mapin" className="h-[5.5rem] w-auto" />
-          <h1 className="text-[4rem] leading-none font-black tracking-[-0.02em]">{t.title(catalog.city.name)}</h1>
+          <div><h1 className="text-[4rem] leading-none font-black tracking-[-0.02em]">{t.title(catalog.city.name)}</h1>{example && <p className="mt-1 text-[1.375rem] font-black text-error-texto">{t.sample}</p>}</div>
         </div>
         <div className="text-right" aria-live="off">
           {now && (
@@ -160,10 +140,10 @@ export function NowScreen({
 
       <div className="grid min-h-0 grid-cols-[minmax(0,5fr)_minmax(0,8fr)] gap-10 px-16 pb-8 portrait:grid-cols-1 portrait:gap-6 portrait:px-8">
         <div className="flex min-h-0 flex-col gap-5">
-          <WeatherPanel t={t} w={w} lang={lang} />
-          <SeaPanel t={t} sea={s} />
-          <BoatsPanel t={t} storm={storm} strait={coastLine(t, c, lang)} />
-          <p className="mt-auto text-[1.125rem] text-gris">{sample ? t.sample : t.source}</p>
+          <WeatherPanel t={t} w={feeds.weather.data} lang={lang} note={feedNote(t, lang, feeds.weather)} />
+          <SeaPanel t={t} sea={feeds.sea.data} note={feedNote(t, lang, feeds.sea)} />
+          <BoatsPanel t={t} storm={storm} complete={hasStormInputs(w, s, c)} strait={coastLine(t, feeds.coast.data, lang)} note={feedNote(t, lang, feeds.coast)} />
+          <p className="mt-auto text-[1.125rem] text-gris">{example ? t.sample : t.source}</p>
         </div>
 
         <section aria-roledescription={t.carousel} aria-label={t.tipsTitle} className="relative min-h-0 overflow-hidden rounded-[1.75rem] bg-menta portrait:order-first portrait:aspect-square">
@@ -185,9 +165,9 @@ export function NowScreen({
           <p className="mt-2 text-[1.5rem] text-menta">{t.qrLead}</p>
         </div>
         <div className="flex flex-col items-end gap-4">
-          <div className="flex gap-3" aria-label={t.slide(index + 1, total)} role="img">
+          <div className="flex gap-3" aria-label={t.slide(index % Math.max(total, 1) + 1, total)} role="img">
             {slides.map((_, i) => (
-              <span key={i} className={`h-3 rounded-full transition-all duration-300 ${i === index ? "w-10 bg-marca" : "w-3 bg-white/40"}`} />
+              <span key={i} className={`h-3 rounded-full transition-all duration-300 ${i === index % Math.max(total, 1) ? "w-10 bg-marca" : "w-3 bg-white/40"}`} />
             ))}
           </div>
           <button
@@ -206,7 +186,7 @@ export function NowScreen({
 function Card({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
     <section className="rounded-[1.75rem] bg-menta px-8 py-5">
-      <h2 className="flex items-baseline gap-4 text-[1.375rem] font-black tracking-wide text-marca-texto uppercase">
+      <h2 className="flex flex-wrap items-baseline gap-x-4 gap-y-0 text-[1.375rem] font-black tracking-wide text-marca-texto uppercase">
         {title}
         {note && <span className="text-[1rem] font-bold tracking-normal text-gris normal-case">{note}</span>}
       </h2>
@@ -215,12 +195,13 @@ function Card({ title, note, children }: { title: string; note?: string; childre
   );
 }
 
-function WeatherPanel({ t, w, lang }: { t: ScreenText; w: WeatherNow; lang: Lang }) {
-  const rainy = w.rainProbability >= 50;
+function WeatherPanel({ t, w, lang, note }: { t: ScreenText; w: WeatherNow | null; lang: Lang; note: string }) {
+  if (!w) return <Card title={t.weather} note={note}><p className="mt-2 text-[1.375rem]">{t.noWeather}</p></Card>;
+  const rainy = (w.rainProbability ?? -1) >= 50;
   return (
-    <Card title={t.weather}>
+    <Card title={t.weather} note={note}>
       <div className="mt-2 flex items-center gap-6">
-        <span aria-hidden="true" className="grid size-20 shrink-0 place-items-center rounded-full bg-white">
+        {w.rainProbability !== null && <span aria-hidden="true" className="grid size-20 shrink-0 place-items-center rounded-full bg-white">
           {rainy ? (
             <svg viewBox="0 0 24 24" className="size-14 text-info" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15Z" />
@@ -232,7 +213,7 @@ function WeatherPanel({ t, w, lang }: { t: ScreenText; w: WeatherNow; lang: Lang
               <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
             </svg>
           )}
-        </span>
+        </span>}
         <div>
           <p className="text-[4.5rem] leading-none font-black tabular-nums">
             {w.maxTemp !== null ? `${w.maxTemp}°` : "–"}
@@ -245,13 +226,13 @@ function WeatherPanel({ t, w, lang }: { t: ScreenText; w: WeatherNow; lang: Lang
         <div className="rounded-[1.125rem] bg-white px-5 py-2">
           <dt className="text-[1.125rem] text-gris">{t.wind}</dt>
           <dd className="text-[1.625rem] font-black">
-            {w.wind ? t.windName[w.wind] : t.calmWind}
+            {w.wind ? t.windName[w.wind] : (w.windSpeed === 0 ? t.calmWind : "–")}
             {w.windSpeed !== null && <span className="ml-2 text-[1.25rem] font-bold whitespace-nowrap text-gris">{w.windSpeed} km/h</span>}
           </dd>
         </div>
         <div className="rounded-[1.125rem] bg-white px-5 py-2">
           <dt className="text-[1.125rem] text-gris">{t.rain}</dt>
-          <dd className="text-[1.625rem] font-black tabular-nums">{w.rainProbability} %</dd>
+          <dd className="text-[1.625rem] font-black tabular-nums">{w.rainProbability !== null ? `${w.rainProbability} %` : "–"}</dd>
         </div>
       </dl>
     </Card>
@@ -272,10 +253,10 @@ function coastLine(t: ScreenText, coast: CoastNow | null, lang: Lang): string[] 
   );
 }
 
-function SeaPanel({ t, sea }: { t: ScreenText; sea: SeaNow | null }) {
+function SeaPanel({ t, sea, note }: { t: ScreenText; sea: SeaNow | null; note: string }) {
   if (!sea) {
     return (
-      <Card title={t.sea}>
+      <Card title={t.sea} note={note}>
         <p className="mt-2 text-[1.375rem]">{t.noSea}</p>
       </Card>
     );
@@ -290,7 +271,8 @@ function SeaPanel({ t, sea }: { t: ScreenText; sea: SeaNow | null }) {
       "–"
     );
   return (
-    <Card title={t.sea} note={sea.beach ? t.seaBeach(sea.beach) : undefined}>
+    <Card title={t.sea} note={note}>
+      {sea.beach && <p className="mt-1 text-[1rem] text-gris">{t.seaBeach(sea.beach)}</p>}
       <dl className="mt-3 grid grid-cols-4 gap-3">
         {[
           [t.morning, level(sea.wavesAm)],
@@ -308,7 +290,7 @@ function SeaPanel({ t, sea }: { t: ScreenText; sea: SeaNow | null }) {
   );
 }
 
-function BoatsPanel({ t, storm, strait }: { t: ScreenText; storm: boolean; strait: string[] | null }) {
+function BoatsPanel({ t, storm, complete, strait, note }: { t: ScreenText; storm: boolean; complete: boolean; strait: string[] | null; note: string }) {
   return (
     <section className={`rounded-[1.75rem] px-8 py-4 ${storm ? "bg-aviso/25" : "bg-gris-claro/60"}`}>
       <h2 className="flex items-center gap-3 text-[1.375rem] font-black tracking-wide uppercase">
@@ -318,7 +300,8 @@ function BoatsPanel({ t, storm, strait }: { t: ScreenText; storm: boolean; strai
         </svg>
         {t.boatsTitle}
       </h2>
-      {strait && (
+      <p className="text-[1rem] font-bold text-gris">{note}</p>
+      {strait ? (
         <p className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[1.625rem] font-black">
           <span className="text-[1.125rem] font-bold text-gris">{t.strait}</span>
           {strait.map((part, i) => (
@@ -328,8 +311,8 @@ function BoatsPanel({ t, storm, strait }: { t: ScreenText; storm: boolean; strai
             </span>
           ))}
         </p>
-      )}
-      <p className="mt-1 text-[1.25rem] leading-snug">{storm ? <strong>{t.storm}</strong> : t.boatsLead}</p>
+      ) : <p className="mt-1 text-[1.25rem]">{t.noCoast}</p>}
+      <p className="mt-1 text-[1.25rem] leading-snug">{storm ? <strong>{t.storm}</strong> : complete ? t.boatsLead : t.boatsUncertain}</p>
     </section>
   );
 }

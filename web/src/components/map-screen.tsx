@@ -11,6 +11,10 @@ import { useLikes } from "@/lib/use-likes";
 import { recordRouteStart } from "@/lib/account";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useNowFeeds } from "./now-feeds";
+import { needsRetry, REFRESH_MS, RETRY_MS, usable } from "@/lib/aemet-data";
+import { canRecommendBeach } from "@/lib/now";
 import { useEffect, useMemo, useState } from "react";
 import { formatDistance, distanceMeters } from "@/lib/geo";
 import { pickForNow } from "@/lib/recommend";
@@ -123,6 +127,16 @@ export function MapScreen({
     };
   }, []);
 
+  const router = useRouter();
+  const feeds = useNowFeeds(weather, sea, coast, now ?? null);
+  const retry = needsRetry(feeds.weather, feeds.sea, feeds.coast);
+  useEffect(() => {
+    const id = setInterval(() => router.refresh(), retry ? RETRY_MS : REFRESH_MS);
+    return () => clearInterval(id);
+  }, [router, retry]);
+  const currentWeather = now ? usable(feeds.weather) : null;
+  const beachAdvice = canRecommendBeach(currentWeather, usable(feeds.sea), usable(feeds.coast));
+
   const hoods = useMemo(
     () => catalog.collections.filter((c) => c.kind === "neighborhood"),
     [catalog],
@@ -182,13 +196,14 @@ export function MapScreen({
       pickForNow({
         places: catalog.places,
         visited,
-        weather,
+        weather: currentWeather,
+        beachAdvice,
         position,
         now,
         texts: t.reasons,
         likes,
       }),
-    [catalog, visited, weather, position, now, t.reasons, likes],
+    [catalog, visited, currentWeather, beachAdvice, position, now, t.reasons, likes],
   );
 
   // Cambiar de sitio no pide nada al servidor: estado local y la URL se actualiza para poder compartirla.
@@ -365,9 +380,9 @@ export function MapScreen({
           )}
           {!place && !route && (
             <WeatherCard
-              weather={weather}
-              sea={sea}
-              coast={coast}
+              weather={feeds.weather}
+              sea={feeds.sea}
+              coast={feeds.coast}
               places={catalog.places}
               city={catalog.city.name}
             />
@@ -541,7 +556,7 @@ export function MapScreen({
                         : hoodCol.name
                       : group
                         ? t.map.groups[group]
-                        : weather || position
+                        : currentWeather || position
                           ? t.map.now
                           : t.map.start}
                   </h2>

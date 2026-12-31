@@ -33,6 +33,8 @@ export function pickForNow(opts: {
   places: Place[];
   visited: Set<string>;
   weather: WeatherNow | null;
+  /** Si se conoce el estado marítimo, false impide recomendar playa por viento. */
+  beachAdvice?: boolean;
   position: { lat: number; lng: number } | null;
   /** Sin `now` no se proponen eventos (no se sabe si están en curso). */
   now?: Date;
@@ -46,6 +48,7 @@ export function pickForNow(opts: {
     places,
     visited,
     weather,
+    beachAdvice = true,
     position,
     now,
     limit = 3,
@@ -54,7 +57,7 @@ export function pickForNow(opts: {
   } = opts;
   const badWeather =
     !!weather &&
-    (weather.rainProbability >= 50 || (weather.maxTemp ?? 0) >= 32);
+    ((weather.rainProbability ?? -1) >= 50 || (weather.maxTemp ?? 0) >= 32);
 
   const scored = places
     .filter(
@@ -84,13 +87,13 @@ export function pickForNow(opts: {
       if (weather) {
         if (badWeather && place.indoor) {
           score += 2;
-          reason = weather.rainProbability >= 50 ? texts.rain : texts.heat;
+          reason = (weather.rainProbability ?? -1) >= 50 ? texts.rain : texts.heat;
         } else if (badWeather && !place.indoor) {
           score -= 2;
-        } else if (!badWeather && !place.indoor) {
+        } else if (!badWeather && weather.rainProbability !== null && weather.maxTemp !== null && !place.indoor) {
           score += 1;
         }
-        if (place.bestWithWind && weather.wind) {
+        if (beachAdvice && place.bestWithWind && weather.wind) {
           if (place.bestWithWind === weather.wind) {
             score += 2;
             reason = texts.wind(weather.wind);
